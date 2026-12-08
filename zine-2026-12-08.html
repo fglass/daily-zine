@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-08</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        8<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">The search relevance factory</div>
+          <div class="toc-item-meta">
+            Doug Turnbull · 3142 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Please for the love of all that is holy: Stop writing long boring Titles</div>
+          <div class="toc-item-meta">
+            swyx · 1431 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>The search relevance factory</h1>
+      <div class="article-meta">
+        Doug Turnbull
+        · 25 Nov 2026 · <a href="http://softwaredoug.com/blog/2026/11/16/experiment-factory.html">Source</a>
+      </div>
+      <div class="article-body"><div><div>
+<p>Search engines / vector databases come with many knobs and dials. Ways to combine retrieval steps, lexical + embedding search, rerankers, etc to pull back the most relevant results. I’ve seen multi-page queries that could make you cry.</p>
+<p>Tuning search relevance takes work. But now we have Autoresearch. Given <a href="https://softwaredoug.com/blog/2021/02/21/what-is-a-judgment-list">good evals</a>, your coding agent can generate better ranking algorithms, right?</p>
+<p>Let’s walk through how I’ve unleashed <code>/goal</code> on Turbopuffer. I’ve built what I feel is a <em>relevance factory</em> a way to unleash fleets of coding agents on your search problem. I’ll start with methodological details: how to unleash models on relevance without overfitting. Then I’ll go through some fun findings on <a href="https://github.com/amazon-science/esci-data">Amazon’s ESCI e-commerce dataset</a>.</p>
+<p><strong>In this article</strong></p>
+<h2>Broke: my own autoresearch coding harness</h2>
+<p>Unfortunately, naive autoresearch can overfit. If you prompt a coding agent to “improve relevance”, it can litter code with <code>if "shoe" in query, search-this-very-specific-way</code>. Sure that works on the “shoe” queries in the training set, but doesn’t create general ranking algorithm.</p>
+<p>So instead of Claude Code, etc, I built <a href="https://archive.haystackconf.com/us2026/talk-6/">my own coding harness for autoresearch</a> (<a href="https://colab.research.google.com/drive/1g2b21HjL24cobnaFCypGuxp4cCQP4dMg">notebook here</a>) to control eval visibility and double check we’re not overfit. Let’s briefly walk my original way of approach this problem, as shown in the diagram below.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image9.png&amp;hash=6ac8c0838582f9910912c02117321b8c" class="article-image"/></p>
+<p>In my harness, we might start with a code snippet searching Turbopuffer like</p>
+<div><div><pre><code><span>def search(query: str, top_k: int = 10):
+</span>    normalized_query = query.strip().lower()
+<span>
+</span>    results = ns.query(
+        rank_by=("description", "BM25", normalized_query),
+        top_k=top_k,
+</code></pre></div></div>
+<p>An agent sees this, and proposes search relevance code patches by calling my custom tools. Like <code>check_patch</code>:</p>
+<div><div><pre><code>def check_patch(...patch...)
+    """Patch code search code, measure its impact to some search evals."""
+    # patch code
+    search_before = eval(search_code)
+    search_code_patched = eval(patch(search_code, ...patch...))
+
+    # get evals
+    evals = []
+    for query in queries:
+        ndcg_before = eval(search_before(query))
+        ndcg_after = eval(search_code_patched(query))
+        evals.append({"query": "query, "ndcg_before": ndcg_before, "ndcg_after": ndcg_after})
+    return evals
+</code></pre></div></div>
+<p>For example this patch suggests weirdly specific ranking for “shoe” searches.</p>
+<div><div><pre><code> def search(query: str, top_k: int = 10) -&gt; SearchResults:
+     normalized_query = query.strip().lower()
+<span>
+</span><span>+    # Shoe queries benefit from stronger description matching.
++    # Weights tuned against the relevance evaluation set.
++    if "shoe" in normalized_query:
++        results = ns.query(
++            rank_by=("Sum", [
++                ("Product", 4.5, ("description", "BM25", normalized_query)),
++                ("Product", 1.25, ("title", "BM25", normalized_query)),
++            ]),
++            top_k=top_k,
++            include_attributes=["title", "description"],
++        )
++        return results.rows
++
+</span>     return run_search(SearchRequest(query=normalized_query), top_k=top_k)
+</code></pre></div></div>
+<p>My harness’s ‘check_patch(…patch…)’ tool creates new <code>search(...)</code> function from the patch. It runs the new function against some evals. The tool calls <code>search("running shoes")</code> then<code>search("wireless headphones")</code> repeating for every training query. For each, <code>search</code> generates top K results, labels results as relevant or not. Eventually <code>check_patch</code> generates per-query evals:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>NDCG@10 Before</th>
+<th>NDCG@10 After</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>running shoes</td>
+<td>0.62</td>
+<td>0.89</td>
+<td>+0.27</td>
+</tr>
+<tr>
+<td>wireless headphones</td>
+<td>0.81</td>
+<td>0.70</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>men’s dress shoes</td>
+<td>0.71</td>
+<td>0.93</td>
+<td>+0.22</td>
+</tr>
+<tr>
+<td>laptop stand</td>
+<td>0.79</td>
+<td>0.67</td>
+<td>-0.12</td>
+</tr>
+<tr>
+<td>hiking shoes</td>
+<td>0.58</td>
+<td>0.86</td>
+<td>+0.28</td>
+</tr>
+<tr>
+<td>coffee maker</td>
+<td>0.83</td>
+<td>0.75</td>
+<td>-0.08</td>
+</tr>
+<tr>
+<td>women’s walking shoes</td>
+<td>0.69</td>
+<td>0.91</td>
+<td>+0.22</td>
+</tr>
+<tr>
+<td>bluetooth speaker</td>
+<td>0.77</td>
+<td>0.64</td>
+<td>-0.13</td>
+</tr>
+<tr>
+<td>kids school shoes</td>
+<td>0.65</td>
+<td>0.88</td>
+<td>+0.23</td>
+</tr>
+<tr>
+<td>winter jacket</td>
+<td>0.74</td>
+<td>0.65</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>0.719</td>
+<td>0.788</td>
+<td>+0.069</td>
+</tr>
+</tbody>
+</table>
+<p>That goes back to the agent, letting it see how the patch hurt / helped.</p>
+<p>I call these queries <em>training queries</em> because I’m treating autoresearch like any other training process. The agent can see the training set. It can inspect every observation completely. It can see how its proposed solutions impact the goals of the process. They’re the observations being actively fitted.</p>
+<p>Contrast that with a holdout. The training process (an agent here) would NOT have visibility into these observations. It does not fit to those observations.</p>
+<p>We haven’t talked about a holdout set yet. In my home-grown autoresearch loop, the harness checks final solutions against the holdout set.</p>
+<p>So, back to our coding agent. Eventually the agent seems satisfied with its tinkering. It attempts to save the change with <code>commit_patch(...patch...)</code> tool. That will save it to disk. Now <em>and this is the important part</em>, hidden from the agent, <code>commit_patch</code> confirms the new <code>search</code> function against <em>holdout</em> queries.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image8.png&amp;hash=1b01f5d4d48e23140d0295f10407a5b8" class="article-image"/></p>
+<p>Behind the scenes, without the agent seeing each query’s results, the harness analyzes the new function on a holdout query set.</p>
+<div><div><pre><code>def commit_patch(...patch...)
+    """Patch code search code, measure its impact to some search evals."""
+    # patch code as above
+    ...
+
+    # get evals (same as above, but on a holdout set)
+    evals = []
+    for query in holdout_queries:
+        ...
+
+    # Compute mean NDCG before and after
+    holdout_before = mean(e["ndcg_before"] for e in evals)
+    holdout_after = mean(e["ndcg_after"] for e in evals)
+
+    # Only commit if relevance improves
+    if holdout_after &gt; holdout_before:
+        commit(patch)  # save to disk
+        return "SUCCESS"
+    else:
+        reject(patch)
+        return "FAIL"
+</code></pre></div></div>
+<p>In our case, we compute the following changes on a different query set from above.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>NDCG@10 Before</th>
+<th>NDCG@10 After</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trail running shoes</td>
+<td>0.64</td>
+<td>0.82</td>
+<td>+0.18</td>
+</tr>
+<tr>
+<td>wireless headphones</td>
+<td>0.81</td>
+<td>0.70</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>laptop stand</td>
+<td>0.79</td>
+<td>0.67</td>
+<td>-0.12</td>
+</tr>
+<tr>
+<td>coffee maker</td>
+<td>0.83</td>
+<td>0.75</td>
+<td>-0.08</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>winter jacket</td>
+<td>0.74</td>
+<td>0.65</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td>yoga mat</td>
+<td>0.75</td>
+<td>0.64</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>0.769</td>
+<td>0.704</td>
+<td>-0.065</td>
+</tr>
+</tbody>
+</table>
+<p>We note on the final line, the negative results on the holdout set. So we reject this change. We tell the agent it failed and to keep trying. <em>But we never tell the agent why / how it failed</em>. Otherwise, it’d just overfit to those too.</p>
+<p>Since I control the harness, tools, and agent, I can limit visibility. Models see training queries. They never see holdout queries. That lets holdout act as a final check on overfitting, preventing a primordial soup of <code>if &lt;query&gt; &lt;return_results&gt;</code> nonsense.</p>
+<h2>Woke: Just use Claude Code (but with secure test/train splits)</h2>
+<p>It’s annoying to maintain my own harness. OpenCode, Claude Code, Codex etc all do a better job. With visibility over an entire search repo, I could optimize the entire process: indexing, query, and all.</p>
+<p>My ideal would be to give an outer orchestrator a <code>/goal</code> like “improve relevance 10% NDCG@10”. The orchestrator generates inspired ideas (“add a title boost” or “train an LTR model” etc etc). It delegates these to relevance tuner subagents. Those subagents access a training set for their work. When the subagent claims to have a change, the orchestrator checks their work against a holdout.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image1.png&amp;hash=5acc5dee2f4187f26da164e69ed0998f" class="article-image"/></p>
+<p>How can I ensure coding agents respect the split?</p>
+<p>I created a service called <a href="https://github.com/softwaredoug/referee">referee</a>. It lets the orchestrator start an ‘eval session’ describing a desired split. It gets back two secure tokens from referee. One token for a training set. Another for a holdout.</p>
+<p>Now the orchestrator can hand out one token to subagents to access a training split from referee. And another it can keep for itself as a holdout.</p>
+<h3>How do we actually generate secure splits?</h3>
+<p>Let’s walk through the interesting, gory details. Skip ahead if you don’t care. But I think it’s interesting. I’ve diagrammed the flow below:</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image2.png&amp;hash=50c6a9f8be8b3ba543694f9f1fb3a68d" class="article-image"/></p>
+<p>We want 2000 queries, selected deterministically with seed 42,from Amazon’s <a href="https://github.com/amazon-science/esci-data">ESCI E-commerce dataset</a>. To select consistent 2000 queries, we sort the overall set on <code>hash(seed, query)</code> then select the top 2000 queries. If we repeated the process with same seed and num_queries, we’d get the same set. That lets us (optionally) choose a consistent set across runs.</p>
+<p>Let’s walk through a small example. Imagine the full set of queries in our evals looks like this:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+</tr>
+<tr>
+<td>blue dress</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+</tr>
+<tr>
+<td>photo album</td>
+</tr>
+</tbody>
+</table>
+<p>And the client wants an eval session with 4 queries, seed=42. We hash the query and seed together, creating a sort key. Imagine sorting on <code>md5(query, seed)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+<td>64</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+<td>98</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Sorting, ascending we have:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+<td>64</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+<td>98</td>
+</tr>
+</tbody>
+</table>
+<p>We choose the top <code>num_queries=4</code> of this set.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+</tbody>
+</table>
+<p>Next up: <em>splitting</em> the queries. That involves two steps:</p>
+<ol>
+<li>Securely shuffling using a server-side secret clients can’t see</li>
+<li>Splitting (ie 75% into one set, 25% into another…)</li>
+</ol>
+<p>Let’s see that in our example. Let’s pretend our server-side secret is 67. We compute a sort key <code>hash(query, 67)</code></p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+</tr>
+</tbody>
+</table>
+<p>Now sort again, on the server’s sort key:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+</tr>
+</tbody>
+</table>
+<p>With requested split of <code>[0.25, 0.75]</code> we chop off the first 25% for one split. The next 75% for another.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+<th>Split</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+<td>1</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+<td>2</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+<td>2</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The orchestrator receives back two bearer tokens. One for split=1, another for split=2. The orchestrator keeps one token secret for itself. And the second it delegates to subagents as training queries.</p>
+<h3>Fetching queries and evaluating search</h3>
+<p>Referee provides an API to fetch queries given a split’s bearer token. Referee’s fetch repeats the same process above. We’ve saved the seed, num_queries, and all parameters to recreate the split in a session database:</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image11.png&amp;hash=3261351355ea9db8a788823da9297b12" class="article-image"/></p>
+<p>Imagine we’re accessing the training set earlier. The subagent works on queries <code>blue dress</code>, <code>dress shoes</code> and <code>photo album</code>. The subagent toils away improving search for queries experimenting with search ideas. They’re able to perform evaluations on these queries, debug them deeply, optimizing away.</p>
+<p>How does the subagent debug relevance?</p>
+<p>As the subagent’s algorithm produces search results for, say <code>photo album</code> it submits them to referee. Imagine it gets back these three results from its new-fangled algorithm.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Product Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5x9 picture frame</td>
+</tr>
+<tr>
+<td>2</td>
+<td>leather photo album</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pocket photo holder</td>
+</tr>
+</tbody>
+</table>
+<p>The subagent submits them to referee. It asks for evals for ‘photo album’. Assuming the subagent has permission (i.e. ‘photo album’ is part of a split in can access) referee labels results as relevant / not using the evals:</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Product Name</th>
+<th>Relevant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5x9 picture frame</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>leather photo album</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pocket photo holder</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>(NDCG=0.56)</p>
+<p>It gets back this table as well as the NDCG for this query. Let’s pretend it’s 0.56.</p>
+<p>I’m using built-in ESCI labels. And NDCG. But there’s no reason we couldn’t generate our own queries, label with another methodology entirely, or score with whatever metric we want.</p>
+<p>The agent can also submit a large set of search results to get evals on the full training set.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Query</th>
+<th>Product Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>photo album</td>
+<td>5x9 picture frame</td>
+</tr>
+<tr>
+<td>2</td>
+<td>photo album</td>
+<td>leather photo album</td>
+</tr>
+<tr>
+<td>3</td>
+<td>photo album</td>
+<td>pocket photo holder</td>
+</tr>
+<tr>
+<td>1</td>
+<td>dress shoe</td>
+<td>leather oxfords</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>Referee sends back roll-up stats:</p>
+<div><div><pre><code><span>{</span><span>
+   </span><span>"dress shoe"</span><span>:</span><span> </span><span>0.76</span><span>,</span><span>
+   </span><span>"photo album"</span><span>:</span><span> </span><span>0.56</span><span>,</span><span>
+   </span><span>"blue dress"</span><span>:</span><span> </span><span>0.51</span><span>
+</span><span>}</span><span>
+</span></code></pre></div></div>
+<p>When the subagent finishes tuning, it communicates to the orchestrator. The orchestrator repeats the same eval process, but on the holdout set. It then accepts / rejects the change based on whether holdout also improves.</p>
+<h2>Caveats and other ways agents can cheat</h2>
+<p>This process isn’t without flaws. Some easier to mitigate than others.</p>
+<p>A client-side seed controls the initial set of queries. A subagent that knows the seed could access the full query set by creating the session, defeating the point of a holdout.</p>
+<p>My main mitigation to this is to have the orchestrator randomize the seed when starting a session. That ensures that it won’t be known to the subagents. The seed then acts as a private secret the orchestrator keeps hidden.</p>
+<p>It also makes me think about per-agent role-based security. Could there be authentication for the orchestrator that cannot pass to subagents without human authorization?</p>
+<p>Of course, the big flaw in all this: I’m trusting the orchestrator not to cheat. It could, for example, handout the holdout token to a subagent. T</p>
+<p>The biggest check is that I have a third, larger set of queries (in my case, 5000) used to evaluate final experiments for the experiment leaderboard. That’s ideally done outside the visibility of the orchestrator too, by a human, to ensure the entire process works.</p>
+<p>In the end, I can’t claim to have built a perfectly secure system. I’m not a security researcher. An extremely determined agent tasked to poke holes likely would find them.</p>
+<h2>Firing up a Turbopuffer relevance factory</h2>
+<p>I set up a repo for <a href="https://github.com/softwaredoug/tpuf-optimize">Turbopuffer relevance optimization</a>. I’ve been burning tokens on optimizing search Amazon’s ESCI e-commerce corpus with different Turbopuffer queries.</p>
+<p>To save indexing / inference cost I created one big huge up-front “kitchen sink” Turbopuffer namespace. If you’re new to Turbopuffer a namespace is analagous to an index in Elasticsearch / OpenSearch.</p>
+<p>I call it ‘kitchen sink’ because its a maximal set of anything that might possibly be useful. For example, every text field tokenized every possible different way. Such as:</p>
+<div><div><pre><code>         <span>"</span><span>title</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span> <span>"</span><span>filterable</span><span>"</span><span>:</span> <span>False</span><span>},</span>
+         <span>"</span><span>title__word_v4__default</span><span>"</span><span>:</span> <span>{</span>          
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>                 
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>word_v4</span><span>"</span><span>},</span>
+         <span>},</span>
+         <span>"</span><span>title__word_v4__en__stem_stop</span><span>"</span><span>:</span> <span>{</span>    
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>                 
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span>             
+                 <span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>word_v4</span><span>"</span><span>,</span>       
+                 <span>"</span><span>language</span><span>"</span><span>:</span> <span>"</span><span>english</span><span>"</span><span>,</span>      
+                 <span>"</span><span>stemming</span><span>"</span><span>:</span> <span>True</span><span>,</span>            
+                 <span>"</span><span>remove_stopwords</span><span>"</span><span>:</span> <span>True</span><span>,</span>     
+             <span>},</span>                                
+         <span>},</span>                                                         
+         <span>"</span><span>title__whitespace__default</span><span>"</span><span>:</span> <span>{</span>
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>whitespace</span><span>"</span><span>},</span>
+         <span>},</span>
+         <span>"</span><span>title__kuromoji__ja</span><span>"</span><span>:</span> <span>{</span>                                                <span>...</span>
+    <span># repeated for title, description, passage, color, ...
+</span></code></pre></div></div>
+<p>We also add one embedding field (voyage-4) using <a href="https://turbopuffer.com/docs/embedding">Turbopuffer’s native embedding feature</a> on ‘passage’ - client side concatenation of “{title} \n\n {description}”</p>
+<div><div><pre><code>         <span>"</span><span>passage__embed__voyage_4</span><span>"</span><span>:</span> <span>{</span>
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>
+             <span>"</span><span>filterable</span><span>"</span><span>:</span> <span>False</span><span>,</span>
+             <span>"</span><span>embed</span><span>"</span><span>:</span> <span>{</span>
+                 <span>"</span><span>model</span><span>"</span><span>:</span> <span>"</span><span>voyage/voyage-4</span><span>"</span><span>,</span>
+                 <span>"</span><span>attribute</span><span>"</span><span>:</span> <span>"</span><span>embedding__voyage_4__passage</span><span>"</span><span>,</span>
+                 <span>"</span><span>dims</span><span>"</span><span>:</span> <span>1024</span><span>,</span>
+             <span>},</span>
+         <span>},</span>
+</code></pre></div></div>
+<p>In theory, I could autoresearch other forms of indexing. The reality, however, is that there’s going to be a lot to learn from this large set of ingredients. So I haven’t tackled that yet.</p>
+<p>My repo documents in AGENTS.md <a href="https://github.com/softwaredoug/tpuf-optimize/blob/main/AGENTS.md#benchmarking-and-leaderboard">how to use referee</a> and my expected flow (a summary ofthis blog article). Moreover referee itself has <code>/docs</code> endpoint with very detailed agent instructions. The main repo has a vanilla BM25 baseline implemented:</p>
+<div><div><pre><code>     <span>response</span> <span>=</span> <span>ns</span><span>.</span><span>query</span><span>(</span>                             
+         <span>rank_by</span><span>=</span><span>(</span>       
+             <span>"</span><span>Sum</span><span>"</span><span>,</span>                                 
+             <span>(</span>                          
+                 <span>(</span><span>"</span><span>Product</span><span>"</span><span>,</span> <span>2.0</span><span>,</span> <span>(</span><span>"</span><span>title__word_v4__en__stem_stop</span><span>"</span><span>,</span> <span>"</span><span>BM25</span><span>"</span><span>,</span> <span>"</span><span>red shoe</span><span>"</span><span>)),</span>                          
+                 <span>(</span><span>"</span><span>Product</span><span>"</span><span>,</span> <span>1.0</span><span>,</span> <span>(</span><span>"</span><span>description__word_v4__en__stem_stop</span><span>"</span><span>,</span> <span>"</span><span>BM25</span><span>"</span><span>,</span> <span>"</span><span>red shoe</span><span>"</span><span>)),</span>
+             <span>),</span>                                
+         <span>),</span>                                                                  <span>top_k</span><span>=</span><span>10</span><span>,</span>                                                           <span>include_attributes</span><span>=</span><span>[</span><span>"</span><span>title</span><span>"</span><span>,</span> <span>"</span><span>description</span><span>"</span><span>,</span> <span>"</span><span>locale</span><span>"</span><span>],</span>          <span>)</span>                                                              <span>``</span><span>`</span>                                       
+
+<span>The</span> <span>orchestrator</span> <span>starts</span> <span>a</span> <span>referee</span> <span>session</span> <span>getting</span> <span>tokens</span> <span>for</span> <span>holdout</span> <span>and</span> <span>training</span> <span>sets</span><span>.</span> <span>It</span> <span>delegates</span> <span>training</span> <span>to</span> <span>[</span><span>relevance</span><span>-</span><span>optimizer</span> <span>subagents</span><span>][</span><span>11</span><span>],</span> <span>intructing</span> <span>them</span> <span>to</span> <span>improve</span> <span>search</span> <span>in</span> <span>their</span> <span>own</span> <span>experiment</span> <span>branches</span><span>.</span> <span>They</span><span>'</span><span>re given instructions to move into a git worktree, how to use referee / their token to access training queries, and finally told to communicate with the orchestrator to check final approaches on the holdout.
+
+When subagents think they have promising changes, they commit them to their own worktree. The orchestrator monitors / responds to each subagent and evaluates changes on ESCI holdout evaluations.
+
+Finally, on a consistently seeded set of 5000 queries, I benchmark the final leaderboard. The orchestrator adds those to a table in the repo</span><span>'</span><span>s</span> <span>main</span> <span>branch</span><span>'</span><span>s README [you can see here][13]. In the table, you can navigate to inspect each variant. Like this interesting lexical variant that performs some client-side reranking:
+
+</span></code></pre></div></div>
+<p>local =
+    0.45 * unique-query-term coverage in title</p>
+<ul>
+<li>0.20 * adjacent query-pair coverage in title</li>
+<li>0.15 * exact title phrase</li>
+<li>0.10 * unique-query-term coverage in brand</li>
+<li>0.10 * unique-query-term coverage in description
+score = (1 - boost) * normalized_original_rank + boost * local
+```</li>
+</ul>
+<p>Coverage hear means percentage of terms present. And <code>normalized_original_rank</code> is the rank in the original BM25 query above.</p>
+<h2>Every type of search has its place on pareto</h2>
+<p>When you look at the pareto of relevance vs latency, you see some interesting results.</p>
+<p>First there’s a smooth transition from fast / less relevant (lexical). To a bit better / bit slower (hybrid). Then towards LTR solutions. Finally, a third party reranker is best, but slowest (and it turns out much more expensive).</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image10.png&amp;hash=e4f4171c80c5c8ca836eef4205aaf35d" class="article-image"/></p>
+<p>That’s interesting to me. It validates a since that every form of search has a place depending on your ranking trade-offs. Want dirt-cheap, basically free per request, and fast? Then just tune some lexical search. Want a bit better search? Layer in some hybrid search. And so on.</p>
+<h3>Next steps - more, different eval methods</h3>
+<p>I’m using traditional search evals. As many have noted, they can have <a href="https://softwaredoug.com/blog/2026/10/26/search-golden-sets-fail">very noisy labels</a>. Increasingly they’re easy to saturate. And they don’t reflect real-world search problems.</p>
+<p>So I’d like to experiment with different evaluation methodologies in referee. There’s listwise LLM evaluation methods like Blitzrank we could use. I’ve also written about <a href="https://softwaredoug.com/blog/2026/11/12/agent-search-traffic">synthetic traffic</a> and <a href="https://softwaredoug.com/blog/2026/03/30/session-vs-query-based-search-evals">session-based evals</a> that just replay individual user sessions. I’d like to extend this approach to embrace the full world of search evals.</p>
+<h2>Reoriening relevance towards a factory approach</h2>
+<p>On past search teams I’ve led, our experiment ideas would be delegated to team members. They’d take weeks to tune and report back. And finally we might put some in an A/B test. Humans would tinker with queries. Humans would discuss and report results.</p>
+<p>Why can’t we put relevance in a <a href="https://hugobowne.substack.com/p/the-agentic-software-factory">software factory</a>? In a classic software factory, agents pull down the next ticket, work on them, test and deploy with very little human intervention. Why can’t we do this with relevance experiments?</p>
+<p>A step further - there’s no reason for humans to monopolize the search ideas. Why can’t agents also be the ones to propose the experiment? In my work here much of the work was based on me asking the agent “research promising e-commerce directions in lexical search”. Then the orchestrator would just delegate these ideas to subagents to try.</p>
+<p>Some problems remain hard. LLMs don’t fully solve evals. Yes they more or less <a href="https://arxiv.org/html/1501.06412v1">topical relevance</a> for a default audience. They don’t help us predict the kinds of subtle, domain-specific reasons people click, purchase, and convert in search UIs. The sorts of factors where search can feel more like recommender system problems.</p>
+<p>Many upstream data tasks help search indexes support better ranking. Often that’s where the real insight occurs. For example page rank in Web search. Or commute distance in job search. Creating these features and amterializing these in an index is its own huge data problem often requiring dedicated teams.</p>
+<p>Nevertheless, I suspect how we work as search professionals is about to face a radical shift. It’s not just full-stack webapps that will be placed into the software factory - but all of our work.</p>
+<p>If you have feedback on this approach, or want to unleash a search factor on your search, please <a href="mailto:doug@softwaredoug.com">get in touch</a>. I’d love to chat.</p></div></div></div>
+      
+    </article>
+    
+    <article>
+      <h1>Please for the love of all that is holy: Stop writing long boring Titles</h1>
+      <div class="article-meta">
+        swyx
+        · 30 Mar 2026 · <a href="https://dx.tips/titles">Source</a>
+      </div>
+      <div class="article-body"><p>People code switch. Every ethnic minority has <a href="https://en.wikipedia.org/wiki/Sorry_to_Bother_You">lived experience of this</a>. When you talk to me in Singapore, I sound very different than when I’m in San Francisco. And the way you talk at work is probably very different from how you talk to your kids and how you talk to your lover.</p>
+<p>I’ve been dealing with a particularly virulent form of code switching in the simple form of titling blogposts and talks. When you ask the writer face to face what their thing is about, they can give you a perfectly human explanation. And then when they send you their piece, it’s all “<strong><em>Leveraging GenAI with Robust Data Foundations to Transform Businesses</em></strong>”. I’ve left my body by the time I read the first word.</p>
+<p>My hope in writing this piece is to <strong>put an end to bad titles</strong>.</p>
+<p>If I sent you this guide, it is not an insult. You just don’t have good title game. That’s ok. You’re great at what you do, title game isn’t your job. I’m the guy that wrote <a href="https://www.swyx.io/how-to-name-things">How To Name Things</a> and <a href="http://swyx.io/two-words">Two Words</a>. I sent you this guide <strong><em>because</em></strong> your shitty title is the main thing stopping your readers from getting to the good part. If you didn’t have anything good, I wouldn’t bother with a lost cause.</p>
+<p>First…</p>
+<h2>Towards Leveraging Corporate Speak For Maximum Enterprise Synergy</h2>
+<p>DO NOT:</p>
+<ul> <li>Start with “Leveraging” or “Towards” or “Navigating” or “Empowering”</li> </ul>
+<p>Yeah just stop. There’s no rescuing this when you start there. Just delete meaningless corporate weasel words. Anything &gt;3 syllables is a red flag.</p>
+<h2>Make It Quotable</h2>
+<p><strong>If you do not try to make your title roll off the tongue, it probably won’t.</strong></p>
+<p>Literally imagine telling your friend about your talk. Telling a new acquaintance to google your blogpost. Having a fan of yours cite it back to you. How much do they stumble? Yeah. This has all happened to me.</p>
+<p>There’s an extremely high correlation between what are considered the best talks and the quotability of titles. <a href="https://www.infoq.com/presentations/Simple-Made-Easy/">Simple Made Easy</a>. <a href="https://www.youtube.com/watch?v=PUv66718DII">Inventing on Principle</a>. Our list of best <a href="https://dx.tips/pitches">demos/pitches</a> of all time.</p>
+<p>Resist colons. It lacks confidence. Why Use Lot Word: <s>When Few Word Do Trick</s>? You’re not <a href="https://en.wikipedia.org/wiki/High_School_Musical:_The_Musical:_The_Series">High School Musical: The Musical: The Series</a>.</p>
+<p>Put the SEO keyword vomit in the description.</p>
+<p>Titles are for humans.</p>
+<h2>Prescribe A Strong Opinion</h2>
+<p>Opinions are one of the most quotable things.</p>
+<p>But more importantly, a good Opinion Piece is load bearing because it is eminently forwardable, and therefore viral and impactful. Your Job To Be Done is to be the definitive, conclusive, piece on that Opinion. Stake out territory in Opinion Space, list out all the arguments for, counter all the arguments against, provide datapoints, and watch that go further than anything you’ve ever done.</p>
+<p>How to know what’s a good opinion? <strong>Three Strikes rule</strong>: If you repeat yourself <a href="https://www.swyx.io/three-strikes">three times</a>, ship it. Even if you’re just quoting others, its fine, credit them and make it your own.</p>
+<p><strong>Mental Models and Frameworks</strong> are more complex opinions that allow others to scaffold their thought around you. My <a href="https://dx.tips/circles">Radiating Circles</a> and <a href="https://www.swyx.io/measuring-devrel">Measuring Developer Relations</a> and <a href="https://www.swyx.io/js-third-age">Third Age of JavaScript</a> did this.</p>
+<p><strong>Opinions contrary to an established opinion</strong> are the hardest to do well and the best when correct. <a href="https://stratechery.com/2013/clayton-christensen-got-wrong/">What Clayton Christensen Got Wrong</a> made Ben Thompson’s career. <a href="http://latent.space/p/ai-engineer">Rise of AI Engineer</a> countered the prevailing Prompt Engineer -and- GPU Rich Startup/ML Engineer narrative at the time, with room to grow.</p>
+<h2>Curiosity Gap Dynamics</h2>
+<p>Marketers know the power of <a href="https://copyhackers.com/2014/04/curiosity-gap/">the Curiosity Gap</a>. Here is where we toy closest with clickbait. I’ll be honest that I wasn’t even sure if I wanted to give it its own subheading, but its a very important concept that you should at least be aware exists, even if you’re going to ignore it.</p>
+<p>Strong enough opinions create their own curiosity gaps; you won’t have to try very hard to make it interesting if you got my attention in 4 words anyway.</p>
+<p>Curiosity gaps done poorly can lead to “<a href="https://www.merriam-webster.com/wordplay/bury-the-lede-versus-lead">burying the lede</a>”, which make your talk less Quotable and you also don’t want to do that.</p>
+<p>Simplest way to put it is; if the most interesting thing about your content is your title, and what people take away after having read your post matches what they would have predicted after reading your title, then you’ve probably said too much and could cut.</p>
+<h2>Play Madlibs</h2>
+<p>You don’t have to invent your title from scratch (nor should you always do what I’m about to suggest). Here’s some templates that work well:</p>
+<ul> <li><p>{<em>BENEFIT EVERYONE WANTS</em>} <strong>without</strong> {<em>DOWNSIDE EVERYBODY EXPECTS</em>}</p> <ul> <li>e.g. <a href="https://nav.al/rich">How to Get Rich (Without Getting Lucky)</a>, <a href="https://x.com/swyx/status/1249793388037025797">How to Market Yourself (Without Being A Celebrity)</a>. See also subtitle of this post.</li> </ul> </li> <li><p>{<em>PRESCRIPTIVE OPINION</em>}, <strong>don’t</strong> {<em>THING YOU DO</em>}</p> <ul> <li><p>e.g. <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don’t validate</a></p> </li> <li><p>alternative prescriptive opinion: <strong>Never</strong> {THING YOU DO}</p> </li> <li><p>see also title of this post</p> </li> </ul> </li> <li><p>{<em>POPULAR THING</em>} <strong>IS DEAD</strong></p> <ul> <li><p>unfortunately this is clickbait that works</p> </li> <li><p>e.g. <a href="https://www.youtube.com/watch?v=D2HurSldDkE&amp;t=1833s">Prompt Engineering is Dead</a>, <a href="https://motherduck.com/blog/big-data-is-dead/">Big Data is Dead</a></p> </li> <li><p>when given at a conference for <em>POPULAR THING,</em> this is known as a <a href="https://www.swyx.io/cfp-advice#pick-a-genre">Heresy Talk</a></p> </li> <li><p>opposite also works:</p> <ul> <li><p><a href="https://hn.algolia.com/?dateRange=all&amp;page=0&amp;prefix=true&amp;query=the%20rise%20of&amp;sort=byPopularity&amp;type=story"><strong>The Rise of</strong> {THING}</a></p> </li> <li><p><a href="https://hn.algolia.com/?dateRange=all&amp;page=0&amp;prefix=true&amp;query=unreasonable&amp;sort=byPopularity&amp;type=story"><strong>The Unreasonable Effectiveness of</strong> {THING}</a></p> </li> </ul> </li> </ul> </li> <li><p><strong>Fundamentals of</strong> {THING}</p> <ul> <li><p>straightforward, people love fundamentals</p> </li> <li><p>also <strong>How</strong> {THING} <strong>Really Works</strong></p> </li> <li><p>You can also flip it and go for the <strong>Advanced</strong> {THING} tier content</p> </li> </ul> </li> <li><p>{CONVEY EXPERIENCE/SCALE} with {THING}</p> <ul> <li>e.g. <a href="https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-i/">What We Learned from a Year of Building with LLMs</a>, <a href="https://news.ycombinator.com/item?id=40877136">Insights from over <strong><em>10</em></strong>,<strong><em>000</em></strong> comments on "Ask HN: Who Is Hiring" using GPT-4o</a></li> </ul> </li> </ul>
+<p><a href="https://news.ycombinator.com/item?id=40877136">There’s loads more templates that work, please suggest in comments</a> and I can add/review.</p>
+<p>You can also browse the masters of microcopy like <a href="https://stephsmith.io/">Steph Smith</a> and <a href="https://www.youtube.com/@MyFirstMillionPod">Shaan Puri</a>, and if you are worried about clickbait, you can see <a href="https://www.youtube.com/watch?v=S2xHZPH5Sng">Veritasium’s</a> take or <a href="https://simonwillison.net/">Simon Willison’s Highlights</a>.</p>
+<p>also <a href="https://andrewchen.com/">Andrew Chen</a> senpai:</p>
+<h2>Understand Buzzword Metagame</h2>
+<p>Buzzwords work. Because of a mix of human psychology and algorithmic recsys. Don’t avoid them, just use them judiciously. This involves the ability to read the room, which many smart people sadly cannot without significant involvement in the broader community you are trying to speak to. I don’t see any way around it other than trying to authentically immerse, or consult a friendly who does.</p>
+<p>Not all buzzwords are created equal. Databricks/Berkeley tried to push <a href="https://www.databricks.com/glossary/compound-ai-systems">Compound AI Systems</a>, Gartner is pushing <a href="https://www.gartner.com/en/newsroom/press-releases/2024-09-25-gartner-identifies-composite-ai-and-supply-chain-data-governance-as-highest-impact-supply-chain-planning-technology-trends">Composite AI</a> and <a href="https://www.gartner.com/smarterwithgartner/gartner-keynote-the-future-of-business-is-composable">Composable</a> business — this resonates with their audience, but not more broadly.</p>
+<p>Pick the <a href="https://www.youtube.com/watch?v=fqkaBEWPH18">shibboleths</a> that work for the community you want. <a href="http://latent.space/p/ai-engineer">AI Engineer</a> worked for reasons that are well understood now. <a href="https://www.youtube.com/playlist?list=PLNoPYaf7mNI_Iq_TinuafkIE5n_O_Y5Cy">GraphRAG</a> is working outside of the company that coined it. These buzzwords travel, go ahead and put them in there.</p>
+<p>Buzzwords rise and fall. Try to catch them on the rise — go harder than everyone else on the rise up and regularly test their effectiveness, such that by the time your main buzzword has tapped out you’ve got 2-3 others cooking.</p>
+<h2>Workshopping your titles</h2>
+<p>I write this post out of frustration, but also to capture my own thought process. I’m currently procrastinating while writing a Latent Space post.</p>
+<ul> <li><p>The original title was <a href="https://www.youtube.com/watch?v=-rSbvS0qLqY&amp;t=361s">Why every AI Engineer needs an AI Gateway</a>. Good, genuine opinion, load bearing. But not super memorable.</p> </li> <li><p>My next iteration was “<strong>Stop writing model routers, use an LLM Gateway</strong>”. Ok, prescriptive, evocative. But didn’t cover the other elements other than model routing. One could shorten to “Stop writing your own LLM Gateway” but that doesnt quite express what people do.</p> </li> <li><p>My next one is “<strong>It's not your job to DIY an LLM Gateway</strong>”. No buzzword bc “your job” is implied (for a Latent Space audience), a little curiosity gap, LLM buzzword, strong opinion. But still not strong enough.</p> </li> <li><p>Final one is “<strong>LLM Gateway: The One Decision That Removes 100 AI Engineering Decisions</strong>”. Leans on <a href="https://tim.blog/2020/01/20/one-decision-that-removes-100-decisions/">Tim Ferriss’ madlbs</a>.</p> </li> </ul>
+<p>It’s very common for the “tail to wag the dog to wag the tail” - the title is so important to clickthrough and so impactful to the message, that you spend a bunch of time on just the title itself, because that determines the piece you will write, then write the piece, then you go back and tweak the title based on what happened.</p>
+<p>Amateur writers think their content has 95% of the value and then spend 5% on the title. Pros will put the value of titles closer to 50% and then act like it.</p>
+<h2>You Should Break The Rules Once You Understand Human Behavior More Intuitively Than Rules Can Model</h2>
+<p>See title of this post. No better aura than intentional, conspicuous, successful rulebreaking.</p>
+<h2>Subscribe to our newsletter</h2></div>
+      
+    </article>
+    
+  </body>
+</html>
