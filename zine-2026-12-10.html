@@ -1,0 +1,983 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-10</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        10<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">The search relevance factory</div>
+          <div class="toc-item-meta">
+            Doug Turnbull · 3142 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">A statistical approach to model evaluations</div>
+          <div class="toc-item-meta">
+            anthropic.com · 1598 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>The search relevance factory</h1>
+      <div class="article-meta">
+        Doug Turnbull
+        · 25 Nov 2026 · <a href="http://softwaredoug.com/blog/2026/11/16/experiment-factory.html">Source</a>
+      </div>
+      <div class="article-body"><div><div>
+<p>Search engines / vector databases come with many knobs and dials. Ways to combine retrieval steps, lexical + embedding search, rerankers, etc to pull back the most relevant results. I’ve seen multi-page queries that could make you cry.</p>
+<p>Tuning search relevance takes work. But now we have Autoresearch. Given <a href="https://softwaredoug.com/blog/2021/02/21/what-is-a-judgment-list">good evals</a>, your coding agent can generate better ranking algorithms, right?</p>
+<p>Let’s walk through how I’ve unleashed <code>/goal</code> on Turbopuffer. I’ve built what I feel is a <em>relevance factory</em> a way to unleash fleets of coding agents on your search problem. I’ll start with methodological details: how to unleash models on relevance without overfitting. Then I’ll go through some fun findings on <a href="https://github.com/amazon-science/esci-data">Amazon’s ESCI e-commerce dataset</a>.</p>
+<p><strong>In this article</strong></p>
+<h2>Broke: my own autoresearch coding harness</h2>
+<p>Unfortunately, naive autoresearch can overfit. If you prompt a coding agent to “improve relevance”, it can litter code with <code>if "shoe" in query, search-this-very-specific-way</code>. Sure that works on the “shoe” queries in the training set, but doesn’t create general ranking algorithm.</p>
+<p>So instead of Claude Code, etc, I built <a href="https://archive.haystackconf.com/us2026/talk-6/">my own coding harness for autoresearch</a> (<a href="https://colab.research.google.com/drive/1g2b21HjL24cobnaFCypGuxp4cCQP4dMg">notebook here</a>) to control eval visibility and double check we’re not overfit. Let’s briefly walk my original way of approach this problem, as shown in the diagram below.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image9.png&amp;hash=6ac8c0838582f9910912c02117321b8c" class="article-image"/></p>
+<p>In my harness, we might start with a code snippet searching Turbopuffer like</p>
+<div><div><pre><code><span>def search(query: str, top_k: int = 10):
+</span>    normalized_query = query.strip().lower()
+<span>
+</span>    results = ns.query(
+        rank_by=("description", "BM25", normalized_query),
+        top_k=top_k,
+</code></pre></div></div>
+<p>An agent sees this, and proposes search relevance code patches by calling my custom tools. Like <code>check_patch</code>:</p>
+<div><div><pre><code>def check_patch(...patch...)
+    """Patch code search code, measure its impact to some search evals."""
+    # patch code
+    search_before = eval(search_code)
+    search_code_patched = eval(patch(search_code, ...patch...))
+
+    # get evals
+    evals = []
+    for query in queries:
+        ndcg_before = eval(search_before(query))
+        ndcg_after = eval(search_code_patched(query))
+        evals.append({"query": "query, "ndcg_before": ndcg_before, "ndcg_after": ndcg_after})
+    return evals
+</code></pre></div></div>
+<p>For example this patch suggests weirdly specific ranking for “shoe” searches.</p>
+<div><div><pre><code> def search(query: str, top_k: int = 10) -&gt; SearchResults:
+     normalized_query = query.strip().lower()
+<span>
+</span><span>+    # Shoe queries benefit from stronger description matching.
++    # Weights tuned against the relevance evaluation set.
++    if "shoe" in normalized_query:
++        results = ns.query(
++            rank_by=("Sum", [
++                ("Product", 4.5, ("description", "BM25", normalized_query)),
++                ("Product", 1.25, ("title", "BM25", normalized_query)),
++            ]),
++            top_k=top_k,
++            include_attributes=["title", "description"],
++        )
++        return results.rows
++
+</span>     return run_search(SearchRequest(query=normalized_query), top_k=top_k)
+</code></pre></div></div>
+<p>My harness’s ‘check_patch(…patch…)’ tool creates new <code>search(...)</code> function from the patch. It runs the new function against some evals. The tool calls <code>search("running shoes")</code> then<code>search("wireless headphones")</code> repeating for every training query. For each, <code>search</code> generates top K results, labels results as relevant or not. Eventually <code>check_patch</code> generates per-query evals:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>NDCG@10 Before</th>
+<th>NDCG@10 After</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>running shoes</td>
+<td>0.62</td>
+<td>0.89</td>
+<td>+0.27</td>
+</tr>
+<tr>
+<td>wireless headphones</td>
+<td>0.81</td>
+<td>0.70</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>men’s dress shoes</td>
+<td>0.71</td>
+<td>0.93</td>
+<td>+0.22</td>
+</tr>
+<tr>
+<td>laptop stand</td>
+<td>0.79</td>
+<td>0.67</td>
+<td>-0.12</td>
+</tr>
+<tr>
+<td>hiking shoes</td>
+<td>0.58</td>
+<td>0.86</td>
+<td>+0.28</td>
+</tr>
+<tr>
+<td>coffee maker</td>
+<td>0.83</td>
+<td>0.75</td>
+<td>-0.08</td>
+</tr>
+<tr>
+<td>women’s walking shoes</td>
+<td>0.69</td>
+<td>0.91</td>
+<td>+0.22</td>
+</tr>
+<tr>
+<td>bluetooth speaker</td>
+<td>0.77</td>
+<td>0.64</td>
+<td>-0.13</td>
+</tr>
+<tr>
+<td>kids school shoes</td>
+<td>0.65</td>
+<td>0.88</td>
+<td>+0.23</td>
+</tr>
+<tr>
+<td>winter jacket</td>
+<td>0.74</td>
+<td>0.65</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>0.719</td>
+<td>0.788</td>
+<td>+0.069</td>
+</tr>
+</tbody>
+</table>
+<p>That goes back to the agent, letting it see how the patch hurt / helped.</p>
+<p>I call these queries <em>training queries</em> because I’m treating autoresearch like any other training process. The agent can see the training set. It can inspect every observation completely. It can see how its proposed solutions impact the goals of the process. They’re the observations being actively fitted.</p>
+<p>Contrast that with a holdout. The training process (an agent here) would NOT have visibility into these observations. It does not fit to those observations.</p>
+<p>We haven’t talked about a holdout set yet. In my home-grown autoresearch loop, the harness checks final solutions against the holdout set.</p>
+<p>So, back to our coding agent. Eventually the agent seems satisfied with its tinkering. It attempts to save the change with <code>commit_patch(...patch...)</code> tool. That will save it to disk. Now <em>and this is the important part</em>, hidden from the agent, <code>commit_patch</code> confirms the new <code>search</code> function against <em>holdout</em> queries.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image8.png&amp;hash=1b01f5d4d48e23140d0295f10407a5b8" class="article-image"/></p>
+<p>Behind the scenes, without the agent seeing each query’s results, the harness analyzes the new function on a holdout query set.</p>
+<div><div><pre><code>def commit_patch(...patch...)
+    """Patch code search code, measure its impact to some search evals."""
+    # patch code as above
+    ...
+
+    # get evals (same as above, but on a holdout set)
+    evals = []
+    for query in holdout_queries:
+        ...
+
+    # Compute mean NDCG before and after
+    holdout_before = mean(e["ndcg_before"] for e in evals)
+    holdout_after = mean(e["ndcg_after"] for e in evals)
+
+    # Only commit if relevance improves
+    if holdout_after &gt; holdout_before:
+        commit(patch)  # save to disk
+        return "SUCCESS"
+    else:
+        reject(patch)
+        return "FAIL"
+</code></pre></div></div>
+<p>In our case, we compute the following changes on a different query set from above.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>NDCG@10 Before</th>
+<th>NDCG@10 After</th>
+<th>Δ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>trail running shoes</td>
+<td>0.64</td>
+<td>0.82</td>
+<td>+0.18</td>
+</tr>
+<tr>
+<td>wireless headphones</td>
+<td>0.81</td>
+<td>0.70</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>laptop stand</td>
+<td>0.79</td>
+<td>0.67</td>
+<td>-0.12</td>
+</tr>
+<tr>
+<td>coffee maker</td>
+<td>0.83</td>
+<td>0.75</td>
+<td>-0.08</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+<tr>
+<td>winter jacket</td>
+<td>0.74</td>
+<td>0.65</td>
+<td>-0.09</td>
+</tr>
+<tr>
+<td>yoga mat</td>
+<td>0.75</td>
+<td>0.64</td>
+<td>-0.11</td>
+</tr>
+<tr>
+<td>Average</td>
+<td>0.769</td>
+<td>0.704</td>
+<td>-0.065</td>
+</tr>
+</tbody>
+</table>
+<p>We note on the final line, the negative results on the holdout set. So we reject this change. We tell the agent it failed and to keep trying. <em>But we never tell the agent why / how it failed</em>. Otherwise, it’d just overfit to those too.</p>
+<p>Since I control the harness, tools, and agent, I can limit visibility. Models see training queries. They never see holdout queries. That lets holdout act as a final check on overfitting, preventing a primordial soup of <code>if &lt;query&gt; &lt;return_results&gt;</code> nonsense.</p>
+<h2>Woke: Just use Claude Code (but with secure test/train splits)</h2>
+<p>It’s annoying to maintain my own harness. OpenCode, Claude Code, Codex etc all do a better job. With visibility over an entire search repo, I could optimize the entire process: indexing, query, and all.</p>
+<p>My ideal would be to give an outer orchestrator a <code>/goal</code> like “improve relevance 10% NDCG@10”. The orchestrator generates inspired ideas (“add a title boost” or “train an LTR model” etc etc). It delegates these to relevance tuner subagents. Those subagents access a training set for their work. When the subagent claims to have a change, the orchestrator checks their work against a holdout.</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image1.png&amp;hash=5acc5dee2f4187f26da164e69ed0998f" class="article-image"/></p>
+<p>How can I ensure coding agents respect the split?</p>
+<p>I created a service called <a href="https://github.com/softwaredoug/referee">referee</a>. It lets the orchestrator start an ‘eval session’ describing a desired split. It gets back two secure tokens from referee. One token for a training set. Another for a holdout.</p>
+<p>Now the orchestrator can hand out one token to subagents to access a training split from referee. And another it can keep for itself as a holdout.</p>
+<h3>How do we actually generate secure splits?</h3>
+<p>Let’s walk through the interesting, gory details. Skip ahead if you don’t care. But I think it’s interesting. I’ve diagrammed the flow below:</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image2.png&amp;hash=50c6a9f8be8b3ba543694f9f1fb3a68d" class="article-image"/></p>
+<p>We want 2000 queries, selected deterministically with seed 42,from Amazon’s <a href="https://github.com/amazon-science/esci-data">ESCI E-commerce dataset</a>. To select consistent 2000 queries, we sort the overall set on <code>hash(seed, query)</code> then select the top 2000 queries. If we repeated the process with same seed and num_queries, we’d get the same set. That lets us (optionally) choose a consistent set across runs.</p>
+<p>Let’s walk through a small example. Imagine the full set of queries in our evals looks like this:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+</tr>
+<tr>
+<td>blue dress</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+</tr>
+<tr>
+<td>photo album</td>
+</tr>
+</tbody>
+</table>
+<p>And the client wants an eval session with 4 queries, seed=42. We hash the query and seed together, creating a sort key. Imagine sorting on <code>md5(query, seed)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+<td>64</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+<td>98</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+</tbody>
+</table>
+<p>Sorting, ascending we have:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+<tr>
+<td>pampers diapers</td>
+<td>64</td>
+</tr>
+<tr>
+<td>pizza oven</td>
+<td>98</td>
+</tr>
+</tbody>
+</table>
+<p>We choose the top <code>num_queries=4</code> of this set.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+</tr>
+</tbody>
+</table>
+<p>Next up: <em>splitting</em> the queries. That involves two steps:</p>
+<ol>
+<li>Securely shuffling using a server-side secret clients can’t see</li>
+<li>Splitting (ie 75% into one set, 25% into another…)</li>
+</ol>
+<p>Let’s see that in our example. Let’s pretend our server-side secret is 67. We compute a sort key <code>hash(query, 67)</code></p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+</tr>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+</tr>
+</tbody>
+</table>
+<p>Now sort again, on the server’s sort key:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+</tr>
+</tbody>
+</table>
+<p>With requested split of <code>[0.25, 0.75]</code> we chop off the first 25% for one split. The next 75% for another.</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Client Sort Key=hash(query, 42)</th>
+<th>Server Sort Key=hash(query, 67)</th>
+<th>Split</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>red shoe</td>
+<td>43</td>
+<td>29</td>
+<td>1</td>
+</tr>
+<tr>
+<td>blue dress</td>
+<td>14</td>
+<td>34</td>
+<td>2</td>
+</tr>
+<tr>
+<td>dress shoes</td>
+<td>55</td>
+<td>52</td>
+<td>2</td>
+</tr>
+<tr>
+<td>photo album</td>
+<td>12</td>
+<td>76</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>The orchestrator receives back two bearer tokens. One for split=1, another for split=2. The orchestrator keeps one token secret for itself. And the second it delegates to subagents as training queries.</p>
+<h3>Fetching queries and evaluating search</h3>
+<p>Referee provides an API to fetch queries given a split’s bearer token. Referee’s fetch repeats the same process above. We’ve saved the seed, num_queries, and all parameters to recreate the split in a session database:</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image11.png&amp;hash=3261351355ea9db8a788823da9297b12" class="article-image"/></p>
+<p>Imagine we’re accessing the training set earlier. The subagent works on queries <code>blue dress</code>, <code>dress shoes</code> and <code>photo album</code>. The subagent toils away improving search for queries experimenting with search ideas. They’re able to perform evaluations on these queries, debug them deeply, optimizing away.</p>
+<p>How does the subagent debug relevance?</p>
+<p>As the subagent’s algorithm produces search results for, say <code>photo album</code> it submits them to referee. Imagine it gets back these three results from its new-fangled algorithm.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Product Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5x9 picture frame</td>
+</tr>
+<tr>
+<td>2</td>
+<td>leather photo album</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pocket photo holder</td>
+</tr>
+</tbody>
+</table>
+<p>The subagent submits them to referee. It asks for evals for ‘photo album’. Assuming the subagent has permission (i.e. ‘photo album’ is part of a split in can access) referee labels results as relevant / not using the evals:</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Product Name</th>
+<th>Relevant?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5x9 picture frame</td>
+<td>0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>leather photo album</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pocket photo holder</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>(NDCG=0.56)</p>
+<p>It gets back this table as well as the NDCG for this query. Let’s pretend it’s 0.56.</p>
+<p>I’m using built-in ESCI labels. And NDCG. But there’s no reason we couldn’t generate our own queries, label with another methodology entirely, or score with whatever metric we want.</p>
+<p>The agent can also submit a large set of search results to get evals on the full training set.</p>
+<table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Query</th>
+<th>Product Name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>photo album</td>
+<td>5x9 picture frame</td>
+</tr>
+<tr>
+<td>2</td>
+<td>photo album</td>
+<td>leather photo album</td>
+</tr>
+<tr>
+<td>3</td>
+<td>photo album</td>
+<td>pocket photo holder</td>
+</tr>
+<tr>
+<td>1</td>
+<td>dress shoe</td>
+<td>leather oxfords</td>
+</tr>
+<tr>
+<td>…</td>
+<td>…</td>
+<td>…</td>
+</tr>
+</tbody>
+</table>
+<p>Referee sends back roll-up stats:</p>
+<div><div><pre><code><span>{</span><span>
+   </span><span>"dress shoe"</span><span>:</span><span> </span><span>0.76</span><span>,</span><span>
+   </span><span>"photo album"</span><span>:</span><span> </span><span>0.56</span><span>,</span><span>
+   </span><span>"blue dress"</span><span>:</span><span> </span><span>0.51</span><span>
+</span><span>}</span><span>
+</span></code></pre></div></div>
+<p>When the subagent finishes tuning, it communicates to the orchestrator. The orchestrator repeats the same eval process, but on the holdout set. It then accepts / rejects the change based on whether holdout also improves.</p>
+<h2>Caveats and other ways agents can cheat</h2>
+<p>This process isn’t without flaws. Some easier to mitigate than others.</p>
+<p>A client-side seed controls the initial set of queries. A subagent that knows the seed could access the full query set by creating the session, defeating the point of a holdout.</p>
+<p>My main mitigation to this is to have the orchestrator randomize the seed when starting a session. That ensures that it won’t be known to the subagents. The seed then acts as a private secret the orchestrator keeps hidden.</p>
+<p>It also makes me think about per-agent role-based security. Could there be authentication for the orchestrator that cannot pass to subagents without human authorization?</p>
+<p>Of course, the big flaw in all this: I’m trusting the orchestrator not to cheat. It could, for example, handout the holdout token to a subagent. T</p>
+<p>The biggest check is that I have a third, larger set of queries (in my case, 5000) used to evaluate final experiments for the experiment leaderboard. That’s ideally done outside the visibility of the orchestrator too, by a human, to ensure the entire process works.</p>
+<p>In the end, I can’t claim to have built a perfectly secure system. I’m not a security researcher. An extremely determined agent tasked to poke holes likely would find them.</p>
+<h2>Firing up a Turbopuffer relevance factory</h2>
+<p>I set up a repo for <a href="https://github.com/softwaredoug/tpuf-optimize">Turbopuffer relevance optimization</a>. I’ve been burning tokens on optimizing search Amazon’s ESCI e-commerce corpus with different Turbopuffer queries.</p>
+<p>To save indexing / inference cost I created one big huge up-front “kitchen sink” Turbopuffer namespace. If you’re new to Turbopuffer a namespace is analagous to an index in Elasticsearch / OpenSearch.</p>
+<p>I call it ‘kitchen sink’ because its a maximal set of anything that might possibly be useful. For example, every text field tokenized every possible different way. Such as:</p>
+<div><div><pre><code>         <span>"</span><span>title</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span> <span>"</span><span>filterable</span><span>"</span><span>:</span> <span>False</span><span>},</span>
+         <span>"</span><span>title__word_v4__default</span><span>"</span><span>:</span> <span>{</span>          
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>                 
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>word_v4</span><span>"</span><span>},</span>
+         <span>},</span>
+         <span>"</span><span>title__word_v4__en__stem_stop</span><span>"</span><span>:</span> <span>{</span>    
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>                 
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span>             
+                 <span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>word_v4</span><span>"</span><span>,</span>       
+                 <span>"</span><span>language</span><span>"</span><span>:</span> <span>"</span><span>english</span><span>"</span><span>,</span>      
+                 <span>"</span><span>stemming</span><span>"</span><span>:</span> <span>True</span><span>,</span>            
+                 <span>"</span><span>remove_stopwords</span><span>"</span><span>:</span> <span>True</span><span>,</span>     
+             <span>},</span>                                
+         <span>},</span>                                                         
+         <span>"</span><span>title__whitespace__default</span><span>"</span><span>:</span> <span>{</span>
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>
+             <span>"</span><span>full_text_search</span><span>"</span><span>:</span> <span>{</span><span>"</span><span>tokenizer</span><span>"</span><span>:</span> <span>"</span><span>whitespace</span><span>"</span><span>},</span>
+         <span>},</span>
+         <span>"</span><span>title__kuromoji__ja</span><span>"</span><span>:</span> <span>{</span>                                                <span>...</span>
+    <span># repeated for title, description, passage, color, ...
+</span></code></pre></div></div>
+<p>We also add one embedding field (voyage-4) using <a href="https://turbopuffer.com/docs/embedding">Turbopuffer’s native embedding feature</a> on ‘passage’ - client side concatenation of “{title} \n\n {description}”</p>
+<div><div><pre><code>         <span>"</span><span>passage__embed__voyage_4</span><span>"</span><span>:</span> <span>{</span>
+             <span>"</span><span>type</span><span>"</span><span>:</span> <span>"</span><span>string</span><span>"</span><span>,</span>
+             <span>"</span><span>filterable</span><span>"</span><span>:</span> <span>False</span><span>,</span>
+             <span>"</span><span>embed</span><span>"</span><span>:</span> <span>{</span>
+                 <span>"</span><span>model</span><span>"</span><span>:</span> <span>"</span><span>voyage/voyage-4</span><span>"</span><span>,</span>
+                 <span>"</span><span>attribute</span><span>"</span><span>:</span> <span>"</span><span>embedding__voyage_4__passage</span><span>"</span><span>,</span>
+                 <span>"</span><span>dims</span><span>"</span><span>:</span> <span>1024</span><span>,</span>
+             <span>},</span>
+         <span>},</span>
+</code></pre></div></div>
+<p>In theory, I could autoresearch other forms of indexing. The reality, however, is that there’s going to be a lot to learn from this large set of ingredients. So I haven’t tackled that yet.</p>
+<p>My repo documents in AGENTS.md <a href="https://github.com/softwaredoug/tpuf-optimize/blob/main/AGENTS.md#benchmarking-and-leaderboard">how to use referee</a> and my expected flow (a summary ofthis blog article). Moreover referee itself has <code>/docs</code> endpoint with very detailed agent instructions. The main repo has a vanilla BM25 baseline implemented:</p>
+<div><div><pre><code>     <span>response</span> <span>=</span> <span>ns</span><span>.</span><span>query</span><span>(</span>                             
+         <span>rank_by</span><span>=</span><span>(</span>       
+             <span>"</span><span>Sum</span><span>"</span><span>,</span>                                 
+             <span>(</span>                          
+                 <span>(</span><span>"</span><span>Product</span><span>"</span><span>,</span> <span>2.0</span><span>,</span> <span>(</span><span>"</span><span>title__word_v4__en__stem_stop</span><span>"</span><span>,</span> <span>"</span><span>BM25</span><span>"</span><span>,</span> <span>"</span><span>red shoe</span><span>"</span><span>)),</span>                          
+                 <span>(</span><span>"</span><span>Product</span><span>"</span><span>,</span> <span>1.0</span><span>,</span> <span>(</span><span>"</span><span>description__word_v4__en__stem_stop</span><span>"</span><span>,</span> <span>"</span><span>BM25</span><span>"</span><span>,</span> <span>"</span><span>red shoe</span><span>"</span><span>)),</span>
+             <span>),</span>                                
+         <span>),</span>                                                                  <span>top_k</span><span>=</span><span>10</span><span>,</span>                                                           <span>include_attributes</span><span>=</span><span>[</span><span>"</span><span>title</span><span>"</span><span>,</span> <span>"</span><span>description</span><span>"</span><span>,</span> <span>"</span><span>locale</span><span>"</span><span>],</span>          <span>)</span>                                                              <span>``</span><span>`</span>                                       
+
+<span>The</span> <span>orchestrator</span> <span>starts</span> <span>a</span> <span>referee</span> <span>session</span> <span>getting</span> <span>tokens</span> <span>for</span> <span>holdout</span> <span>and</span> <span>training</span> <span>sets</span><span>.</span> <span>It</span> <span>delegates</span> <span>training</span> <span>to</span> <span>[</span><span>relevance</span><span>-</span><span>optimizer</span> <span>subagents</span><span>][</span><span>11</span><span>],</span> <span>intructing</span> <span>them</span> <span>to</span> <span>improve</span> <span>search</span> <span>in</span> <span>their</span> <span>own</span> <span>experiment</span> <span>branches</span><span>.</span> <span>They</span><span>'</span><span>re given instructions to move into a git worktree, how to use referee / their token to access training queries, and finally told to communicate with the orchestrator to check final approaches on the holdout.
+
+When subagents think they have promising changes, they commit them to their own worktree. The orchestrator monitors / responds to each subagent and evaluates changes on ESCI holdout evaluations.
+
+Finally, on a consistently seeded set of 5000 queries, I benchmark the final leaderboard. The orchestrator adds those to a table in the repo</span><span>'</span><span>s</span> <span>main</span> <span>branch</span><span>'</span><span>s README [you can see here][13]. In the table, you can navigate to inspect each variant. Like this interesting lexical variant that performs some client-side reranking:
+
+</span></code></pre></div></div>
+<p>local =
+    0.45 * unique-query-term coverage in title</p>
+<ul>
+<li>0.20 * adjacent query-pair coverage in title</li>
+<li>0.15 * exact title phrase</li>
+<li>0.10 * unique-query-term coverage in brand</li>
+<li>0.10 * unique-query-term coverage in description
+score = (1 - boost) * normalized_original_rank + boost * local
+```</li>
+</ul>
+<p>Coverage hear means percentage of terms present. And <code>normalized_original_rank</code> is the rank in the original BM25 query above.</p>
+<h2>Every type of search has its place on pareto</h2>
+<p>When you look at the pareto of relevance vs latency, you see some interesting results.</p>
+<p>First there’s a smooth transition from fast / less relevant (lexical). To a bit better / bit slower (hybrid). Then towards LTR solutions. Finally, a third party reranker is best, but slowest (and it turns out much more expensive).</p>
+<p><img alt="" src="https://imgproxy.readwise.io/?url=http%3A//softwaredoug.com/assets/media/2026/retrieval-factor/image10.png&amp;hash=e4f4171c80c5c8ca836eef4205aaf35d" class="article-image"/></p>
+<p>That’s interesting to me. It validates a since that every form of search has a place depending on your ranking trade-offs. Want dirt-cheap, basically free per request, and fast? Then just tune some lexical search. Want a bit better search? Layer in some hybrid search. And so on.</p>
+<h3>Next steps - more, different eval methods</h3>
+<p>I’m using traditional search evals. As many have noted, they can have <a href="https://softwaredoug.com/blog/2026/10/26/search-golden-sets-fail">very noisy labels</a>. Increasingly they’re easy to saturate. And they don’t reflect real-world search problems.</p>
+<p>So I’d like to experiment with different evaluation methodologies in referee. There’s listwise LLM evaluation methods like Blitzrank we could use. I’ve also written about <a href="https://softwaredoug.com/blog/2026/11/12/agent-search-traffic">synthetic traffic</a> and <a href="https://softwaredoug.com/blog/2026/03/30/session-vs-query-based-search-evals">session-based evals</a> that just replay individual user sessions. I’d like to extend this approach to embrace the full world of search evals.</p>
+<h2>Reoriening relevance towards a factory approach</h2>
+<p>On past search teams I’ve led, our experiment ideas would be delegated to team members. They’d take weeks to tune and report back. And finally we might put some in an A/B test. Humans would tinker with queries. Humans would discuss and report results.</p>
+<p>Why can’t we put relevance in a <a href="https://hugobowne.substack.com/p/the-agentic-software-factory">software factory</a>? In a classic software factory, agents pull down the next ticket, work on them, test and deploy with very little human intervention. Why can’t we do this with relevance experiments?</p>
+<p>A step further - there’s no reason for humans to monopolize the search ideas. Why can’t agents also be the ones to propose the experiment? In my work here much of the work was based on me asking the agent “research promising e-commerce directions in lexical search”. Then the orchestrator would just delegate these ideas to subagents to try.</p>
+<p>Some problems remain hard. LLMs don’t fully solve evals. Yes they more or less <a href="https://arxiv.org/html/1501.06412v1">topical relevance</a> for a default audience. They don’t help us predict the kinds of subtle, domain-specific reasons people click, purchase, and convert in search UIs. The sorts of factors where search can feel more like recommender system problems.</p>
+<p>Many upstream data tasks help search indexes support better ranking. Often that’s where the real insight occurs. For example page rank in Web search. Or commute distance in job search. Creating these features and amterializing these in an index is its own huge data problem often requiring dedicated teams.</p>
+<p>Nevertheless, I suspect how we work as search professionals is about to face a radical shift. It’s not just full-stack webapps that will be placed into the software factory - but all of our work.</p>
+<p>If you have feedback on this approach, or want to unleash a search factor on your search, please <a href="mailto:doug@softwaredoug.com">get in touch</a>. I’d love to chat.</p></div></div></div>
+      
+    </article>
+    
+    <article>
+      <h1>A statistical approach to model evaluations</h1>
+      <div class="article-meta">
+        anthropic.com
+        · 14 Sep 2025 · <a href="https://www.anthropic.com/research/statistical-approach-to-model-evals">Source</a>
+      </div>
+      <div class="article-body"><p>Suppose an AI model outperforms another model on a benchmark of interest—testing its general knowledge, for example, or its ability to solve computer-coding questions. Is the difference in capabilities real, or could one model simply have gotten lucky in the choice of questions on the benchmark?</p>
+<p>With the amount of public interest in AI model evaluations—informally called “evals”—this question remains surprisingly understudied among the AI research community. This month, we published a <a href="https://arxiv.org/abs/2411.00640">new research paper</a> that attempts to answer the question rigorously. Drawing on statistical theory and the experiment design literature, the paper makes a number of recommendations to the AI research community for reporting eval results in a scientifically informative way. In this post, we briefly go over the reporting recommendations, and the logic behind them.</p>
+<h3>Recommendation #1: Use the Central Limit Theorem</h3>
+<p>Evals often consist of hundreds or thousands of unrelated questions. <a href="https://arxiv.org/abs/2009.03300v3">MMLU</a>, for instance, contains questions as diverse as:</p>
+<ul><li>Who discovered the first virus?</li><li>What is the inverse of 𝑓(𝑥)=4−5𝑥?</li><li>Who said that “Jurisprudence is the eye of law”?</li></ul>
+<p>To compute an overall eval score, each question is separately scored, and then the overall score is (usually) a simple average of these question scores. Typically, researchers focus their attention on this observed average. But in our paper, we argue that the real object of interest should not be the <em>observed</em> average, but rather the <em>theoretical</em> average across all possible questions. So if we imagine that eval questions were drawn from an unseen “question universe,” we can learn about the average score in that universe—that is, we can measure the underlying <em>skill</em>, independent of the “luck of the draw”—using statistical theory.</p>
+<figure class="article-figure"><img data-nimg="1" src="https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fb34871a36ad66fa0330e3ad6488ee87eb96bddda-2401x1260.png&amp;w=3840&amp;q=75" srcset="/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fb34871a36ad66fa0330e3ad6488ee87eb96bddda-2401x1260.png&amp;w=3840&amp;q=75 1x" class="article-image"/><figcaption>If we imagine that eval questions were drawn from a “question universe,” then eval scores will tend to follow a normal distribution, centered around the average score of all possible questions.</figcaption></figure>
+<p>This formulation buys us analytic robustness: if a new eval were to be created with questions having the same difficulty distribution as the original eval, we should generally expect our original conclusions to hold.</p>
+<p>In technical terms: under the fairly mild conditions of the <a href="https://en.wikipedia.org/wiki/Central_limit_theorem">Central Limit Theorem</a>, the mean values of several random samples taken from the same underlying distribution will tend to follow a <a href="https://en.wikipedia.org/wiki/Normal_distribution">normal distribution</a>. The standard deviation (or width) of that normal distribution is commonly known as the <a href="https://en.wikipedia.org/wiki/Standard_error">standard error of the mean</a>, or SEM. In our paper, we encourage researchers to report the SEM, derived from the Central Limit Theorem, alongside each calculated eval score—and we show researchers how to use the SEM to quantify the difference in theoretical means between two models. A 95% <a href="https://en.wikipedia.org/wiki/Confidence_interval">confidence interval</a> can be calculated from the SEM by adding and subtracting 1.96 × SEM from the mean score.</p>
+<h3>Recommendation #2: Cluster standard errors</h3>
+<p>Many evals violate the above assumption of independently selected questions, and instead consist of groups of closely related questions. For example, several questions in a reading-comprehension eval may ask about the same passage of text. Popular evals that follow this pattern include <a href="https://aclanthology.org/N19-1246/">DROP</a>, <a href="https://arxiv.org/abs/1808.07036">QuAC</a>, <a href="https://aclanthology.org/D17-1082/">RACE</a>, and <a href="https://arxiv.org/abs/1806.03822">SQuAD</a>.</p>
+<p>For these evals, each question’s selection from the “question universe” is no longer independent. Because including several questions about the same passage of text will yield less information than selecting the same number of questions about different passages of text, a naive application of the Central Limit Theorem to the case of non-independent questions will lead us to underestimate the standard error—and potentially mislead analysts into drawing incorrect conclusions from the data.</p>
+<p>Fortunately, the problem of <a href="https://en.wikipedia.org/wiki/Clustered_standard_errors">clustered standard errors</a> has been extensively studied in the social sciences. When the inclusion of questions is non-independent, we recommend clustering standard errors on the unit of <a href="https://en.wikipedia.org/wiki/Randomization">randomization</a> (for example, passage of text), and we provide applicable formulas in our paper.</p>
+<figure class="article-figure"><img data-nimg="1" src="https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Ff6f90f93dc66380904709a3ef4d63b92332871fd-2401x1260.png&amp;w=3840&amp;q=75" srcset="/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Ff6f90f93dc66380904709a3ef4d63b92332871fd-2401x1260.png&amp;w=3840&amp;q=75 1x" class="article-image"/><figcaption>If questions arrive in related clusters—a common pattern in reading-comprehension evals—eval scores will be more spread-out compared to the non-clustered case.</figcaption></figure>
+<p>In practice, we have found that clustered standard errors on popular evals can be over three times as large as naive standard errors. Ignoring question clustering may lead researchers to inadvertently detect a difference in model capabilities when in fact none exists.</p>
+<h3>Recommendation #3: Reduce variance within questions</h3>
+<p>Variance is a measurement of how spread-out a random variable is. The variance of an eval score is the square of the standard error of the mean, discussed above; this quantity depends on the amount of variance in the score on each individual eval question.</p>
+<p>A key insight of our paper is to decompose a model’s score on a particular question into two terms that are added together:</p>
+<ul><li>The mean score (the average score that the model would achieve if asked the same question an infinite number of times—even if the model might produce a different answer each time); and</li><li>A random component (the difference between a realized question score and the mean score for that question).</li></ul>
+<p>Thanks to the <a href="https://en.wikipedia.org/wiki/Law_of_total_variance">law of total variance</a>, reducing the variance in the random component directly leads to a smaller standard error of the overall mean, and thus greater statistical precision. Our paper highlights two strategies for reducing variance in the random component depending on whether or not the model is asked to think step by step before answering (a prompting technique known as CoT, or chain-of-thought reasoning).</p>
+<p>If an eval uses chain-of-thought reasoning, we recommend resampling answers from the same model several times, and using the question-level averages as the question scores fed into the Central Limit Theorem. We note that the <a href="https://github.com/UKGovernmentBEIS/inspect_ai/">Inspect framework</a> correctly computes standard errors in this way via its <a href="https://inspect.ai-safety-institute.org.uk/scorers.html#sec-reducing-epochs"><em>epochs</em> parameter</a>.</p>
+<figure class="article-figure"><img data-nimg="1" src="https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fefef59a06ddeb530fa15f31dc0937f28f70f655b-2401x1260.png&amp;w=3840&amp;q=75" srcset="/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fefef59a06ddeb530fa15f31dc0937f28f70f655b-2401x1260.png&amp;w=3840&amp;q=75 1x" class="article-image"/><figcaption>If a model produces answers non-deterministically, then generating (and grading) several answers per question will result in less spread-out eval scores.</figcaption></figure>
+<p>If the eval does not use chain-of-thought reasoning (i.e., its answers are not “path dependent”), we note that the random component in the score may often be eliminated altogether using next-token probabilities from the language model. For example, if the correct answer to a multiple-choice question is “B”, we would simply use the probability of the model producing the token “B” as the question score. We are not aware of an open-source evals framework which implements this technique.</p>
+<h3>Recommendation #4: Analyze paired differences</h3>
+<p>Eval scores don’t have any meaning on their own; they only make sense in relation to one another (one model outperforms another model, or ties another model, or outperforms a person). But could a measured difference between two models be due to the specific choice of questions in the eval, and randomness in the models’ answers? We can find out with a <a href="https://en.wikipedia.org/wiki/Student%27s_t-test">two-sample <em>t</em>-test</a>, using only the standard errors of the mean calculated from both eval scores.</p>
+<p>However, a two-sample test ignores the hidden structure inside eval data. Since the question list is shared across models, conducting a <a href="https://en.wikipedia.org/wiki/Paired_difference_test">paired-differences test</a> lets us eliminate the variance in question difficulty and focus on the variance in responses. In our paper, we show how the result of a paired-differences test will be related to the <a href="https://en.wikipedia.org/wiki/Pearson_correlation_coefficient">Pearson correlation coefficient</a> between two models’ question scores. When the correlation coefficient is higher, the standard error of the mean difference will be smaller.</p>
+<p>In practice, we find the correlation of question scores on popular evals between frontier models to be substantial—between 0.3 and 0.7 on a scale of −1 to +1. Put another way, frontier models have an overall tendency to get the same questions right and wrong. Paired-difference analysis thus represents a “free” variance reduction technique that is very well suited for AI model evals. Therefore, in the interest of extracting the clearest signal from the data, our paper recommends reporting pairwise information—mean differences, standard errors, confidence intervals, and correlations—whenever two or more models are being compared.</p>
+<h3>Recommendation #5: Use power analysis</h3>
+<p>The flip side of the statistical significance coin is statistical power, which is the ability of a statistical test to detect a difference between two models, assuming such a difference exists. If an eval doesn’t have very many questions, confidence intervals associated with any statistical tests will tend to be wide. This means that models will need to have a large underlying difference in capabilities in order to register a statistically significant result—and that small differences will likely go undetected. Power analysis refers to the mathematical relationship between observation count, <a href="https://en.wikipedia.org/wiki/Power_(statistics)">statistical power</a>, the <a href="https://en.wikipedia.org/wiki/False_positive_rate">false positive rate</a>, and the <a href="https://en.wikipedia.org/wiki/Effect_size">effect size</a> of interest.</p>
+<p>In our paper, we show how to apply concepts from power analysis to evals. Specifically, we show researchers how to formulate a hypothesis (such as <em>Model A outperforms Model B by 3 percentage points</em>) and calculate the number of questions that an eval should have in order to test this hypothesis against the null hypothesis (such as <em>Model A and Model B are tied</em>).</p>
+<p>We believe that power analysis will prove helpful to researchers in a number of situations. Our power formula will inform evaluators of models about the number of times to re-sample answers from questions (see Recommendation #3 above), as well as the number of questions that may be included in a random subsample while retaining the desired power properties. Researchers might use the power formula to conclude that an eval with a limited number of available questions is not worth running on a particular pair of models. Developers of new evals may wish to use the formula to help decide how many questions to include.</p>
+<h3>Conclusion</h3>
+<p>Statistics is the science of measurement in the presence of noise. Evals present a number of practical <a href="https://www.anthropic.com/news/evaluating-ai-systems">challenges</a>, and a true <a href="https://www.apolloresearch.ai/blog/we-need-a-science-of-evals">science of evals</a> remains underdeveloped. Statistics can only form one aspect of a science of evals—but a critical one, as an empirical science is only as good as its measuring tools. We hope that the recommendations in our paper <a href="https://arxiv.org/abs/2411.00640"><strong>Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations</strong></a> will help AI researchers calculate, interpret, and communicate eval numbers with greater precision and clarity than before—and we encourage researchers in the AI community to explore other techniques from experiment design so that they may understand more exactly all the things that they want to measure.</p></div>
+      
+    </article>
+    
+  </body>
+</html>
