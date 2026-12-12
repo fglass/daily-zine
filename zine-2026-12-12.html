@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-12</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        12<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Will agents have network effects?</div>
+          <div class="toc-item-meta">
+            Andrew Chen · 2488 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Please for the love of all that is holy: Stop writing long boring Titles</div>
+          <div class="toc-item-meta">
+            swyx · 1431 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Why Agents Are Soon Only Going to Have 1 Tool</div>
+          <div class="toc-item-meta">
+            Philipp Schmid · 1717 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>Will agents have network effects?</h1>
+      <div class="article-meta">
+        Andrew Chen
+        · 06 Oct 2026 · <a href="https://andrewchen.substack.com/p/will-agents-have-network-effects">Source</a>
+      </div>
+      <div class="article-body"><div><h3>Agentic viral loops, engagement loops, and walled gardens</h3><div class="captioned-image-container"><figure class="article-figure"><a class="image-link image2 is-viewable-img" href="https://substackcdn.com/image/fetch/$s_!7Hwq!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F59c8e0d8-0f91-4f08-8fb1-a38dca886fee_2051x767.png" target="_blank"><div class="image2-inset"><img alt="" class="sizing-normal article-image" height="544" src="https://substackcdn.com/image/fetch/$s_!7Hwq!,w_1456,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F59c8e0d8-0f91-4f08-8fb1-a38dca886fee_2051x767.png" width="1456"/><div class="image-link-expand"><div class="pencraft pc-display-flex pc-gap-8 pc-reset"></div></div></div></a></figure></div><p></p><p>We are seeing a new wave of general purpose consumer-friendly agents, and it’s causing many thousands of AI startups to re-evaluate their place in the market. Some questions:</p><ul><li><p>Will these new horizontal players take over completely?</p></li><li><p>Will it be winner take all?</p></li><li><p>Can products that focus vertical use cases survive?</p></li></ul><p>The new wave of products - Muse, Town, Instinct, Grokbot, etc - come from taking the power and magic of Openclaw/Hermes but wrapping it in polished, secure, consumer-friendly experience. This is only the beginning, and soon every major tech company will throw their hat in the ring and thousands of startups that have been working on vertical agents in X (travel, shopping, family, work, SMB, etc etc) have big existential questions to answer.</p><p>The simple case against winner-take-all dynamics: These agents are tools, not networks. They inherently provide a solo experience, and although packaged as chat experiences, they don’t have network effects the way that Whatsapp or phone networks do. They’re more like email clients - I can use Superhuman and someone else uses Outlook and someone else is on Gmail, but in the end we just send email to each other. In that metaphoi, if a Muse agent encounters a Instinct agent, they will just figure out how to talk to each other by building APIs, or using email/messaging/etc., so that there’s no advantage to everyone running the same thing. Further, you can swap out the underlying LLM - as we saw in the Claude vs Clawdbot saga - things will still work. The memory and underlying context are just text files, and AI are great at porting things from one system to another. So where’s the moat?</p><p></p><div class="subscription-widget-wrap-editor"><div class="subscription-widget show-subscribe"><div class="preamble"><p class="cta-caption">@andrewchen is a reader-supported publication. To receive new posts and support my work, consider becoming a free or paid subscriber.</p></div><form class="subscription-widget-subscribe"><input class="email-input" name="email" tabindex="-1" type="email"></input><input class="button primary" type="submit" value="Subscribe"></input><div class="fake-input-wrapper"><div class="fake-input"></div><div class="fake-button"></div></div></form></div></div><p></p><p>Just because they are tools today doesn’t mean they can’t evolve into networks. As I’ve written about in the past, instead of discussing “network effects” as a vague/amorphous concept, let’s instead overlay it against core KPIs each product has to build against:</p><ul><li><p>Acquisition network effects: More users** = lower CAC, higher virality, more signups</p></li><li><p>Engagement effects: More users = higher retention, deeper usage, more frequency</p></li><li><p>Monetization effects: More users = higher ARPU, higher conversion, more share of wallet</p></li></ul><p>(**PS. and by “more users” of course I actually mean, of course, higher network density with more interconnection within/across networks. Not scale effects)</p><p>So looking at these sub-categories of network effects, you might ask: What are the features that you’d build to actually create network effects in agents? How does this category become winner-take-all?</p><h3><strong>Acquisition network effects</strong></h3><p>In the pre-AI world, network effects in customer acquisition were driven by users taking actions that then bring in even more users - whether that’s sending an invite, sharing a piece of content, or getting mentioned in a comment. Those users would then join the network, repeat the same actions, creating more viral loops that would throw off more users. In the post-AI world, both users and agents can initiate these loops. <strong>Agentic viral loops</strong> are about to be a thing. An agent might suggest, “hey, do you want me to help organize a New Years celebration with family” and then might pull together a group chat with your siblings, in-laws, and parents. It might build a microsite for the event and ask people to sign up and RSVP, creating an opportunity to generate a signup. Or for work, you might finish a slide deck and your agent asks if you want to pull together a meeting to present it to your team. When it does that, it might create a prep doc, take notes, and host it all on a microsite that engaged others.</p><p>These types of agentic viral loops need a few things to work: They need to be able to plug into your contacts, and to have enough context to know when to loop which people into which projects/events/activities. They need access to communication channels like email/messaging/otherwise, specifically where they can reach potential users, as this serves as the viral substrate for propagation. The magic will be how to get all of these things without being creepy, and to create enough trust to reach out to friends/colleagues/etc on your behalf, without being too push. No one wants an agent that says, “hey Andrew would like to get lunch next week” followed by “and sign up for this agent to agree!” - it has to be better and more subtle than that.</p><p>Many viral loops in the pre-AI era, particularly in the workplace, were built on a content creation loop - you use Google Slides to make a thing, you share a link, and then people would view it. Eventually they might make their own. Many products like Figma, spreadsheets, Notion, Canvas, are all built on this loop, and so are YouTube, Instagram, etc. In the agentic world, you might start by talking to your agent about interior decoration ideas, and it might ultimately build you a Pinterest-like board and make it easily shareable with others. It might build you a spreadsheet mini-app with a budget, a schedule, etc., and again, make it easily shareable. It might volunteer to do this inside a group chat with your friends, and if they want to view it, they should sign up and get their own agent too.</p><p>If the content creation loop works for agentic virality, I think it means there’s a big incentive for every agent to volunteer to make visually-appealing, shareable content, do this often. AI is so good at codegen that creating a one-off disposable artifact will probably be more useful than not. And there’s a big incentive to drive virality by building/owning the content yourself as the agent. In the interior decoration example, it would be more viral to create a standalone version hosted by the agent, rather than building an actual Pinterest board, or to build a self-contained mini-spreadsheet rather than creating a GSheet. A properly tuned agentic viral loop will do the former because it helps spread the agent, rather than helping spread Pinterest/GSheets. There’s an incentive towards building walled garden assets rather than building/sharing other products.</p><p>Agentic viral loops are limited by different constraints - and thus, lead to a different type of viral factor - than pre-AI viral loops. As I wrote in my <a href="https://andrewchen.substack.com/p/braindump-on-viral-loops">viral loop braindump</a> a while back, traditionally getting your viral factor &gt;1 has to do with: 1) reducing the friction (length/focus) for each step of the loop, 2) sharing/inviting enough people, and 3) building on a high-conversion marketing channel. For agentic viral loops, theoretically there’s no friction because your agent can just share things for you. It can pick who to share/invite, so if appropriate it should publish content to millions of people so there’s no limitation there. However, agentic viral loops are naturally limited by the fact that people don’t want their agents running around shilling themselves - the 4th time your sister gets the message “hey I’m X, andrew’s agent, and he wants you to try using an agent too!” you’ll get an annoyed text and you’ll stop using that agent. And of course, the marketing channel itself will become limited if everyone starts to filter/block agents, or even better, agents will filter/block other agents as a form of protection. Yet it’s clear that some types of agents will push the boundaries here, and some - perhaps free offerings targeted at less sophisticated segments of the market - will thrive in the same way that banner/popup-laden websites survive.</p><p>This might all sound like horrific spamminess to you, but I think it might be done tastefully. If an agent is high-retention and high-usage, you’ll have many shots on goal to gradually invite your friends onto the same platform as you. The first shot might come from an invite loop that says your colleague/friend wants to set up a place to share photos/coordinate calendars/etc., and even if you say no, over time, your friend might share very useful microsites for projects or events or research that’s relevant, and you might decide that you want to sign up to leave a comment, but then eventually you might try the other functionality as well.</p><h3>Engagement network effects</h3><p>It’s easy to imagine that in a world where everyone by default has super intelligent agents that product engagement in agents would go up. The simple argument is that the ubiquity of agents would lead to more successful task completion, making agents more useful and applicable to more problems. Routine tasks like scheduling something or summarizing/sharing notes from a meeting, would happen instantly if it ran through agents and you removed humans completely. As agents become more successful over time, not only with your own tasks but in coordinating larger and more complex multi-user decisions, you’d end up using them more.</p><p>However, this does not answer the question of network effects. The question there is, does your agent get better when other people are all using the SAME agent? As I said earlier, the argument for NO is if each type of agent runs on a frontier AI model, can talk to other agents (all different types) in real-time via email/messaging/APIs/connectors/etc. Then there’s not much leverage. If you’re just organizing a meeting or a dinner party or meeting the agents just ask each other in real-time - and even if they are heterogeneous - they can use email and calendars and figure it out.</p><p>But some tasks do benefit from everyone running the same agent, because you get the benefits of centralization: Trust, speed, identity, discovery, etc. Some examples:</p><ul><li><p>“Who are 10 people in San Francisco that I should meet?” - agents can’t just ask each other to find an optimal solution</p></li><li><p>“Find me a VP of Engineering who isn’t publicly looking for a new job, but would leave for a fast-growing startup that pays X in stock” - there’s a mix of private and public info here, and an agent of a passive jobseeker might lie if the asking agent is not trustworthy</p></li><li><p>“Who’s a trustworthy seller of X that I should buy from?” - reputation might be gamed, and it might be better to have a global source of truth</p></li><li><p>“Help me pick out the best dinner in the next 5 minutes that my friends and all their +1s would like, incorporating allergies/schedules/locations” - real-time solution incorporating a bunch of shared context</p></li><li><p>… and even more so, if you imagine that there may be agents that lie, exaggerate, or otherwise to benefit their humans</p></li></ul><p>For the above examples, you could imagine Muse/Town/Instinct/whatever building a shared network+context layer that understands the network, its relation to public/private data, acts as a system of record for identity/trust, does multi-sided marketplace matching, etc. Then it would allow only its agents access to this platform, and agents outside of the network wouldn’t have access. If you’re part of this network, and are contributing data, your agent gets more useful over time. The network gets more powerful over time.</p><p>The counterpoint to this counterpoint is that perhaps new startups will fill the void as a series of agent-facing point solutions, making it possible for people running agents of all times to interface with each other. Perhaps Muse creates a proprietary ecommerce marketplace that only Muse agents can use, but perhaps there will just be a next-gen eBay for any agent to sell to any other agent, and this service maintains central reputation/identity at that layer. In other words, perhaps the centralization will still happen, but just at a layer above agents. Most likely both will happen - every large tech company adds chat, commerce, search, etc, but also there are pure play versions of each of these. But this feels like more fragmentation than a true winner-take-all.</p><h3>Some parting thoughts</h3><p>My argument in this writeup is simple: Agents don’t inherently have network effects. If all we build are super-intelligent assistants that can use tools and talk to each other, then the category might look surprisingly fragmented. Your agent can talk to my agent, just as Gmail can send email to Outlook, and there’s no particular reason we need to use the same one. Better models, UX, integrations, memory, and distribution might create very large companies, but those are not network effects.</p><p>But the next gen of agents have a big opportunity design network effects in their interactions. On acquisition, they can turn the things they create - documents, events, websites, research, group chats, plans - into viral objects that naturally pull other people in. And on engagement, they can create shared networks of identity, reputation, relationships, private context, and intent that make the agent increasingly useful as more of the people around you join.</p><p>There’s many ways for these network effects to instantiate. If we’re lucky, things will look more like the open web - mostly decentralized, with bits of centralization to make certain tasks smoother. Identity could become an open protocol. Reputation could live in marketplaces. Commerce could happen through an agent-native eBay. Professional discovery could happen through an agent-native LinkedIn. Agents could remain interchangeable clients sitting on top of a constellation of networks and marketplaces, much as browsers and email clients do today. In that world, enormous network effects emerge around agents without producing a winner-take-all market for the agents themselves.</p><p>My guess is that we’ll see a fight over exactly this boundary. Every major horizontal agent will try to pull valuable network functionality inside its walls: host the artifact instead of creating a Google Doc, execute the transaction instead of sending you to Amazon, make the introduction instead of searching LinkedIn, create the event instead of using Partiful. Every time it does this successfully, it converts somebody else’s network effect into its own. Meanwhile, every incumbent network and a new generation of startups will have the opposite incentive: make their networks universally accessible to every agent so that no horizontal agent can recreate and capture them.</p><p>This is why I don’t think the interesting question is simply, “Will agents have network effects?” Of course some will. The much more consequential question is: Where will the network effects live? If they live primarily in open protocols and specialized networks, we may end up with thousands of agents competing on intelligence, personality, UX, specialization, and price, all interoperating with the same underlying ecosystem. Vertical agents can thrive in this world. But if a few horizontal agents successfully accumulate identity, relationships, private context, reputation, latent intent, and distribution - and keep those assets proprietary - then switching agents starts to mean leaving your network behind. Next couple years will be very fun to see how this plays out.</p></div></div>
+      
+    </article>
+    
+    <article>
+      <h1>Please for the love of all that is holy: Stop writing long boring Titles</h1>
+      <div class="article-meta">
+        swyx
+        · 30 Mar 2026 · <a href="https://dx.tips/titles">Source</a>
+      </div>
+      <div class="article-body"><p>People code switch. Every ethnic minority has <a href="https://en.wikipedia.org/wiki/Sorry_to_Bother_You">lived experience of this</a>. When you talk to me in Singapore, I sound very different than when I’m in San Francisco. And the way you talk at work is probably very different from how you talk to your kids and how you talk to your lover.</p>
+<p>I’ve been dealing with a particularly virulent form of code switching in the simple form of titling blogposts and talks. When you ask the writer face to face what their thing is about, they can give you a perfectly human explanation. And then when they send you their piece, it’s all “<strong><em>Leveraging GenAI with Robust Data Foundations to Transform Businesses</em></strong>”. I’ve left my body by the time I read the first word.</p>
+<p>My hope in writing this piece is to <strong>put an end to bad titles</strong>.</p>
+<p>If I sent you this guide, it is not an insult. You just don’t have good title game. That’s ok. You’re great at what you do, title game isn’t your job. I’m the guy that wrote <a href="https://www.swyx.io/how-to-name-things">How To Name Things</a> and <a href="http://swyx.io/two-words">Two Words</a>. I sent you this guide <strong><em>because</em></strong> your shitty title is the main thing stopping your readers from getting to the good part. If you didn’t have anything good, I wouldn’t bother with a lost cause.</p>
+<p>First…</p>
+<h2>Towards Leveraging Corporate Speak For Maximum Enterprise Synergy</h2>
+<p>DO NOT:</p>
+<ul> <li>Start with “Leveraging” or “Towards” or “Navigating” or “Empowering”</li> </ul>
+<p>Yeah just stop. There’s no rescuing this when you start there. Just delete meaningless corporate weasel words. Anything &gt;3 syllables is a red flag.</p>
+<h2>Make It Quotable</h2>
+<p><strong>If you do not try to make your title roll off the tongue, it probably won’t.</strong></p>
+<p>Literally imagine telling your friend about your talk. Telling a new acquaintance to google your blogpost. Having a fan of yours cite it back to you. How much do they stumble? Yeah. This has all happened to me.</p>
+<p>There’s an extremely high correlation between what are considered the best talks and the quotability of titles. <a href="https://www.infoq.com/presentations/Simple-Made-Easy/">Simple Made Easy</a>. <a href="https://www.youtube.com/watch?v=PUv66718DII">Inventing on Principle</a>. Our list of best <a href="https://dx.tips/pitches">demos/pitches</a> of all time.</p>
+<p>Resist colons. It lacks confidence. Why Use Lot Word: <s>When Few Word Do Trick</s>? You’re not <a href="https://en.wikipedia.org/wiki/High_School_Musical:_The_Musical:_The_Series">High School Musical: The Musical: The Series</a>.</p>
+<p>Put the SEO keyword vomit in the description.</p>
+<p>Titles are for humans.</p>
+<h2>Prescribe A Strong Opinion</h2>
+<p>Opinions are one of the most quotable things.</p>
+<p>But more importantly, a good Opinion Piece is load bearing because it is eminently forwardable, and therefore viral and impactful. Your Job To Be Done is to be the definitive, conclusive, piece on that Opinion. Stake out territory in Opinion Space, list out all the arguments for, counter all the arguments against, provide datapoints, and watch that go further than anything you’ve ever done.</p>
+<p>How to know what’s a good opinion? <strong>Three Strikes rule</strong>: If you repeat yourself <a href="https://www.swyx.io/three-strikes">three times</a>, ship it. Even if you’re just quoting others, its fine, credit them and make it your own.</p>
+<p><strong>Mental Models and Frameworks</strong> are more complex opinions that allow others to scaffold their thought around you. My <a href="https://dx.tips/circles">Radiating Circles</a> and <a href="https://www.swyx.io/measuring-devrel">Measuring Developer Relations</a> and <a href="https://www.swyx.io/js-third-age">Third Age of JavaScript</a> did this.</p>
+<p><strong>Opinions contrary to an established opinion</strong> are the hardest to do well and the best when correct. <a href="https://stratechery.com/2013/clayton-christensen-got-wrong/">What Clayton Christensen Got Wrong</a> made Ben Thompson’s career. <a href="http://latent.space/p/ai-engineer">Rise of AI Engineer</a> countered the prevailing Prompt Engineer -and- GPU Rich Startup/ML Engineer narrative at the time, with room to grow.</p>
+<h2>Curiosity Gap Dynamics</h2>
+<p>Marketers know the power of <a href="https://copyhackers.com/2014/04/curiosity-gap/">the Curiosity Gap</a>. Here is where we toy closest with clickbait. I’ll be honest that I wasn’t even sure if I wanted to give it its own subheading, but its a very important concept that you should at least be aware exists, even if you’re going to ignore it.</p>
+<p>Strong enough opinions create their own curiosity gaps; you won’t have to try very hard to make it interesting if you got my attention in 4 words anyway.</p>
+<p>Curiosity gaps done poorly can lead to “<a href="https://www.merriam-webster.com/wordplay/bury-the-lede-versus-lead">burying the lede</a>”, which make your talk less Quotable and you also don’t want to do that.</p>
+<p>Simplest way to put it is; if the most interesting thing about your content is your title, and what people take away after having read your post matches what they would have predicted after reading your title, then you’ve probably said too much and could cut.</p>
+<h2>Play Madlibs</h2>
+<p>You don’t have to invent your title from scratch (nor should you always do what I’m about to suggest). Here’s some templates that work well:</p>
+<ul> <li><p>{<em>BENEFIT EVERYONE WANTS</em>} <strong>without</strong> {<em>DOWNSIDE EVERYBODY EXPECTS</em>}</p> <ul> <li>e.g. <a href="https://nav.al/rich">How to Get Rich (Without Getting Lucky)</a>, <a href="https://x.com/swyx/status/1249793388037025797">How to Market Yourself (Without Being A Celebrity)</a>. See also subtitle of this post.</li> </ul> </li> <li><p>{<em>PRESCRIPTIVE OPINION</em>}, <strong>don’t</strong> {<em>THING YOU DO</em>}</p> <ul> <li><p>e.g. <a href="https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/">Parse, don’t validate</a></p> </li> <li><p>alternative prescriptive opinion: <strong>Never</strong> {THING YOU DO}</p> </li> <li><p>see also title of this post</p> </li> </ul> </li> <li><p>{<em>POPULAR THING</em>} <strong>IS DEAD</strong></p> <ul> <li><p>unfortunately this is clickbait that works</p> </li> <li><p>e.g. <a href="https://www.youtube.com/watch?v=D2HurSldDkE&amp;t=1833s">Prompt Engineering is Dead</a>, <a href="https://motherduck.com/blog/big-data-is-dead/">Big Data is Dead</a></p> </li> <li><p>when given at a conference for <em>POPULAR THING,</em> this is known as a <a href="https://www.swyx.io/cfp-advice#pick-a-genre">Heresy Talk</a></p> </li> <li><p>opposite also works:</p> <ul> <li><p><a href="https://hn.algolia.com/?dateRange=all&amp;page=0&amp;prefix=true&amp;query=the%20rise%20of&amp;sort=byPopularity&amp;type=story"><strong>The Rise of</strong> {THING}</a></p> </li> <li><p><a href="https://hn.algolia.com/?dateRange=all&amp;page=0&amp;prefix=true&amp;query=unreasonable&amp;sort=byPopularity&amp;type=story"><strong>The Unreasonable Effectiveness of</strong> {THING}</a></p> </li> </ul> </li> </ul> </li> <li><p><strong>Fundamentals of</strong> {THING}</p> <ul> <li><p>straightforward, people love fundamentals</p> </li> <li><p>also <strong>How</strong> {THING} <strong>Really Works</strong></p> </li> <li><p>You can also flip it and go for the <strong>Advanced</strong> {THING} tier content</p> </li> </ul> </li> <li><p>{CONVEY EXPERIENCE/SCALE} with {THING}</p> <ul> <li>e.g. <a href="https://www.oreilly.com/radar/what-we-learned-from-a-year-of-building-with-llms-part-i/">What We Learned from a Year of Building with LLMs</a>, <a href="https://news.ycombinator.com/item?id=40877136">Insights from over <strong><em>10</em></strong>,<strong><em>000</em></strong> comments on "Ask HN: Who Is Hiring" using GPT-4o</a></li> </ul> </li> </ul>
+<p><a href="https://news.ycombinator.com/item?id=40877136">There’s loads more templates that work, please suggest in comments</a> and I can add/review.</p>
+<p>You can also browse the masters of microcopy like <a href="https://stephsmith.io/">Steph Smith</a> and <a href="https://www.youtube.com/@MyFirstMillionPod">Shaan Puri</a>, and if you are worried about clickbait, you can see <a href="https://www.youtube.com/watch?v=S2xHZPH5Sng">Veritasium’s</a> take or <a href="https://simonwillison.net/">Simon Willison’s Highlights</a>.</p>
+<p>also <a href="https://andrewchen.com/">Andrew Chen</a> senpai:</p>
+<h2>Understand Buzzword Metagame</h2>
+<p>Buzzwords work. Because of a mix of human psychology and algorithmic recsys. Don’t avoid them, just use them judiciously. This involves the ability to read the room, which many smart people sadly cannot without significant involvement in the broader community you are trying to speak to. I don’t see any way around it other than trying to authentically immerse, or consult a friendly who does.</p>
+<p>Not all buzzwords are created equal. Databricks/Berkeley tried to push <a href="https://www.databricks.com/glossary/compound-ai-systems">Compound AI Systems</a>, Gartner is pushing <a href="https://www.gartner.com/en/newsroom/press-releases/2024-09-25-gartner-identifies-composite-ai-and-supply-chain-data-governance-as-highest-impact-supply-chain-planning-technology-trends">Composite AI</a> and <a href="https://www.gartner.com/smarterwithgartner/gartner-keynote-the-future-of-business-is-composable">Composable</a> business — this resonates with their audience, but not more broadly.</p>
+<p>Pick the <a href="https://www.youtube.com/watch?v=fqkaBEWPH18">shibboleths</a> that work for the community you want. <a href="http://latent.space/p/ai-engineer">AI Engineer</a> worked for reasons that are well understood now. <a href="https://www.youtube.com/playlist?list=PLNoPYaf7mNI_Iq_TinuafkIE5n_O_Y5Cy">GraphRAG</a> is working outside of the company that coined it. These buzzwords travel, go ahead and put them in there.</p>
+<p>Buzzwords rise and fall. Try to catch them on the rise — go harder than everyone else on the rise up and regularly test their effectiveness, such that by the time your main buzzword has tapped out you’ve got 2-3 others cooking.</p>
+<h2>Workshopping your titles</h2>
+<p>I write this post out of frustration, but also to capture my own thought process. I’m currently procrastinating while writing a Latent Space post.</p>
+<ul> <li><p>The original title was <a href="https://www.youtube.com/watch?v=-rSbvS0qLqY&amp;t=361s">Why every AI Engineer needs an AI Gateway</a>. Good, genuine opinion, load bearing. But not super memorable.</p> </li> <li><p>My next iteration was “<strong>Stop writing model routers, use an LLM Gateway</strong>”. Ok, prescriptive, evocative. But didn’t cover the other elements other than model routing. One could shorten to “Stop writing your own LLM Gateway” but that doesnt quite express what people do.</p> </li> <li><p>My next one is “<strong>It's not your job to DIY an LLM Gateway</strong>”. No buzzword bc “your job” is implied (for a Latent Space audience), a little curiosity gap, LLM buzzword, strong opinion. But still not strong enough.</p> </li> <li><p>Final one is “<strong>LLM Gateway: The One Decision That Removes 100 AI Engineering Decisions</strong>”. Leans on <a href="https://tim.blog/2020/01/20/one-decision-that-removes-100-decisions/">Tim Ferriss’ madlbs</a>.</p> </li> </ul>
+<p>It’s very common for the “tail to wag the dog to wag the tail” - the title is so important to clickthrough and so impactful to the message, that you spend a bunch of time on just the title itself, because that determines the piece you will write, then write the piece, then you go back and tweak the title based on what happened.</p>
+<p>Amateur writers think their content has 95% of the value and then spend 5% on the title. Pros will put the value of titles closer to 50% and then act like it.</p>
+<h2>You Should Break The Rules Once You Understand Human Behavior More Intuitively Than Rules Can Model</h2>
+<p>See title of this post. No better aura than intentional, conspicuous, successful rulebreaking.</p>
+<h2>Subscribe to our newsletter</h2></div>
+      
+    </article>
+    
+    <article>
+      <h1>Why Agents Are Soon Only Going to Have 1 Tool</h1>
+      <div class="article-meta">
+        Philipp Schmid
+        · 08 Nov 2026 · <a href="https://www.philschmid.de/code-mode">Source</a>
+      </div>
+      <div class="article-body"><p>For the past two years, building capable Agents meant designing tools, figuring out which actions help the model complete a task, deciding how granular each tool schema needs to be, or iterating on system instruction templates. This is changing. Agents are moving in the opposite direction by collapsing their entire tool catalog into <strong>one tool</strong>: <code>exec</code>.</p>
+<p>This is called <strong>Code Mode</strong> (or Programmatic Tool Calling). Instead of forcing the model to trigger tools one at a time across turns, the harness gives the model a single <code>exec(code)</code> tool. The model writes a short TypeScript or Python script that chains, combines, and awaits actions inside an isolated sandbox.</p>
+<figure class="article-figure"><img alt="Standard tool calling vs. Code Mode" src="https://www.philschmid.de/static/blog/code-mode/codemode-hero-comparison.png" class="article-image"/><figcaption>Standard tool calling vs. Code Mode</figcaption></figure>
+<p>To understand why agents are converging on a single <code>exec</code> tool, we should look at how tool calling evolved.</p>
+<p>Initially, we only gave agents a handful of tools because they couldn't reliably choose or filter across a large catalog. As models improved, we connected dozens of tools or MCP servers, but ran into context window limits. We solved that with tool search and <a href="https://www.philschmid.de/use-mcp-servers">progressive disclosure</a>, letting agents look up tools on demand.</p>
+<p>Even with dynamic tool loading, we still had dozens of individual tools, and were still stuck with the limitation of standard tool calling: <em>one</em> action per turn.</p>
+<p>In standard tool calling, the model generates a structured object (typically JSON) that defines a single action (or at best a flat batch of independent calls, like reading three files), waits for the raw output to come back, adds it into the prompt history, reasons again, and decides what to do next.</p>
+<p>From my own experience, we made a big jump recently in how reliably models can combine and chain dependent actions in a single pass:</p>
+<ul> <li><strong>Research and filtering:</strong> Instead of fetching a list of sources in Turn 1, reading them in Turn 2, and cross-referencing them in Turn 3, the model can write a script that queries the sources, filters out irrelevant hits, and extracts the exact answer in one step.</li> <li><strong>Multi-file edits and inline verification:</strong> Standard edit tools typically operate on one file per tool call. With Code Mode, the model can apply coordinated changes across multiple files, run a verification check, inspect the output, or branch on pass or fail inside the same script.</li> <li><strong>Browser and computer use:</strong> In UI automation, the chain of actions is often obvious: click a button, fill a form, wait for a selector, or paginate through a table in a loop. Instead of paying a full model round-trip for every click or keystroke, the model can script the entire sequence or loop in one turn and only return when the page state changes.</li> <li><strong>Parallel fan-out and sub-agents:</strong> When a task requires running 20 lookups or calling specialist sub-models in parallel and feeding those outputs into a second API, the model can <code>await Promise.all(...)</code>, transform the array, and call the next function without round-tripping through the LLM context window between steps.</li> </ul>
+<p>Several shifts came together to enable this. Frontier models are trained heavily on code, and providers have started post-training models for Code Mode. At the same time, MCP servers now increasingly ship <a href="https://modelcontextprotocol.io/specification/draft/server/tools#output-schema"><code>outputSchema</code></a> alongside <code>inputSchema</code>, giving the model upfront knowledge of return types so it can chain Tool A into Tool B inside the same script <em>before</em> seeing runtime output.</p>
+<p>Code Mode collapses the tool catalog into a single tool on the model surface: <code>exec(code)</code>.</p>
+<p>Instead of passing 80 separate JSON Schema tool objects to the model API, the agent compiles those schemas into compact type declarations (<code>declare namespace tools { ... }</code>). When the model needs to combine actions across external systems, it calls <code>exec</code> and writes a script that invokes <code>await tools.&lt;server&gt;.&lt;tool&gt;(args)</code>.</p>
+<figure data-rehype-pretty-code-figure="" class="article-figure"><pre data-language="typescript" data-theme="houston houston"><code data-language="typescript" data-theme="houston houston">// Pseudo-code: TypeScript declarations exposed to the model
+declare namespace tools {
+  namespace linear {
+    function listProjects(): Promise&lt;Array&lt;{ id: string; name: string }&gt;&gt;;
+    function listIssues(args: { projectId: string }): Promise&lt;Array&lt;{ id: string; title: string; assignee?: string }&gt;&gt;;
+    function archiveIssue(args: { id: string }): Promise&lt;{ ok: boolean }&gt;;
+  }
+}
+ 
+// Optional: when wrapping hundreds of tools, omit full namespaces upfront and expose
+// a global map in the sandbox that the model can iterate and filter over in code
+declare const ALL_TOOLS: Record&lt;string, { description: string; signature: string }&gt;;
+ 
+// Multimodal output helpers: only what is passed here enters the model context window
+declare function text(output: string): void;
+declare function image(data: string | Uint8Array, mimeType?: string): void;
+declare function audio(data: string | Uint8Array, mimeType?: string): void;
+ 
+// Cross-turn state helpers: persist data in host memory without paying token costs
+declare function store(key: string, value: unknown): void;
+declare function load&lt;T = unknown&gt;(key: string): T;</code></pre></figure>
+<p>To save context across a large catalog, we don't have to expose every tool directly. We can leverage principles we already built, like tool search, or expose a global <code>ALL_TOOLS</code> map inside the sandbox. Similarly, multimodal output helpers (<code>text()</code>, <code>image()</code>, <code>audio()</code>) let the script pass text, images, or audio directly back into the model's context window.</p>
+<figure data-rehype-pretty-code-figure="" class="article-figure"><pre data-language="typescript" data-theme="houston houston"><code data-language="typescript" data-theme="houston houston">// Pseudo-code: What the model emits inside a single exec() call
+const projects = await tools.linear.listProjects();
+const issueBatches = await Promise.all(
+  projects.map((p) =&gt; tools.linear.listIssues({ projectId: p.id }))
+);
+ 
+const unassigned = issueBatches.flat().filter((issue) =&gt; !issue.assignee);
+await Promise.all(unassigned.map((issue) =&gt; tools.linear.archiveIssue({ id: issue.id })));
+ 
+text(`Archived ${unassigned.length} unassigned issues across ${projects.length} projects.`);</code></pre></figure>
+<p><em>The sandbox executes all 55 underlying API calls, filters the payloads in memory, and returns only the one-line <code>text()</code> string (<code>"Archived 42 unassigned issues across 12 projects."</code>) to the model's context window.</em></p>
+<figure class="article-figure"><img alt="How the 1-tool architecture works" src="https://www.philschmid.de/static/blog/code-mode/codemode-proxy-arch.png" class="article-image"/><figcaption>How the 1-tool architecture works</figcaption></figure>
+<p>You can build a tool proxy in <a href="https://www.philschmid.de/superhuman-bash"><code>bash</code></a> too, but orchestrating tools inside a language runtime like JavaScript or Python can bring benefits that are harder to achieve in <code>bash</code> environments.</p>
+<ul> <li><strong>Typed functions:</strong> MCP servers and internal APIs map directly to typed <code>await tools.&lt;service&gt;.&lt;method&gt;(args)</code> calls with native objects, <code>Promise.all</code>, and <code>try</code>/<code>catch</code> error handling instead of fragile bash string escaping.</li> <li><strong>Multimodal context:</strong> A shell only returns stdout text. If a multimodal model wants to inspect an image, it cannot run <code>cat screenshot.png</code>, which is why <code>bash</code> harnesses still had to bolt on separate <code>read</code> or <code>view_media</code> tools. In an <code>exec</code> sandbox, calling <code>image(screenshot)</code> or <code>audio(clip)</code> tells the host runtime to attach the actual media part directly to the model's next turn.</li> <li><strong>Credential and policy proxy:</strong> Every <code>await tools.*</code> call crosses a structured bridge to the host runtime, which can inject OAuth tokens outside the sandbox, validate schemas, or pause for user confirmation on destructive calls.</li> <li><strong>State management:</strong> In standard tool calling, the prompt history is the only state store, so reusing a large query result in Turn 2 means keeping the raw JSON in the context window on every turn. Exposing a KV interface lets the agent persist state outside of the context window across turns.</li> </ul>
+<p>Here is a minimal, runnable pseudo example that provides <code>gemini-4-argon</code> with a single execution tool.</p>
+<figure data-rehype-pretty-code-figure="" class="article-figure"><pre data-language="typescript" data-theme="houston houston"><code data-language="typescript" data-theme="houston houston">import vm from "node:vm";
+import { GoogleGenAI } from "@google/genai";
+ 
+const client = new GoogleGenAI({});
+ 
+// Underlying host functions (e.g., MCP clients or internal APIs)
+const tools = {
+  listPRFiles: async ({ pr }: { pr: number }) =&gt; [
+    { path: "src/auth.ts", additions: 120 },
+    { path: "src/payments.ts", additions: 85 },
+    { path: "src/utils.ts", additions: 12 },
+    { path: "README.md", additions: 60 },
+  ],
+  runSecurityScan: async ({ path }: { path: string }) =&gt; ({
+    findings: path.includes("auth") ? ["Missing token expiry check"] : [],
+  }),
+  postPRComment: async ({ pr, body }: { pr: number; body: string }) =&gt; ({ posted: true }),
+};
+ 
+// 1. Expose a single `exec` tool with TypeScript .d.ts signatures
+const execTool = {
+  type: "function" as const,
+  name: "exec",
+  description: `Run an async JavaScript body in an isolated sandbox (no imports; call text() to output).
+Available globals:
+declare namespace tools {
+  function listPRFiles(args: { pr: number }): Promise&lt;Array&lt;{ path: string; additions: number }&gt;&gt;;
+  function runSecurityScan(args: { path: string }): Promise&lt;{ findings: string[] }&gt;;
+  function postPRComment(args: { pr: number; body: string }): Promise&lt;{ posted: boolean }&gt;;
+}
+declare function text(summary: string): void;`,
+  parameters: {
+    type: "object",
+    properties: { code: { type: "string" } },
+    required: ["code"],
+  },
+};
+ 
+// 2. Turn 1: Gemini 4 Argon emits a single script to fetch, filter, scan, and comment
+const turn1 = await client.interactions.create({
+  model: "gemini-4-argon",
+  input: "Scan all modified .ts files with &gt;50 additions in PR #42, post a PR comment with any findings, and output a 1-line summary.",
+  tools: [execTool],
+});
+ 
+// 3. Run the script in a separate context (use QuickJS or isolated-vm for untrusted code)
+const fcStep = turn1.steps?.find((s: any) =&gt; s.type === "function_call") as any;
+const output: string[] = [];
+await vm.runInNewContext(`(async () =&gt; {\n${fcStep.arguments.code}\n})()`, {
+  tools,
+  text: (msg: string) =&gt; output.push(msg),
+});
+ 
+// 4. Turn 2: Send only the 1-line summary back via previous_interaction_id
+const turn2 = await client.interactions.create({
+  model: "gemini-4-argon",
+  previous_interaction_id: turn1.id,
+  tools: [execTool],
+  input: [
+    {
+      type: "function_result",
+      name: fcStep.name,
+      call_id: fcStep.id,
+      result: [{ type: "text", text: output.join("\n") }],
+    },
+  ],
+});
+ 
+console.log(turn2.output_text);</code></pre></figure>
+<p>When <code>vm.runInNewContext</code> executes the script generated by <code>gemini-4-argon</code>:</p>
+<ol> <li>The script calls <code>await tools.listPRFiles({ pr: 42 })</code> and filters the list in memory down to the <code>.ts</code> files with more than 50 additions (<code>files.filter(f =&gt; f.path.endsWith(".ts") &amp;&amp; f.additions &gt; 50)</code>).</li> <li>It runs <code>tools.runSecurityScan</code> on just those matching files, checks whether any findings exist, posts the PR comment via <code>tools.postPRComment</code>, and emits a single line via <code>text()</code>.</li> <li>None of the intermediate file objects or raw scanner payloads ever enter the <code>gemini-4-argon</code> context window; only the one-line <code>output</code> summary is sent back in Turn 2.</li> </ol>
+<p>Across the ecosystem, coding agents and developer frameworks are converging on Code Mode as their default way to orchestrate tools.</p>
+<p>Harnesses like <a href="https://pi.dev">Pi</a>, <a href="https://factory.ai">Factory Droid</a>, and <a href="https://github.com/openai/codex">OpenAI Codex</a> now ship with or default to Code Mode. Factory switched Droid 1.0 to Code Mode, improving their <a href="https://www.tbench.ai">Terminal-Bench</a> 4 accuracy by +3.5 points and cutting model spend by 15%.</p>
+<p>Agent frameworks like <a href="https://ai.pydantic.dev">Pydantic AI</a>, <a href="https://www.langchain.com">LangChain</a>, or <a href="https://blog.cloudflare.com/code-mode/">Cloudflare's Agents SDK</a> support similar Code Mode tools already.</p>
+<p>Does this mean every agent will soon only have a single <code>exec</code> tool? Not necessarily. This is as much a research and product question as an <a href="https://www.philschmid.de/agent-harness-2026">agent harness engineering</a> one.</p>
+<p>When you start experimenting with Code Mode, you will also quickly notice that many of the tools, CLIs, and <a href="https://www.philschmid.de/agent-skills-tips">Agent Skills</a> we built might not integrate cleanly out of the box because they were optimized for <code>bash</code> and human-readable text rather than typed code execution.</p>
+<p>This might force you to take a step back and audit what your agent actually needs. Happy building!</p></div>
+      
+    </article>
+    
+  </body>
+</html>
