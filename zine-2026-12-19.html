@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-19</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        19<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">The Self-Help Trap: What 20+ Years of “Optimizing” Has Taught Me</div>
+          <div class="toc-item-meta">
+            Tim Ferriss · 3114 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Zen of AI Coding</div>
+          <div class="toc-item-meta">
+            Yoav Aviram · 1912 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>The Self-Help Trap: What 20+ Years of “Optimizing” Has Taught Me</h1>
+      <div class="article-meta">
+        Tim Ferriss
+        · 08 Mar 2026 · <a href="https://tim.blog/2026/03/04/the-self-help-trap/">Source</a>
+      </div>
+      <div class="article-body"><figure class="article-figure"><img alt="" data-lazy-sizes="(max-width: 1000px) 100vw, 1000px" data-lazy-src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1" data-lazy-srcset="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1 1024w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=300%2C225&amp;ssl=1 300w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=768%2C576&amp;ssl=1 768w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1536%2C1152&amp;ssl=1 1536w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?w=1600&amp;ssl=1 1600w" data-ll-status="loaded" data-recalc-dims="1" sizes="(max-width: 1000px) 100vw, 1000px" src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?w=1600&amp;ssl=1" srcset="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1 1024w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=300%2C225&amp;ssl=1 300w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=768%2C576&amp;ssl=1 768w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1536%2C1152&amp;ssl=1 1536w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?w=1600&amp;ssl=1 1600w" class="article-image"/><figcaption>One danger of modern self-help.</figcaption></figure>
+<blockquote> <p><strong>“We cannot reason ourselves out of our basic irrationality. All we can do is to learn the art of being irrational in a reasonable way.”<br/></strong> — Aldous Huxley, <em>Island</em></p> </blockquote>
+<p>It was cold out, but none of us were cold.</p>
+<p>I sat with five men in the mountains of Montana. As the sun set, the fire in the center cast dancing light on our faces. Reclined against fallen trees in a tight circle, we ate mushrooms and fish we’d found under trees and along streams. The whole crew burst into laughter yet again, and one of the guides passed around a fresh batch of pine needle tea.</p>
+<p>Bathed in warmth, I took off a layer and glanced skyward through an opening in the trees. The stars shone like crystals on black velvet, and the show—the biggest meteor shower of the year—was starting.</p>
+<p>In that moment, there was nothing to do. Nothing to improve. Nothing to fix.</p>
+<p>It was perfect.</p>
+<p>***</p>
+<p>The older I get, the more I think that self-help can be a trap. Sometimes the cure is worse than the disease. I say this after ~20 years of writing self-help and a lifetime of consuming it.</p>
+<p>Spend enough time in the world of “improvement,” and you’ll notice something strange: The people most obsessed with self-help are often the least helped by it. Behind the smiles and motivational quotes, behind closed doors and after a drink or two, the truth is that they’re not able to outsmart their worries.</p>
+<p>On one hand, perhaps this unhappiness is precisely what lands one in self-development in the first place, right? I long assumed this about myself, and it’s partially true.</p>
+<p>On the other hand, what if self-help <em>itself</em> is actually creating or amplifying unhappiness?</p>
+<p><em>Modern self-help contains an in-built flaw:</em></p>
+<p><strong><em>To continually improve yourself, you must continually locate the ways you are broken.</em></strong></p>
+<p>Fortunately, there are a few perspective shifts that make all the difference. It took me embarrassingly long to figure them out.</p>
+<p>To get started, let’s take a fresh look at an old concept.</p>
+<h3><strong>MASLOW’S HIERARCHY OF NEEDS?</strong></h3>
+<blockquote> <p><strong>“I suppose it is tempting, if the only tool you have is a hammer, to treat everything as if it were a nail.”<br/></strong>― Abraham Maslow</p> </blockquote>
+<p>Maslow’s Hierarchy of Needs has captured the minds of hundreds of millions. It offers simplicity in a terrifyingly complex world.</p>
+<p>Abraham Maslow’s “<a href="https://psychclassics.yorku.ca/Maslow/motivation.htm">A Theory of Human Motivation</a>” (1943) contains five levels, which are typically presented like the below pyramid. This one is pulled from <a href="https://en.wikipedia.org/wiki/Maslow%27s_hierarchy_of_needs">the Wikipedia entry</a> on the subject:</p>
+<figure class="article-figure"><img alt="" data-lazy-sizes="(max-width: 1000px) 100vw, 1000px" data-lazy-src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=1024%2C576&amp;ssl=1" data-lazy-srcset="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=1024%2C576&amp;ssl=1 1024w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=300%2C169&amp;ssl=1 300w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=768%2C432&amp;ssl=1 768w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=1536%2C864&amp;ssl=1 1536w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?w=1920&amp;ssl=1 1920w" data-recalc-dims="1" src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.png?resize=1024%2C576&amp;ssl=1" class="article-image"/></figure>
+<p>We’ve all seen it. Clear as day, you can see the goal post at the top: self-actualization.</p>
+<p>LFG! It’s time to journal and 80/20 myself! Pass me a shaman and some modafinil.</p>
+<p>That’s the mission. That’s the point.</p>
+<p>Right?</p>
+<p>But hold on. A critical footnote got lost in the shuffle. In his later writings, especially notes compiled in <a href="https://www.amazon.com/Farther-Reaches-Human-Nature/dp/0140194703?tag=offsitoftimfe-20"><em>The Farther Reaches of Human Nature</em></a> (1971), Maslow added a <em>sixth</em> level above self-actualization:</p>
+<p><strong>Self-transcendence.<br/>
+<br/>
+</strong>That update never quite made it out of the crib. The consultants are to blame, but that comes later.</p>
+<p><strong>Self-transcendence means going beyond the self</strong> — seeking connection with something greater, such as service to others, nature, art, or the divine. Why is it important? Well, for one thing, as <a href="https://tim.blog/2014/10/15/money-master-the-game/">Tony Robbins</a> put it at an event long ago: “‘I, I, I, me, me, me’ gets to be a really fucking boring song.”</p>
+<p>But it’s not just a boring song; it’s dangerous to your health.</p>
+<h3><strong>DON’T BE A SOMO</strong></h3>
+<blockquote> <p><strong>“The man who renounces himself, comes to himself.” <br/></strong>— Ralph Waldo Emerson</p> </blockquote>
+<p>Self-help is dangerous precisely because it easily becomes self-fixation.</p>
+<p>A focus on improving the self usually first requires finding problems with the self. This is quite the pickle. In a society that rewards problem-solving, you can end up hallucinating or exaggerating unease in order to fix it. This leaves you always in the red, always one step behind. Imagine a dog chasing its tail that has committed to being unhappy until it catches the tail… but it’s always just a few inches short. Still, it whirls around and around, “doing the work.” Perfection always recedes by one more book, one more seminar, one more habit tracker.</p>
+<p>Put in more colorful terms, misdirected self-help turns you into a self-obsessed masturbatory <a href="https://en.wikipedia.org/wiki/Ouroboros">ouroboros</a> (SOMO).</p>
+<p>To remind me of the SOMO risk, I have this sticker on my laptop:</p>
+<figure class="article-figure"><img alt="" data-lazy-sizes="(max-width: 1000px) 100vw, 1000px" data-lazy-src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1" data-lazy-srcset="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1 1024w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=300%2C225&amp;ssl=1 300w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=768%2C576&amp;ssl=1 768w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1536%2C1152&amp;ssl=1 1536w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?w=1600&amp;ssl=1 1600w" data-recalc-dims="1" src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image.jpeg?resize=1024%2C768&amp;ssl=1" class="article-image"/><figcaption><em><em>A picture is worth a thousand social media posts about yourself. Sticker from </em><a href="https://theporouswalker.com/products/plant-copy?_pos=1&amp;_sid=27cbc0341&amp;_ss=r"><em>Porous Walker</em></a><em>.</em></em></figcaption></figure>
+<p>Now, to be clear, I still love self-help. Ain’t no way Timmy can give up the sauce. There’s a place for it.</p>
+<p>From The Bible to Seneca, and from Ben Franklin to Stephen Covey and far beyond, there’s a lot of valuable advice worth taking. I used to mainline it all – no time to waste! – and jump straight into action. This did some good, but there was a lot of collateral damage.</p>
+<p>Why?</p>
+<p>Because there are at least three “tectonic plates of self-help” that I couldn’t see for decades, and they dictate how much net-positive or net-negative comes from all the striving. Before you sprint, you want to calibrate your direction.</p>
+<h3><strong>THE THREE TECTONIC PLATES OF SELF-HELP</strong></h3>
+<blockquote> <p><strong>“As to methods there may be a million and then some, but principles are few. The man who grasps principles can successfully select his own methods. The man who tries methods, ignoring principles, is sure to have trouble.”</strong><br/>— Harrington Emerson</p> </blockquote>
+<p>In the last few years, my life has become much more of a joy than a grind, and that’s because I’ve focused on three tectonic plates.</p>
+<p>Let’s take a close look at each.</p>
+<h3><strong>1. Intention</strong></h3>
+<p><em><strong>Individual or Social?</strong><br/>
+</em><br/>
+Americans, in particular, worship at the altar of the rugged individualist. There are clear upsides to this. But steeped in a culture – offline and especially online – that puts the self on a pedestal, we can take self-improvement to be an end unto itself: a better self.</p>
+<p>But is it an end unto itself? Does it automatically produce good things? I now have my doubts.</p>
+<p>Here’s one analogy I’ve drawn for myself.</p>
+<p>Let’s pretend that life is the game of soccer. You can work on the mechanics of soccer by yourself. You can always get better at dribbling, shooting, and running drills as a solo practitioner. You can read dozens of books, study tape, and earn a PhD in the physics of ball flight. You can post videos of stunning shots on YouTube and get showered by emojis.</p>
+<p>But none of this is actually playing the game of soccer.</p>
+<p>You can spend your whole life preparing for, instead of playing, the game of life.</p>
+<p>But why would anyone, including yours truly, succumb to this?</p>
+<p>Subconsciously, it spares you from the messiest but most rewarding game of all: human interaction. Perhaps people hurt or traumatized you long ago. You might also justify the endless polishing, as I did, with some version of “Once I’ve perfected myself, then I’ll be ready for relationships.” But here’s the rub: that practice is exactly endless. You can always get better at dribbling and penalty kicks.</p>
+<p>Digging further, focusing on improving the self is often in service of trying to control the world, especially if things were unpredictable or unstable when growing up. Banish emotion, live by spreadsheets, and all can be well. All can be <em>controlled</em>, or so the illusion goes. But as soon as you’re interacting with – let alone depending on – other people, control as a construct goes out the window. And so we consciously or subconsciously avoid the messiness. This is also one of the reasons why a lot of optimizing achiever folks have a hard time in intimate relationships.</p>
+<p>So how do I think about “self-help” now, having realized all of the above?</p>
+<p>It is refreshingly simple: the goal is to build and improve my relationships. The sooner you get on the real field with real players, the sooner you can get to playing soccer and engaging with life. No more auto-fellating, even with the best of intentions. We’ve evolved over millions of years to be deeply social creatures, and the more you dodge that IN REAL PHYSICAL LIFE, the more you will suffer. This is why solitary confinement in prisons is often considered cruel and unusual punishment… and yet we do it to ourselves all the time.</p>
+<p>There are a few questions that help corral this tectonic plate of <em>intention</em>:</p>
+<ul> <li>How does any given “self-help” help me in my relationships, and how can I apply it with other people <em>today</em> or <em>this week</em>?</li> <li>How can I take the ship out of the harbor and test it where it counts?</li> </ul>
+<h3><strong>2. Audience</strong></h3>
+<p><strong><em>Do you have an audience for your self-development? If so, be careful.</em></strong></p>
+<p>Nary a minute can be spent on social media without bumping into a CAPS-rich “HOW X CHANGED MY LIFE” or a photo carousel of an ayahuasca retreat. If only Costa Rica got a dime for every bikini-clad healer under a waterfall!</p>
+<p>Welcome to the theater of performative self-help. I won’t belabor this, as we’ve all seen it, but I suggest reading about the <a href="https://www.gurwinder.blog/p/the-perils-of-audience-capture">insidious creep of audience capture here</a>, and don’t forge ahead in the fame game before reading <a href="https://tim.blog/2020/02/02/reasons-to-not-become-famous/">11 reasons not to become famous</a>. It’s hard to put the genie back in the bottle, so you should know what that genie will do to your life.</p>
+<p>But the truth is that most of us aren’t extreme examples of this. But even minor tendencies in this direction can do extreme damage over time.</p>
+<p>Below are a few questions that I’ve found helpful for nudging this particular tectonic plate in the right direction:</p>
+<ul> <li>If you couldn’t tell a soul about “the work” you’re doing, would you still do it? If not, you’re not developing yourself; you’re curating yourself. </li> <li>How has sharing your personal development created tradeoffs? </li> <li>If you <em>had to</em> take down 20% of your most popular posts, which would you take down and why?</li> <li>Are you describing strong catalysts (psychedelics, The Hoffman Process, you name it) instead of doing the post-session integration that makes them truly valuable?</li> <li>Have you become more robust or more fragile by offering your inner workings up to public vote? </li> <li>Has your social presence made you more or less of the person you want to be? How would the you of three or five years ago feel about your last year of posts? What about the you of 10 years from now?</li> </ul>
+<h3><strong>3. Assumption</strong></h3>
+<p><strong><em>What are the fundamental assumptions behind your doing “the work”?</em></strong></p>
+<p>Let’s begin with <a href="https://essenceofbuddhism.wordpress.com/2014/05/18/ajahn-chah-and-the-big-heavy-boulder/">a Buddhist parable</a> that I first heard from the incredible <a href="https://tim.blog/2023/07/28/jack-kornfield-3/">Jack Kornfield</a>.</p>
+<blockquote> <p><em>The old Master points to a big boulder and asks a disciple, “See that large rock over there?”</em></p> <p><em>“Yes”, says the disciple.</em></p> <p><em>“Do you think it’s heavy?” continues the Master.</em></p> <p><em>“Yes, it’s very heavy!” replies the student.</em></p> <p><em>“Only if you pick it up,” smiles the Master.</em></p> </blockquote>
+<p>Once again, the fundamental assumption behind self-help is often this: Something is not OK. Something is wrong. Something is not enough. Something needs fixing. If I can’t find it, I’ll create it.</p>
+<p>We’ve established this. But there is a follow-on assumption that matters a lot.</p>
+<p><em>If I fix the things that aren’t OK, all will be well. If I improve myself enough, if I only work hard enough, I can finally eliminate my suffering.</em></p>
+<p>I hate to inform you, but this doesn’t work. I’m also thrilled to inform you that this doesn’t work. You can stop picking up a lot of boulders.</p>
+<p>There is one book that most opened my eyes to this reframe – <a href="https://www.amazon.com/Already-Free-Buddhism-Psychotherapy-Liberation/dp/1622034112?tag=offsitoftimfe-20"><em>Already Free: Buddhism Meets Psychotherapy on the Path of Liberation</em></a> by Bruce Tift. It offers a terrifying but ultimately liberating realization: there is no perfect escape from suffering. It doesn’t exist. But there is a way to find your long-sought unclenching, and it lies in cultivating your skill of acceptance as much as that of improvement.</p>
+<p>Now, I can hear the chorus: <em>Has Tim gone soft? Given up the good fight? Is he telling everyone to chill after he himself red-lined and got the spoils? How convenient!</em> <em>And…</em></p>
+<p>Hold on a second. I’m telling you – intelligent acceptance is high-leverage. It’s probably one of the highest forms of leverage. This is an approach that helps preserve your energy for where it really matters. My early forays into Stoicism and <a href="https://tim.blog/2017/07/06/tao-of-seneca/">Seneca The Younger</a> helped set the conditions for my biggest wins from 2004-2010. Still, I only learned a small fraction of what I needed.</p>
+<p>So how do you cultivate your skill of acceptance without becoming complacent?</p>
+<p>This is a big question and what I love about Bruce’s book. Compared to a strictly Western or purely Eastern book, he blends them and offers a surgical guide to using <em>both</em> action and acceptance. You don’t have to be a bull in a china shop or a cow in the rain; there is a middle path. That middle path is where all the gold is buried.</p>
+<p>If the only tool you have is “self-improvement,” you’ll become a hammer looking for nails in a world that is 50% screws. I tried it. It can create the veneer of success, but it will leave your inner world in turmoil.</p>
+<p>Suffice to say, the dual dance is the most joyful. Upgrade your toolkit with that in mind. Read Bruce’s book. If it doesn’t click, try <a href="https://www.amazon.com/Radical-Acceptance-Embracing-Heart-Buddha/dp/0553380990/?tag=offsitoftimfe-20"><em>Radical Acceptance: Embracing Your Life with the Heart of a Buddha</em></a> by Tara Brach, which had a large impact on my life a decade before I found Bruce’s book. In a sense, <a href="https://tim.blog/2017/07/06/tao-of-seneca/">the writing of Seneca</a> prepared me for <a href="https://www.amazon.com/Radical-Acceptance-Embracing-Heart-Buddha/dp/0553380990/?tag=offsitoftimfe-20">Tara</a>, which then prepared me for <a href="https://www.amazon.com/Already-Free-Buddhism-Psychotherapy-Liberation/dp/1622034112?tag=offsitoftimfe-20">Bruce</a>. So grab them all and thank me later.</p>
+<p>If you want serenity, you need to be able to put the <a href="https://en.wikipedia.org/wiki/Serenity_Prayer#Versions">Serenity Prayer</a> into practice. Seriously, <a href="https://www.instagram.com/reels/DTyC9AgCak3/">I read it all the time</a>.</p>
+<h3><strong>MASLOW’S HAMBURGER OF NEEDS?</strong></h3>
+<blockquote> <p><strong>“The more one forgets himself—by giving himself to a cause to serve or another person to love—the more human he is and the more he actualizes himself. What is called ‘self-actualization’ is not an attainable aim at all, for the simple reason that the more one would strive for it, the more he would miss it. In other words, self-actualization is possible only as a side-effect of self-transcendence.”</strong><br/>― Viktor E. Frankl</p> </blockquote>
+<p>How can we easily keep ourselves on the right track?</p>
+<p>As I remind myself these days: <strong>It’s the relationships, stupid.</strong></p>
+<p>For a nice simple visual, let’s revise Maslow’s pyramid with all of this in mind. This is easy, as Maslow never drew his model as a rigid pyramid!</p>
+<p>He described “classes” of needs that were unfixed, overlapping, and that could reverse in order. And believe it or not, self-actualization was only ever for the “self-actualizing minority.” In the 1960s, his work was co-opted by consultants and corporate trainers who needed a progression to sell. <a href="https://qz.com/work/1588491/maslow-didnt-make-the-pyramid-that-changed-management-history">True story</a>.</p>
+<p>Given all this, and after decades of trial and error, here’s where I’ve landed:</p>
+<p><strong>Maslow’s Hamburger of Needs.</strong></p>
+<p>Ahhh… what? Not to worry. It’s the same good ol’ Maslow ingredients, but I think of it as a hamburger:</p>
+<figure class="article-figure"><img alt="" data-lazy-sizes="(max-width: 1000px) 100vw, 1000px" data-lazy-src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?resize=1024%2C683&amp;ssl=1" data-lazy-srcset="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?resize=1024%2C683&amp;ssl=1 1024w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?resize=300%2C200&amp;ssl=1 300w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?resize=768%2C512&amp;ssl=1 768w, https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?w=1536&amp;ssl=1 1536w" data-recalc-dims="1" src="https://i0.wp.com/tim.blog/wp-content/uploads/2026/03/image-1.png?resize=1024%2C683&amp;ssl=1" class="article-image"/></figure>
+<p>For our purposes, the meat, the whole point of the hamburger, is that middle layer: relationships. That is the center of life. The heartbeat.</p>
+<p>As luck would have it, when you improve the heartbeat, it also feeds everything else.</p>
+<p>You’ll notice that the meat contains Abe’s most-important addendum—the sixth level of self-transcendence. Focusing on things bigger than yourself is a critical piece of the ultimate puzzle. Faith, nature, family, meditation, causes that outlive you, etc. – take your pick. But be careful. If you do it to inflate the ego or impress others, it’s self-obsession again, not self-transcendence. If you need credit, it doesn’t count.</p>
+<p>Of course, it should go without saying but the top and bottom layers matter a lot. A hamburger is a giant mess without the bun. Friends will get sick of you crashing on their couch and eating their food.</p>
+<p>But the bread and dressing layers exist to serve the middle. That’s the payload. Everything is in service of the payload. And the payload circulates benefits back to the edges, and then the cycle repeats. Even if you think this is oversimplified claptrap, temporarily assuming it’s true will help you.</p>
+<p>What if nearly everything you focused on — calendar, habits, goals — aimed to improve your relational life somehow? What if you took this as a challenge for even a week? Your lens on the world changes dramatically.</p>
+<p>You say yes differently.<br/>
+You say no more clearly.<br/>
+Your to-do list for life slowly transforms.</p>
+<p><strong>What if all that you focused on, all that you do, had to improve that middle layer in some fashion?</strong></p>
+<p>It’s a damn hard question if you’ve been on the <em>self</em>-help train for a while. I get it.</p>
+<p>So let’s try something easier: <strong>What if it only changed how you approach your to-do list? Try hamburger-first each day for 1-2 weeks and tell me what happens. Add and do the things that improve your relational life FIRST. Nothing on the list? Create something. It could be as simple as cooking dinner for your spouse, complimenting at least three people a day for a week, or introducing yourself to the barista you see every morning. Getting started is how you get grooving.</strong></p>
+<h3><strong>ARE YOU DOING SELF-HELP, OR IS SELF-HELP DOING YOU?</strong></h3>
+<blockquote> <p><strong>For friendship makes prosperity more shining and lessens adversity by dividing and sharing it.</strong><br/>— Marcus Tullius Cicero</p> </blockquote>
+<p>In his <a href="https://tim.blog/2016/01/22/the-tao-of-seneca/"><em>Moral Letters to Lucilius</em></a>, Seneca the Younger famously wrote that “These individuals [who put money at the center of life] have riches just as we say that we ‘have a fever,’ when really the fever has us.”</p>
+<p>What if self-help is similar?</p>
+<p>Obsessing over the self never provides peace. It cannot make you whole, as you aren’t the whole. Becoming whole starts by putting down the rock you didn’t even know you were carrying.<br/>
+<em><br/>
+</em>Because at the end of the day—and at the end of a Montana night—the point was never yourself.</p>
+<p>It was never the pyramid.</p>
+<p>It was never the optimization.</p>
+<p>It was the people around the fire.</p>
+<h3>Share this:</h3>
+<ul data-sharing-events-added="true"><li><a data-shared="sharing-twitter-113812" href="https://tim.blog/2026/03/04/the-self-help-trap/?share=twitter&amp;nb=1"> Share on X (Opens in new window) X </a></li><li><a data-shared="sharing-facebook-113812" href="https://tim.blog/2026/03/04/the-self-help-trap/?share=facebook&amp;nb=1"> Share on Facebook (Opens in new window) Facebook </a></li><li><a data-shared="sharing-linkedin-113812" href="https://tim.blog/2026/03/04/the-self-help-trap/?share=linkedin&amp;nb=1"> Share on LinkedIn (Opens in new window) LinkedIn </a></li><li><a data-email-share-error-text="If you&#x27;re having problems sharing via email, you might not have email set up for your browser. You may need to create a new email yourself." data-email-share-error-title="Do you have email set up?" data-email-share-nonce="715f07735d" data-email-share-track-url="https://tim.blog/2026/03/04/the-self-help-trap/?share=email" data-shared="sharing-email-113812" href="mailto:?subject=%5BShared%20Post%5D%20The%20Self-Help%20Trap%3A%20What%2020%2B%20Years%20of%20%22Optimizing%22%20Has%20Taught%20Me&amp;body=https%3A%2F%2Ftim.blog%2F2026%2F03%2F04%2Fthe-self-help-trap%2F&amp;share=email&amp;nb=1"> Email a link to a friend (Opens in new window) Email </a></li><li><a href="https://tim.blog/2026/03/04/the-self-help-trap/#">More</a></li></ul></div>
+      
+    </article>
+    
+    <article>
+      <h1>Zen of AI Coding</h1>
+      <div class="article-meta">
+        Yoav Aviram
+        · 08 Mar 2026 · <a href="https://nonstructured.com/zen-of-ai-coding/">Source</a>
+      </div>
+      <div class="article-body"><p>Dedicated to all those who are sceptical about the significance of agentic coding, and to those who are not, and are wondering what it means for the future of their profession. The title is an homage to <a href="https://en.wikipedia.org/wiki/Zen_of_Python">Zen of Python</a> by Tim Peters. Unlike Tim, I am not a zen master. My only aim is to take stock of where we are and where we might be heading. I have been building with coding agents daily for the past year, and I also help teams adopt them without losing reliability or security.</p>
+<ol> <li>Software development is dead</li> <li>Code is cheap</li> <li>Refactoring easy</li> <li>So is repaying technical debt</li> <li>All bugs are shallow</li> <li>Create tight feedback loops</li> <li>Any stack is <em>your</em> stack</li> <li>Agents are not just for coding</li> <li>The context bottleneck is in your head</li> <li>Build for a changing world</li> <li>When considering Buy vs. Build, the answer, more often, is build</li> <li>Fast rubbish is still rubbish</li> <li>Software is a liability, a product is an asset</li> <li>Moats are more expensive</li> <li>Build for agents</li> <li>Anticipate modes of failure</li> </ol>
+<h4><strong>Software development is dead </strong></h4>
+<p>You do not need to write another line of code if you do not want to. Coding agents can accomplish most coding tasks with the right direction.</p>
+<p>Software development, as the act of manually producing code, is dying. A new discipline is being born. Your role in it is vital, but it is no longer centered on typing code. It is centered on framing problems, shaping context, defining constraints, and judging outcomes.</p>
+<p>The marginal cost of code is collapsing. That single fact changes everything that follows.</p>
+<h4><strong>Code is cheap</strong></h4>
+<p>The economics of software have changed.</p>
+<p>When coding is cheap, implementation stops being the constraint. You can build ten things in parallel. You cannot decide, validate, and ship ten things in parallel, at least not without changing the rest of the pipeline.</p>
+<p>Cost of delay shifts. It is no longer about developer days. It is about time stuck in other bottlenecks: product decisions, unclear requirements, security review, user testing, release processes, and operational risk. Agents can flood these queues. Inventory grows. Lead time grows. Delay becomes more expensive, not less.</p>
+<p>This changes prioritization. The highest leverage work is what unblocks shipping: tight feedback loops, tests, evals, guardrails, observability, and clear acceptance criteria. Anything that turns “we can build it” into “we can trust it”.</p>
+<p>Agents can help alleviate some of these bottlenecks. The challenge is applying them outside of coding (see Agents are not just for coding)</p>
+<h4><strong>Refactoring is easy</strong></h4>
+<p>The cost of changing your mind is lower than it has ever been. Architectural decisions that once felt permanent are now provisional.</p>
+<p>You chose React. Two months later, you regret it. Ask an agent to rewrite the project.</p>
+<p>Making imperfect decisions is no longer fatal. In fact, it can be productive. A flawed reference implementation provides better context than a pristine specification. Agents reason more effectively from concrete artifacts than from abstract intent.</p>
+<p>Rapid iteration is now the default mode. Over the last three months, we rebuilt our CMS four times from scratch, each with a different architecture. Each time we learned more about what we actually needed and what works.</p>
+<p>When code is cheap, you can run more small bets.</p>
+<h4><strong>So is repaying technical debt</strong></h4>
+<p>There is little excuse for stale dependencies or ignored security patches. Updating libraries, migrating APIs, modernizing patterns. These are prompts away.</p>
+<p>Prune your code regularly. Upgrade aggressively. Keep the surface clean.</p>
+<p>Technical debt has not disappeared. But the cost of servicing it has dropped. That changes the incentive structure. Neglect becomes less defensible.</p>
+<h4><strong>All bugs are shallow</strong></h4>
+<p><a href="https://en.wikipedia.org/wiki/Linus%27s_law">Linus’s law</a> states that “given enough eyeballs, all bugs are shallow.” Those eyeballs are now abundant.</p>
+<p>Ask one model to review your code. Ask another. They may find different issues. Ask them to fix what they find. Often they will succeed.</p>
+<p>How “dense” are bugs given a piece of code is a philosophical question. Bugs are not magically gone. Agents do not achieve perfection. From a practical perspective, however, the limiting factor is no longer the number of reviewers. It is the tightness of your feedback loops.</p>
+<p>The claim here is profound: comprehension of the codebase at the function level is no longer necessary. At the same time, relying entirely on the models is a recipe for disaster. You still have a job! (see: create tight feedback loops, anticipate modes of failure)</p>
+<p>Agents can sometimes one-shot a task.</p>
+<p>We’ve built agents that create a complete custom-made marketing website in one shot, but this is by far the exception. In most cases, agents operate best when iterating towards a well-defined goal, guided by feedback.</p>
+<p>Good tests are the first feedback loop. The agent will iterate until the tests pass. It is your responsibility to make sure the tests are adequate (by instructing the agent to create good ones) and to make sure the agent does not cheat (by weakening the tests or simply skipping them).</p>
+<p>Give your agent access to your CI to create a second feedback loop. Give it access to your server logs to create a third. Giving the agent away to visually inspect a UI is yet another example.</p>
+<p>Your job is to design environments where iteration converges toward correctness instead of drifting toward plausible nonsense.</p>
+<p>Velocity without feedback is chaos.</p>
+<h4><strong>Any stack is your stack</strong></h4>
+<p>Agents are competent across most major stacks where training data exists. Since you are not writing the code, your attachment to a specific stack becomes less relevant.</p>
+<p>Do not limit yourself to what you personally know. Your conceptual understanding transfers more than you think.</p>
+<p>When you lack terminology or domain knowledge, ask the agent to brief you. The barrier to entry into unfamiliar ecosystems is lower than it has ever been.</p>
+<h4><strong>Agents are not just for coding</strong></h4>
+<p>Coding is only the beginning.</p>
+<p>Agents can assist with business analysis, UX, infrastructure, operations, ad campaigns, analytics configuration, even accounting workflows.</p>
+<p>I migrated four WordPress blogs from an overpriced host to Hetzner in minutes after postponing the task for years. The blocker was never a technical difficulty. It was attention. Claude completed the task in 15 minutes.</p>
+<p>Agents reduce the activation energy required to execute tedious but valuable work.</p>
+<p>Grant access carefully. Limit scope. Audit results. Direction without oversight is reckless.</p>
+<h4><strong>The context bottleneck is in your head</strong></h4>
+<p>Context engineering has improved. Tooling has improved.</p>
+<p>Yet when running multiple agents in parallel, the real bottleneck is human coordination.</p>
+<p>You must track what each agent is doing. You must remember which assumptions were made. You know what questions to ask next.</p>
+<p>As agents become better at managing their own context, your ability to supervise them becomes the limiting factor.</p>
+<p>The constraint is no longer tokens. It is cognition.</p>
+<h4><strong>Build for a changing world</strong></h4>
+<p>New models. New capabilities. New frameworks. New skills.</p>
+<p>The ground shifts daily. Some models are better at reasoning. Some at coding. Some at translation.</p>
+<p>Flexibility is not optional. It must be built into your workflow and products. Both must be engineered for experimentation and adaptability.</p>
+<h4><strong>When considering Buy vs. Build, the answer, more often, is build</strong></h4>
+<p>When code was expensive, buying made sense. When code approaches zero marginal cost, the calculus changes.</p>
+<p>Every paid API is now a question. Could we replicate this internally? Should we?</p>
+<p>For our QA agent, we needed full-page screenshots of live sites. Many APIs offered this. Instead, we deployed Playwright to AWS Lambda, tailored to our needs, and hardened.</p>
+<p>This is not a blanket argument against SaaS. Maintenance, security, and scale still matter. But many small and medium services that once required vendors are now within reach.</p>
+<p>Some call this the <a href="https://www.forbes.com/sites/donmuir/2026/02/04/300-billion-evaporated-the-saaspocalypse-has-begun/">end of SaaS</a>.</p>
+<h4><strong>Fast rubbish is still rubbish</strong></h4>
+<p>Speed is intoxicating. It is also dangerous.</p>
+<p>You can generate enormous amounts of code quickly. But velocity and lines of code written were always terrible indicators of progress.</p>
+<p>Refactoring is cheap, but it is cheaper to detect flawed direction early.</p>
+<p>Discipline matters more, not less, when execution is frictionless.</p>
+<h4><strong>Software is a liability, a product is an asset</strong></h4>
+<p>Software costs money to maintain. It only becomes an asset when it produces value for someone.</p>
+<p>This was always true. It is harder to remember now because building is so easy.</p>
+<p>It is tricker then ever to resist the temptation to add features. Resist it. Build what is used. Kill what is not.</p>
+<p>Feature gaps close quickly. What once took years to replicate can now take months. What took months can now take days.</p>
+<p>A feature set is no longer a durable moat.</p>
+<p>Moats shift toward distribution, data, brand, network effects, regulation, and ecosystem integration.</p>
+<p>The barrier to entry falls. The barrier to defensibility rises.</p>
+<p>There is a new hierarchy.</p>
+<p>At the base are models (Opus 4.6, GPT-5.3-codex). On top of them sit agents (Claude Code, OpenClaw). On top of agents sit services.</p>
+<p>Today, agents use services designed for humans. It works, but it is inefficient. The next step is services designed for agents (<a href="https://www.moltbook.com/">Moltbook</a> being the harbinger).</p>
+<p>Make your services accessible to agents. Expose structured context. Provide machine-readable surfaces.</p>
+<p>Agentic commerce is emerging. In some cases, a markdown endpoint is enough. In others, the service itself must be designed agent-first.</p>
+<p>Agent-first is not a tooling choice. It is a product decision. It changes your interfaces, your reliability model, your metrics, and what you build next.</p>
+<p>We are building an agent-first CMS. If we succeed, humans will not need to use it, though they can.</p>
+<p>AX is the new UX</p>
+<p>Do not assume competence implies perfection.</p>
+<p>Like an engineer overseeing the construction of a bridge, your job is not to lay bricks. It is to ensure the structure does not collapse.</p>
+<p>Agents will make mistakes. They will drift off course. They will introduce subtle flaws. They will create security vulnerabilities. One of mine attempted to commit a .env file to git. They can be inventive in how they self-sabotage.</p>
+<p>Be one step ahead. Ask yourself how this could break. Where could it leak. What could it expose. What assumptions is the agent quietly making.</p>
+<p>Play the what-if game relentlessly. Then build guardrails.</p>
+<p>Automate checks. Lock down permissions. Isolate environments. Add monitoring. Create recovery paths. Make rollback trivial.</p>
+<p>Remember, code is cheap, and you have new superpowers. Build tools to allow you to probe deep, discover vulnerabilities, and test for anticipated failure modes. Design systems that expect failure and degrade gracefully.</p>
+<p>This is the distinction between software development and software engineering.</p>
+<p>I work with engineering and product teams adopting agents. The goal is simple: ship faster without lowering standards.</p>
+<p>I usually help in two ways:</p>
+<p><strong>Agent-first software engineering</strong><br/>
+We turn agents into part of the system, not a novelty. We design workflows, guardrails, and supporting tools so the team can delegate confidently.</p>
+<p>If you want to operationalize coding agents without turning your codebase into a casino, get in touch.</p>
+<p><strong>Agent-first product strategy</strong><br/>
+I help companies shift products from human-centric interfaces to agent-accessible, and where it makes sense, agents-first. That means clarifying what agents should be able to do, what constraints they must operate under, and what needs to change in your APIs, permissions, reliability model, and product surface area to support them.</p>
+<p>This typically results in an agent-access roadmap, an operating model, and a prioritized set of product changes that make agents a first-class user.</p>
+<p>I’m the co-founder of <a href="https://www.whiteboar.it/">WhiteBoar</a>, where AI agents build your brand and launch visually striking marketing websites, complete with professional multi-lingual content, in minutes, not months. Contact me at <a href="mailto:yoav@whiteboar.it">yoav@whiteboar.it</a>.</p></div>
+      
+    </article>
+    
+  </body>
+</html>
