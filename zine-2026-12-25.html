@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-25</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        25<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">We Must Pace the Frontier, Part 2</div>
+          <div class="toc-item-meta">
+            darioamodei.com · 4352 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Control the ideas, not the code</div>
+          <div class="toc-item-meta">
+            antirez.com · 1245 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Test Coverage Won&#39;t Save You</div>
+          <div class="toc-item-meta">
+            Jenn Cooper · 1991 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>We Must Pace the Frontier, Part 2</h1>
+      <div class="article-meta">
+        darioamodei.com
+        · 05 Dec 2026 · <a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2?utm_source=substack&amp;utm_medium=email">Source</a>
+      </div>
+      <div class="article-body"><p>I started my career as a biologist, hoping to find better treatments for major diseases, including those which had affected my family and me. I joined the field of AI in 2014 because progress I had seen at the time convinced me that AI would eventually be the most effective way to accelerate these biomedical efforts. But I quickly came to understand that while these benefits were going to be at least as incredible as I imagined — in medicine, science, poverty reduction, and the quality of human life — AI would also bring serious risks. I realized that AI would, by capturing the incredible power of cognition, be capable of bringing about great good <em>and</em> great ill (much like the human mind itself). As early as 2016, long before Anthropic was founded, I got involved in work trying to <a href="https://arxiv.org/abs/1606.06565">understand and address AI’s risks</a> — but the lack of easy answers made more urgent the basic, haunting question of whether to work in the field at all.</p>
+<p>Part of the answer I came to is: <strong>the risks of AI depend heavily on the choices made by the people who build it, and the societies that govern it</strong>. As is the case today, people back then sometimes asked whether AI’s benefits were worth its risks, or imagined that building AI was like rolling a set of grim cosmic dice, with some fixed, random probability of disaster. I believed this was fundamentally the wrong way to look at the situation. The size of the risks was instead something we could change with our actions, so the question was not just <em>whether</em> to build AI, but also <em>how</em> we should do so.</p>
+<p>In a world with a sizable number of actors that can build powerful AI, the “how” matters enormously. Whether an AI system can be misused to carry out a cyberattack or build a biological weapon depends on what safeguards its developers put in place, and how they test them. Whether we lose control of a model depends on how carefully it is trained, how well we can look inside it to see what it is actually doing, and whether its developers are willing (or required) to hold it back when something looks wrong. Not only that, but the same AI systems, pointed in the right direction, are likely to be among our best tools for defending against AI that’s built carelessly or used maliciously. As with anything in life, we can never reduce risks to precisely zero. But with the right choices, we can make them very small.</p>
+<p>This view suggested to me a theory of change which ultimately led to the founding of Anthropic: that we could help the world realize AI’s extraordinary benefits <em>and</em> greatly reduce the risk, not just for the models built by our company but for everyone in the industry. We’d do so by building the technology carefully and making the right choices along the way — developing strong technical methods for shaping the AI’s behavior and strong safeguards for preventing its misuse, making thoughtful governance decisions to ensure we build it at the pace needed to get it right, and advocating carefully for appropriate societal guardrails. This would lead to what I’ve called a “Race to the Top” on safety: technical safety innovations, once published, could be adopted by other companies; responsible practices would inspire the best talent and encourage other companies to match us; and the sharing of detailed analyses of risks with the public would improve the quality of societal oversight. If our company operated in this way, we could reduce the overall risk from AI compared to what it would be if we didn’t exist.</p>
+<p>To be clear, the Race to the Top does not mean rushing to build safe AI faster than others can build unsafe AI. It means showing by example that responsible practices are possible, and using market-like forces to induce them in the rest of the industry as well. Since founding Anthropic, we have recruited thousands of candidates, and many joined because we were known for some responsible or positive practice X. Whenever any such candidate accepts, I tell them “please tell the companies you turned down that you chose Anthropic because of X”. Almost without fail, once a few candidates have said this, other companies become much more interested in X. Sometimes there is also a similar dynamic for customers, or for media. Somewhat like Adam Smith’s invisible hand, these effects often happen implicitly and in a decentralized manner (and thus people underestimate them), but they are in fact very strong. Although commercial competition driving a race to the bottom is very real, the Race to the Top is a powerful way to counteract it.</p>
+<p>There is a real tension here: the Race to the Top works better if you are the leading company<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:1">1</a></sup>, because you can pull others upward with more force — but being ahead also accelerates the field. For six years Anthropic has tried as best it can to navigate this tension. We’ve surely done so imperfectly and made many mistakes, but in my view our track record validates the overall strategy. At many points we have given up revenue or substantial chunks of our commercial lead in order to <a href="https://x.com/DarioAmodei/status/2112732230124818891">make a choice aligned with our mission</a>.</p>
+<p>Our theory of change remains the same today, but now everything is happening faster, and AI is surpassing human capabilities in domain after domain. This makes the central tradeoffs more acute and the path more tortuous. I continue to think that stopping or pausing AI development is both infeasible and undesirable — we must not allow authoritarian states to build AI first, there are great benefits to AI, and I believe it is possible to build AI safely (if we ever came to believe differently, we would stop). I <em>am</em>, however, convinced that at this most treacherous stretch of the journey, we need to not only steer in the right direction, but also slow down enough to navigate it safely.</p>
+<p>It was in this spirit that I wrote my essay <a href="https://darioamodei.com/post/we-must-pace-the-frontier"><em>We Must Pace the Frontier</em></a> earlier this fall, suggesting a three-step plan for building AI more carefully across the world: (1) that companies institute embedded evaluators with employee-like access; (2) that democratic governments and industry work together to govern the pace of AI; and (3) that the United States pursue international coordination with China on AI safety while also holding the line on export controls<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:2">2</a></sup>. Anthropic voluntarily and unilaterally committed to step (1); we have <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">since</a> begun working with embedded evaluators, and the <a href="https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence">White House Accord on Super Intelligence</a> advocated similar steps across the industry.</p>
+<p>It is now time to take further steps. <strong>In this essay, I suggest an early outline of possible frontier AI legislation focused on five principles: transparency, testing and auditing, embedded evaluators, speed limits to prevent full recursive self-improvement, and pacing the frontier of AI.</strong></p>
+<p><strong>As a demonstration of our belief in these principles, we have taken a number of actions that constitute first steps towards voluntarily following this framework, steps which we hope to formalize over time.</strong> Below, I go through first the policy framework for frontier AI legislation and then the voluntary and unilateral actions we have taken.</p>
+<h2>Proposed Principles for AI Legislation</h2>
+<p>I believe that effective AI safety legislation should have at least 5 central elements:</p>
+<ol><li><strong>Risk Assessment Requirements.</strong> Anthropic has long advocated for risk assessment requirements on commercially released models. <a href="https://sb53.info/">Some of these</a> have been <a href="https://www.nysenate.gov/legislation/bills/2025/S8828">implemented</a> in state laws in 2025 and 2026. These requirements should be strengthened and should also cover deployment and training of models <em>within</em> AI companies, since internal models can cause alignment incidents — or be stolen and misused — just as easily as externally released ones. Companies should be required to complete risk assessments (including for alignment, monitoring, and security risks) each time they commence training or internal deployment of a new frontier model, and publicly disclose serious incidents attributed to that model. While not everything in a risk assessment should be published (for example, due to security considerations), key sensitive information should be shared with independent evaluators and/or regulators.</li><li><strong>Testing and Auditing.</strong> In addition to risk assessments by the company itself, frontier AI models should go through rigorous, mandatory testing by government agencies and/or third-party organizations they license. This would be aimed at risks related to biology, cybersecurity, loss of control, as well as other key national security risks. The government should have the ability to block both commercial model releases and internal frontier training/deployments if they present an unacceptable risk to the public, although such decisions should be subject to a well-defined administrative process to avoid arbitrary, secretive judgement calls. Included in this testing and auditing should be red teaming (that is, strong adversarial testing) of companies’ protection of model weights and algorithmic secrets, since theft of these poses national security risks.</li><li><strong>Embedded Evaluators with Employee-Like Access.</strong> All frontier AI companies should be required to grant roughly employee-like access to embedded evaluators who can independently assess whether the company’s safety practices and risk controls are adequate, and verify that they operate as described. Without this measure, it is difficult for the public to trust what AI companies say about their safety. Embedded evaluators could come directly from the government, or could be private organizations licensed by governments. In drafting regulations related to embedded evaluators, policymakers could take inspiration from <a href="https://www.federalreserve.gov/supervisionreg/understanding-federal-reserve-supervision.htm">bank supervision</a>, which has similar legally mandated functions.</li><li><strong>A Speed Limit to Prevent Full RSI.</strong> Recursive self-improvement (RSI) — the process of using AI models to improve the next generation of AI models — has quickly gained attention in AI policy. However, it is often treated as a binary when in fact it is a broad spectrum of activities. At one end, Anthropic and other AI companies have for years used AI models to improve the efficiency of mathematical operations performed by our chips, to write code for filtering data, and for many other mundane and unremarkable activities within our companies. At the other extreme, one could imagine future AI models that autonomously build their successor, which in turn builds its successor, all without any human intervention and understanding. AI isn’t yet capable of this latter feat (which we might call “full RSI”), but it may be capable of it in the near future, and I believe it would be dangerous and ill-advised for any AI company to do it. What we need is a principled way to draw a line somewhere between these extremes. A promising proposal for doing so is to impose a “waiting period” — set at perhaps 60 to 90 days initially, with discretion for a qualified agency (see below) to increase it substantially — during which a frontier AI model with significantly greater capabilities cannot be used to enhance the capabilities of future frontier AI models<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:3">3</a></sup>. This waiting period would function as a <a href="https://en.wikipedia.org/wiki/Control_rod">control rod</a> that limits the speed of the AI automation loop and prevents it from accelerating out of control. This period would also be a mechanism to allow humans to remain in the loop of AI development, to conduct more extensive safety testing, and to improve security.</li><li><strong>Pacing the Frontier.</strong> In my <a href="https://darioamodei.com/post/we-must-pace-the-frontier">September essay</a> on pacing the frontier, I suggested that legislation should moderate the rate at which AI capabilities advance across the industry. The methods I mentioned include (a) limiting the amount of compute that can be used for AI capabilities R&amp;D and (b) blocking the training or deployment of models that reach certain capability thresholds without corresponding improvements in safety and security. Although I remain open to both, I am currently more enthusiastic about (b), because it more directly incentivizes making models safer, rather than merely slowing the development of models that may or may not be safe. To implement (b), legislation could direct a qualified agency (such as <a href="https://www.nist.gov/caissi">CAISSI</a>) to implement a set of capability thresholds and safety/security requirements, and block the training or deployment of models which don’t meet these requirements. This process could be an extension of the testing and auditing process described in point 2, with the new element being that models can be blocked for being too capable and lacking safety requirements in the abstract, rather than just for presenting an imminent risk.</li></ol>
+<p>A few general points are worth making. First, I’ve used “frontier model” and “frontier AI company” throughout the above list, because I think these rules should only apply to companies which are at, or at least relatively close to, the frontier of AI capabilities. Some worry that AI regulation may hamper smaller companies. This has never been our intent; the AI regulation that we have supported applies entirely or disproportionately to frontier companies, and our current advocacy is no exception.</p>
+<p>Second, a hotly debated issue is whether a US federal AI bill<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:4">4</a></sup> that includes items 1-5 should also include “preemption”, preventing states from implementing their own laws in these areas. Preemption was attempted in 2025 to try to prevent state regulation of AI without instituting <em>any</em> federal legislation (something I <a href="https://www.nytimes.com/2025/06/05/opinion/anthropic-ceo-regulate-transparency.html?eafs_enabled=false">publicly fought against</a>). Given the urgency of the situation today, any federal bill should primarily be a floor rather than a ceiling on the strength of safety regulation, and states should be free to go further in most areas.</p>
+<p>Third, AI regulation should not be a substitute for, and should not weaken, existing tort liability. In line with those existing liability regimes, AI companies should be responsible for harms they cause when they fail to exercise reasonable care, and responsibility should be apportioned based on fault. Simply complying with AI legislation should not protect AI companies from liability. Conversely, I disagree with those who claim that liability is enough alone to ensure safety: what we need is regulation <em>in addition to</em> existing product liability rules, not either alone.</p>
+<p>Fourth, some have raised serious and legitimate concerns about domestic regulation of AI allowing autocratic regimes like that of the Chinese Communist Party to catch up to democracies. I share these concerns and have long emphasized the importance of the United States staying ahead of its autocratic adversaries. But this imperative must be balanced with ensuring that we build the technology safely <em>within</em> democracies. We can get the best of both worlds by combining carefully designed domestic regulation of AI with strong export controls blocking the shipment of chips and semiconductor equipment to China, blocks on remote access to datacenters by China, and strong security to protect model weights and algorithmic secrets and crack down on distillation<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:5">5</a></sup>. Export controls and improved security will increase the lead of the US and its democratic allies, giving us a larger “buffer” that we can partially spend on building more slowly and carefully, and strengthening our hand in negotiations on reducing risks. I urge Congress to pass the bipartisan <a href="https://www.congress.gov/bill/119th-congress/house-bill/8170">MATCH</a>, <a href="https://www.congress.gov/bill/119th-congress/house-bill/6875">OVERWATCH</a>, and <a href="https://www.congress.gov/bill/119th-congress/house-bill/3447">Chip Security</a> acts in the 2026 National Defense Authorization Act, which would strengthen chip and semiconductor equipment controls.</p>
+<p>Fifth, some argue that individual frontier AI companies should simply pace their progress voluntarily without any common rules of the road from government or external review, and that there’s no need for regulation. I agree voluntary company action can play an important role, and Anthropic has done and continues to do a great deal voluntarily and unilaterally to pace its progress (as will be described in the next section). The industry as a whole can also voluntarily take important steps to strengthen safety, as was announced in the recent <a href="https://www.presidency.ucsb.edu/documents/white-house-accord-super-intelligence">White House Accord on Super Intelligence</a>. But no one should trust self-regulation by large tech companies as a complete solution. Even if Anthropic and most other frontier companies operate completely safely, all it takes is the defection of one company to put the public at risk. The only way to ensure universal compliance is to mandate it in law. This is exactly what we do with other high-stakes industries such as aviation or pharmaceuticals, and AI should be no different.</p>
+<p>I do not yet know what will ultimately turn out to be politically feasible, but I intend to make it one of my top priorities as Anthropic’s CEO to advocate for passing as much of items 1-5 as possible, ideally at the federal level, with states largely free to adopt stronger protections.</p>
+<h2>Voluntary Actions Taken by Anthropic Towards These Principles</h2>
+<p>Ultimately the five principles above will only be effective in the long run if they are enforced by law on every frontier AI company. But we don’t know when or if legislation will pass, even if we do everything we can to support its enactment. Anthropic has a <a href="https://www.anthropic.com/news/anthropics-responsible-scaling-policy">long</a> <a href="https://www.anthropic.com/news/activating-asl3-protections">history</a> <a href="https://www.anthropic.com/glasswing">of</a> <a href="https://www.anthropic.com/news/core-views-on-ai-safety">implementing</a> costly safety practices ahead of the rest of the industry or what the law requires. That is true here as well. <strong>In recent months, Anthropic has begun taking voluntary steps towards these principles, and I will go through some of these steps in this section.</strong></p>
+<p>To be clear, most of these steps are experiments or individual actions rather than permanent commitments; we are iterating rapidly to see how effective they are in practice, and to figure out how best to formalize them. It is also our hope that prototyping them can be of use to policymakers in refining legislative proposals. Below I describe what Anthropic has done or is now doing in each of these areas:</p>
+<ol><li><strong>Risk Assessment Requirements.</strong> Anthropic has led the way in risk assessment on model releases, releasing <a href="https://www.anthropic.com/system-cards">system cards</a> and <a href="https://assets.claude.com/f61d49fa5596956a5dec75fea0e973bf6a6a8378.pdf">risk reports</a> that often run to hundreds of pages. As a further step in this direction, we recently began doing risk assessments for internal training and internal deployment, and we will continue to do so for frontier runs going forward<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:6">6</a></sup>. We will share these risk assessments with our board, Long-Term Benefit Trust, and external evaluators; we will also work toward sharing the key content with the public, balancing the goal of transparency with the goal of not giving potentially dangerous details to threat actors. Currently, approval of these reports by our Responsible Scaling Officer acts as a gate on substantially more powerful training runs or deployments; our aim is ultimately for the reports to also be independently audited before we proceed.</li><li><strong>Testing and Auditing.</strong> We have long done testing of our AI models before release, both internally and with third-party organizations and governments (including <a href="https://metr.org/">METR</a>, <a href="https://www.aisi.gov.uk/">UK AISI</a>, and <a href="https://www.nist.gov/caissi">CAISSI</a>). But as the capabilities of our models have continued to advance, we’ve been raising our safety standards for model release and for internal deployment. Our approach has led us to accept costly delays to both commercial release and internal deployment. For example, <strong>we recently paused the general release of new frontier models (pushing back some model launches)</strong> until we can improve our misuse classifiers — we found they were not yet at the standard that we believe more capable models require. We also delayed full internal deployment of a frontier model, limiting its use while we continued testing and strengthened our monitoring and controls.</li><li><strong>Embedded Evaluators with Employee-Like Access.</strong> Anthropic has already begun the work of granting <a href="https://www.anthropic.com/news/an-update-on-independent-evaluators">embedded evaluators employee-like access</a>. We will continue to add a wider set of embedded evaluators with complementary expertise, as well as deepening our collaborations with existing evaluators. We encourage other frontier AI companies to also adopt embedded evaluators with employee-like access.</li><li><strong>A Speed Limit to Prevent Full RSI.</strong> As a first small step towards a speed limit to prevent full RSI, Anthropic will adopt, as an experiment, a short waiting period of the type we proposed in the previous section. For the first 14 days after training each model that advances the frontier of capabilities, we will not apply that model to research aimed at improving the capabilities of future AI models<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:7">7</a></sup>. This is much shorter than the 60+ day period I refer to above. But even a limited delay is enough to prevent the tightest version of the RSI loop (where a new model immediately starts improving the next) and give human researchers more time to study a new model before it contributes to the next one. We may increase the number of days over time. We will publish updates as we adjust the waiting period.</li><li><strong>Pacing the Frontier.</strong> We recently decided that, to train the next generation of models, we would require a higher standard of alignment and security than we had at that time. We therefore delayed the pretraining of our next model by at least six weeks, from November to January, primarily in order to give us time to improve the security guarding its model weights and the quality of its alignment. A six-week delay is very substantial<sup><a data-footnote-ref="true" href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fn:8">8</a></sup> in a race where US frontier AI companies are rarely more than a few months apart (and rarely more than 6-12 months ahead of Chinese models). This delay was not due to any safety or security incidents or a credible concern that such an incident had occurred — we undertook it proactively, to hold ourselves to a higher standard of safety. We will extend the delay if we are not satisfied with our safety and security progress by January. The delay allowed us time to advance the following goals in the period before we train a new and more powerful class of models:<ul><li>In recent months we moved dozens of technical employees, primarily from RL, pretraining, and inference (the key capability teams) to alignment, security, monitoring, and safeguards projects for the indefinite future, and we are now moving over 100 more. This constitutes a substantial fraction of those teams and includes several of our most senior capabilities team leads.</li><li>We have set up highly restricted computing clusters, and begun requiring them for inference and training of our most sensitive frontier models. They are designed to make model weights much harder to steal. This is an early stage of a larger weight-security program, which we will keep strengthening before we train our next model. We are also planning to move research to similar environments, to make algorithmic secrets harder to steal.</li><li>We have found and fixed over 18,000 security issues in Anthropic’s internal systems. This may sound like a lot, or like we were unusually insecure before, but this is in fact representative of what AI-driven vulnerability discovery is finding across the industry, and we are determined to rapidly use our best models to find and fix vulnerabilities.</li><li>We are currently working to replace as many third-party dependencies as we can with internally built software, the secure construction of which has been sped up by Claude.</li><li>We have a rapidly growing effort dedicated to cleaning up our RL environments and pretraining data to improve the resulting models’ alignment.</li><li>We have started efforts to make alignment and monitorability safety assessments of every new significant algorithmic advance before including it in model training.</li></ul></li></ol>
+<p>These actions constitute an early form of the blocking-based pacing that I described in the previous section — we blocked the pretraining of the next generation of frontier models until we could meet desired safety and security goals. Again, we hope that our experience and rapid iteration can help to demonstrate to lawmakers how safety-based pacing might work in practice.</p>
+<p>We may also develop and release measures for model capability that could be used as an input to blocking-based pacing in legislation. We applaud the release of a <a href="https://openai.com/index/perplexity-and-intelligence/">perplexity-based measure</a> by OpenAI as one step towards a capabilities yardstick.</p>
+<h2>Going Forward</h2>
+<p>We will continue to expand, evolve, and iterate on all of these steps, and will share more details on their formalization, implementation, and strengthening, as well as adding some aspects of them into our <a href="https://www.anthropic.com/responsible-scaling-policy">Responsible Scaling Policy</a> and its updates over time. We will also use what we learn to refine our policy recommendations, and share updates as we do so.</p>
+<p>Separately, I will aim to regularly release updates on our pacing of the frontier, how we are thinking about safety, and any new commitments we decide to make. We remain committed to a future of abundance, empowerment, and medical and scientific wonders, and believe this future can be achieved with AI. But in order to achieve that future, we must build with extraordinary care. The public deserves to see our thinking, our actions, and our policy recommendations.</p>
+<h2>Footnotes</h2>
+<ol><li><sup>1</sup> Contrary to a common assumption, the Race to the Top still works to some extent if you are not the leading company — it just doesn’t work quite as powerfully.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:1">↩︎</a></li><li><sup>2</sup> We applaud the <a href="https://www.whitehouse.gov/fact-sheets/2026/09/fact-sheet-president-donald-j-trump-advances-a-fair-and-reciprocal-relationship-with-china-while-hosting-historic-state-visit/">steps</a> taken by the White House to establish an incident reporting hotline with China and to encourage further cooperation.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:2">↩︎</a></li><li><sup>3</sup> There should likely be exceptions for AI alignment, security, and safety testing, because these help to accelerate our defenses against risks without accelerating model capabilities. However, any such exceptions would need to be very narrowly scoped so that they cannot be gamed.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:3">↩︎</a></li><li><sup>4</sup> To be clear, the principles laid out above are intended to be applicable to not only US federal legislation, but also state legislation and legislation outside the US — and all of these forms of legislation should be pursued. Preemption is one specific question that arises for US federal legislation in particular.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:4">↩︎</a></li><li><sup>5</sup> Anthropic has made significant efforts on the parts of this that are within our control: we’ve developed measures against distillation attacks and, as described later in this essay, are rapidly fortifying our internal security.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:5">↩︎</a></li><li><sup>6</sup> OpenAI began <a href="https://cdn.openai.com/trust-and-transparency/oai_internal-use-catastrophic-risk-assessments_2026_2.pdf">doing</a> <a href="https://openai.com/index/towards-safety-cases-for-frontier-ai-training/">this</a> over the summer. We’re very glad to join them.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:6">↩︎</a></li><li><sup>7</sup> Once we have determined a model is safe for any internal use, we do think it should be swiftly deployed for security, alignment, and other squarely safety-targeted work — the prohibition only rules out capabilities work. While these lines are not always sharp, we think these activities are sufficiently separable that this is the sort of thing an evaluator could help determine.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:7">↩︎</a></li><li><sup>8</sup> We have not paused smaller-scale internal R&amp;D, which will allow us to make up <em>some</em> (but far from all) of the delay. For future levels of capability and future required levels of security, it could make sense to pause all internal R&amp;D rather than just frontier training, in order to avoid an overhang of compute multipliers.<a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2#fnref:8">↩︎</a></li></ol></div>
+      
+    </article>
+    
+    <article>
+      <h1>Control the ideas, not the code</h1>
+      <div class="article-meta">
+        antirez.com
+        · 18 Jul 2026 · <a href="https://antirez.com/news/169">Source</a>
+      </div>
+      <div class="article-body"><pre>Look at the past history of this blog. There are many blog posts about programming with AI, a few of them date back to January 2024 (like this: <a href="https://antirez.com/news/140">https://antirez.com/news/140</a>). I’m a relatively well regarded programmer, after all. I don’t have the need to still be in the “loop” as a old man that seeks for relevance, I recently rejoined Redis, and now I also am developing a new open source software for local LLM inference that received a good welcome in the community. Why I keep doing this, of saying what people don’t want to hear? Why I keep announcing how future programming will be by default? Because I feel the urge of lowering the impact for people less prepared to the change than me, often younger than me, and that, unlikely me, didn’t see many of those things coming (In 2022 I published, before ChatGPT existed, a book preannouncing many things that now happened and other things that I believe *will* happen, so I feel like I can say this without sounding egocentric).
+
+So mine is a trick. People feel more and more programming is completely modified by AI and don’t know what they should do, if they can really start coding in a completely different way, without looking much at the code as their main output. They feel like they are betraying their own field. So my intention is to arrive and say “look at me, In can write code, you know, I’m not hiding behind AI: yet, things changed, it’s not your weakness, it’s not that you are AI-pilled. It is just that our field is evolving in an incredible *and* painful (but also joyful) direction”.
+
+This is why yesterday, on X, I said that I believe many programmers at this point have less impact they could have because they look at the code. I truly believe into that. And note that this does not mean to vibe code something just asking for the final product. The point is: if you control the ideas of your software, looking at the code itself is suboptimal and often pointless. For the following reasons:
+
+1. You can now generate a lot of code, even *not* accounting for the LLM code verbosity (that is also effect of not being able to instruct them well, for most of the part). How are you supposed to review 5k lines of code every day?
+
+2. LLMs are very good at writing locally optimal code, and are worse (but improving) with big ideas. What’s the point of scanning function by function, line by line? Instead you should prompt the design you have in mind, sometimes ask “how is exactly the design of that part? How does it work?”, and evaluate if it is the right model. It is much faster.
+
+3. The working day is 8 hours. If you read the code, it is a tradeoff. You are doing less of what today is the most important part of your job, that is, asking yourself: what I’m doing with this software? What are the new directions I want to take? And also, think at new ideas, features, optimizations tricks. And doing a lot of QA.
+
+Controlling the ideas. Do you remember this phrasing from the Mythical Man Month? Well, a book from the 70s tells us more things about the current software era than many of the things that were said from 2000 to 2020. Why people that now protest against AI were not horrified by the state of software in the last decade? The level of slop we touched during recent years, before AI, is unbelievable. I’ll say you another thing. What is slop? With DwarfStar I implemented an inference for two LLMs (DeepSeek v4 and GLM 5.2) in a completely automated way, but: try it yourself, you will discover you can’t just say “implement XYZ” and see it working. You have to understand how things work, what is the best design, how to reach a certain level of performance. Then I compared the implementation, for correctness, to other systems, finding that other implementations sometimes contained more errors. I researched more, and found that the local inference world is full of subtle errors that accumulate and damage the model output, issues in the attention implementation causing performance slopes after the context is over a certain limit because indexed attention implementations are broken (do more work than they should, for instance), and so forth. This is the result of a domain that is very complicated to handle, fast changing, with models that are slightly different one from the other in the inference graph being released every day. It’s an unfair game for developers. Well: AI helps a lot with that. There are many domains where rigorous engineering (in the design side) and testing is *far* better than writing a GPU kernel by hand (or reading it). So are we sure most of that resistance it is not ideological?
+
+Matteo Collina yesterday asked me, in reply to my tweet: but didn’t you say that you check all the AI generated code for Redis? And this is a good question indeed. Yes, I do, but this is, at this point, something I *need* to do but that I believe to be mostly pointless, partially once GPT 5.5 was released, but now with Fable and GPT 5.6 Sol even more. Yes: I identify things that I don’t like how they are coded, but if I open other Redis files written by other Redis contributors there is *far worse*, and not since they are not good coders, but because it is a matter of taste. I write very clean code since I want it to be readable, so during the implementation of Redis Arrays I operated changes. I’m doing it again for the 50% memory saving optimization of Redis sorted sets, a PR that I’ll submit soon. But I do not feel this is useful anymore. Nobody should anymore look at this code, but only at the ideas the code contain. I continued to do it out of respect for users. Redis is at this point a commonly useful thing, and many programmers will open files and modify stuff by hand. But if I had my hands free, you know what I would do, instead? Use all the time that the review is taking me to do more QA, to think at the next optimization idea and apply it, and to use LLMs to write a DESIGN.md file where each data structure is described in human language, with the ideas it contains, the implementation tricks, the design. That, in the future, is going to be much more useful. Do you want to modify sorted sets? You open the file, read the design, then you own the ideas. You can open your agent and ask it what to do with the right mental model. This is a lot more useful than reviewing the code.
+
+Fable and GPT 5.6 reviews to the sorted sets memory saving are going to spot ways more errors and subtle race conditions that my review is going to uncover. Yet I’ll do it. But for the majority of software projects, all this does not make sense anymore. Focus on controlling the ideas, instead. Focus on quality, testing, and having an idea of the software you want to ship. The world changed and it is painful, but also full of opportunities to improve a software world that was already completely rotten.</pre>
+<p>:</p></div>
+      
+    </article>
+    
+    <article>
+      <h1>Test Coverage Won&#39;t Save You</h1>
+      <div class="article-meta">
+        Jenn Cooper
+        · 09 Jun 2026 · <a href="https://forestwalk.ai/blog/test-coverage-wont-save-you-from-incoherence/">Source</a>
+      </div>
+      <div class="article-body"><p>A year ago, if a codebase accumulated three different ways to do the same thing, somebody would usually notice.</p>
+<p>A reviewer might leave a comment. A senior engineer would mutter something about "yet another helper," and eventually the team would clean it up. Maybe they'd write a short doc. People would learn, collectively, that this was not the way.</p>
+<p>This was not a perfect system. Human review can be slow. People miss things. Pattern docs get stale. Engineers develop opinions that are 70% wisdom and 30% scar tissue.</p>
+<p>Still, the friction did something useful. It kept codebases from drifting too quickly.</p>
+<p>Coding agents change that.</p>
+<figure class="article-figure"><img alt="A room with too much electricity." src="https://forestwalk.ai/images/blog/too-much-electricity.jpg" class="article-image"/><figcaption>"Now, this is a room with electricity. But it has too much electricity."</figcaption></figure>
+<p>Once agents are writing a meaningful share of code, the question is no longer just "can we get working code faster?" Obviously, yes. We can. Sometimes hilariously so.</p>
+<p>The more interesting question is: what does the codebase teach the next agent?</p>
+<p>Because it does teach.</p>
+<p>Every merged PR becomes a precedent. If the repository contains one clear pattern, the next agent has a decent shot at following it. If it contains three slightly different patterns, the next agent may extend one, combine two, or invent a fourth for reasons that are, in technical terms, vibes.</p>
+<h2>The funhouse builds itself</h2>
+<p>Coding agents, like some of us, have a chaotic inner goth teenager.</p>
+<p>Their non-deterministic nature means they can be inconsistent, often in surprising ways. They can generate the weird little leap that solves the problem, or they can generate novelty where nobody asked for it.</p>
+<p>The dangerous thing is that most of the code is fine, if you look at it in isolation.</p>
+<p>A PR passes tests. The implementation makes sense. The file is clean enough. You look at the diff and think, yeah, sure, that seems okay.</p>
+<p>But zoom out, and the codebase as a whole has started to get weird.</p>
+<ul> <li>three near-duplicate utilities</li> <li>multiple data-fetching patterns</li> <li>parallel abstractions solving almost the same problem</li> </ul>
+<p>The codebase remains locally <strong>cohesive</strong>, while slowly losing global <strong>coherence</strong>.</p>
+<p>That matters more than it used to, because even more than humans, agents are responsive to the signals around them. A clear codebase gives them clear precedent. A muddled codebase gives them confusion.</p>
+<p>You can put principles in <code>CLAUDE.md</code> or docs, but they're... advisory. They compete with task instructions and inline comments for attention, get summarized when context windows compact, and depend on the agent attending to the right instruction at the right moment.</p>
+<p>If your codebase contains three slightly different ways to solve a problem, the next agent has to infer which one is canonical.</p>
+<p>From the agent's point of view, this is not irrational. The repository gave it mixed evidence.</p>
+<p>The scary outcome is not code that obviously fails. It is code that superficially keeps working, while the shape of the system increasingly gets worse.</p>
+<h2>Tests are nice</h2>
+<p>Most discussions about AI-native development jump from this problem – agents' tendency to accumulate tech debt – directly to tests.</p>
+<p>And yes, across the industry, teams are writing dramatically more tests than they ever have. Agents have made high test coverage affordable in a way it never used to be.</p>
+<p>Recently, <a href="https://x.com/garrytan/status/2054064931515855118">Garry Tan argued</a> that the primary way to keep AI agents on track is 90% test coverage:</p>
+<blockquote> <p><em>Tests are the ratchet. 90% coverage, every PR, no exceptions.</em></p> </blockquote>
+<p>And indeed, test coverage is the simplest kind of ratchet: a mechanism that allows motion in one direction only, like a socket wrench that turns the bolt forward but never lets it spin back. Once a test locks in a behaviour, it becomes difficult to accidentally regress.</p>
+<p>But it's worth being specific about what tests actually do.</p>
+<p>Unit tests check that a function still returns what it returned before. Integration tests check that pieces still wire together the same way. E2E tests reach further: they check whether the product still does what it used to, and the assertions you prioritize there should be an important act of human judgment.</p>
+<p>But they all share the same basic shape: tests verify that code does what it did before.</p>
+<p>Whether what it did was even the <em>right way to do it</em> is a separate question.</p>
+<p>Tests ratchet behavioural sameness.</p>
+<p>Meanwhile docs and evals can pin down reasoning and behaviour bars, which is sometimes more important. But none of these is directly looking at the <em>shape</em> of the system.</p>
+<h2>90% coverage of good patterns</h2>
+<p>A coverage ratchet only improves the codebase if the patterns it's locking in are already good ones.</p>
+<p>If a questionable pattern already exists in the code, the next agent is more likely to extend it. The tests generated around that implementation only reinforce it further.</p>
+<p>Over time, high coverage can unintentionally fossilize architectural drift, rather than prevent it in the first place.</p>
+<p>At first, especially during prototyping, this can be easy to miss, because nothing looks obviously broken. Coverage stays high. The system works. But over time, certain parts of the codebase become strangely resistant to cleanup.</p>
+<p>Tests that protect the wrong behaviour create drag against coherence. The harder you push for coverage, the more deeply you can lock in the shape you happened to start with.</p>
+<p>This isn't a criticism of tests. Tests are necessary. But tests primarily validate behaviour, while many of the emerging failure modes in agent-generated systems, especially as they grow, are failures of <em>shape</em>.</p>
+<figure class="article-figure"><img alt="A load-bearing poster." src="https://forestwalk.ai/images/blog/load-bearing-poster.jpg" class="article-image"/><figcaption>"Uh, I wouldn't take it down if I were you. It's a load-bearing poster."</figcaption></figure>
+<h2>Fitness functions protect the shape of the system</h2>
+<p>Unit tests ask whether the code still does what it did before. Fitness functions ask a different question: is the system still shaped the way we want?</p>
+<p>Most codebases already have a few simple versions of this. Linters, type checks, and import-boundary rules all encode some idea of acceptable shape, at the micro level.</p>
+<p>But in agentically-maintained codebases, we need an additional kind of macro fitness function. It has a couple of important jobs:</p>
+<ul> <li>catch bad agent choices at the moment of work</li> <li>redirect agents with the right amount of friction for the violation</li> </ul>
+<p>At Forestwalk, for example, we have a fitness check that prevents tool handlers from calling back into our AI services. Tool handlers run inside the agent's own loop, so any handler that kicks off more inference can stack model calls inside model calls and freeze a live meeting. Agents sometimes accidentally introduce this pattern, so our fitness check flags it and ensures it's not committed.</p>
+<p>Other fitness tests are ratchets that apply pressure to measurable properties – heuristics for shape like file size, bundle growth, prompt size, import fanout, and dependency count.</p>
+<p>For these, the ceiling starts at the current value (e.g. 837kb) and flags to agents and humans if a PR would unduly increase it. For instance, when an agent adds an unnecessary new dependency that blows up our frontend bundle, the check fails.</p>
+<p>The important part isn't just the limit itself. It's the “just in time” agent coaching.</p>
+<p>At first, we found agents would sometimes over-optimize against whatever metric the checks exposed, with great resourcefulness and in ways we did not want. But refining the flags to give common sense guidance helped steer the agents into considering tradeoffs correctly.</p>
+<p>For example, an agent might see this just in time:</p>
+<pre><code>⎯⎯⎯⎯⎯⎯⎯ Failed Checks: 1 ⎯⎯⎯⎯⎯⎯⎯
+
+FAIL  src/frontendBundleBudget.test.ts &gt; Frontend bundle size budget &gt; keep built JS growth modest
+AssertionError: Frontend bundle grew +29 KiB (700 -&gt; 729 KiB; fails at +5 KiB).
+
+This ratchet is review pressure, not a mandate to shrink the number at any cost.
+
+Diagnose first:
+- Is the growth accidental (dependency, duplicate/dead code, broad import, avoidable scope creep)?
+- Does the added JS unlock user-visible value?
+- Can cleanup reduce it without hurting UX, accessibility, tests, or maintainability?
+
+Quality-preserving fixes:
+- remove duplicated rendering paths or dead production code
+- move repeated styling or static configuration out of lazy-loaded JavaScript
+- lazy-load rarely used flows instead of loading them on the main path
+(more examples here)
+
+Do not fix this by:
+- omitting requested scope or deferring needed UI work
+- removing aria-label/title text or visible affordances
+- deleting helpful empty/error-state copy
+(more examples here)
+
+For intentional growth, (procedure here) and explain why in the PR.
+</code></pre>
+<p>If you simply tell agents to "reduce bundle size," they will sometimes do naive things like:</p>
+<ul> <li>delete empty-state copy</li> <li>replace styled controls with browser-native ones</li> <li>inline dependency code to avoid import costs</li> <li>remove accessibility affordances</li> </ul>
+<p>Instead, the idea is to not just explain what a given fitness test is protecting, but also explain what is <em>not allowed</em> to be sacrificed in the process, and do so at the moment the agent is working.</p>
+<p>In contrast, the same guidance in <code>CLAUDE.md</code> is often skimmed past or applied inconsistently by agents. A just-in-time check, on the other hand, creates desired friction between the agent and a finished task. Where humans get tired and occasionally creative about routing around friction like this, agents are quite willing to schlep through feedback and loop until the check is passing.</p>
+<figure class="article-figure"><img alt="A master bedroom." src="https://forestwalk.ai/images/blog/master-bedroom.jpg" class="article-image"/><figcaption>"Come on in, it's your master bedroom!"</figcaption></figure>
+<h2>What the checks can't see</h2>
+<p>Fitness functions are good at catching things precise enough to encode.</p>
+<p>That is useful, but coherence is not always that crisp. Some drift is obvious only in relation to the rest of the codebase: this new thing is too close to an existing thing, this test is protecting a pattern we no longer want, this change is making the next change harder.</p>
+<p>So in addition, we use a few non-deterministic checks on top of the deterministic ones.</p>
+<p>One runs before a PR is opened. It scans the proposed change against the existing codebase, and asks whether the agent has introduced or expanded a competing pattern. When it finds one, it points to the existing pattern, explains why the new one looks redundant, and asks the agent to either extend the original or justify why this case is genuinely different.</p>
+<p>Most of the time, the agent course-corrects quickly.</p>
+<p>We run a similar check again at the PR review level, where it has more context and can catch subtler pattern drift.</p>
+<p>Another check runs nightly and looks for tests that have fossilized patterns we have since decided against. Its mission is to find tests that protect old implementation choices that, if left alone, would teach future agents to preserve patterns we no longer want.</p>
+<p>These checks are not magic. They miss things. They can be noisy. They still need human judgment around them.</p>
+<p><strong>But the goal is not to eliminate judgment.</strong> The goal is to move more human judgment into places where it can be highest leverage.</p>
+<h2>Making coherence the easy path</h2>
+<p>Fitness ratchets are not the whole answer to maintaining coherence in agent-generated codebases.</p>
+<p>Fitness functions are one layer. Pattern drift checks are another. Product verification, code review, evals, documentation, repository structure, and the actual taste of the humans steering the system all matter too.</p>
+<p>However, it's worth investing regularly in the early layers: the ones closest to the moment an agent is making an implementation choice.</p>
+<p>That is where we have found these types of fitness functions useful. They do not solve coherence by themselves, but they add friction in the right places. Bad patterns get interrupted earlier. Good patterns have a better chance of becoming precedent.</p>
+<p>The same feedback loop that spreads bad patterns can be used to spread good ones.</p>
+<p>So there’s hope. When you see this pattern work, it soothes some of the worry we all have about agents causing chaos. They’re a lot more useful when the codebase gives them an obvious next move. The right pattern is easier to find. The weird fourth version of the thing has a harder time looking reasonable.</p>
+<p>It's not perfect. Keeping a growing codebase coherent still requires human judgment, architectural intuition, and social coordination. The system still needs to be built.</p>
+<p>But that system, itself, increasingly feels like the work.</p>
+<p>If the codebase trains the next agent, then the job is not just to write better code.</p>
+<p>It is to build the environment where better code is the obvious thing to write.</p></div>
+      
+    </article>
+    
+  </body>
+</html>
