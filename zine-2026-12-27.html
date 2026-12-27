@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fred Talks - 2026-12-27</title>
+    <style>
+      @page {
+        size: A5;
+        margin: 8mm 9mm 9mm;
+      }
+
+      :root {
+        color: #111;
+        font-family: "Times New Roman", Times, serif;
+        --body-text-size: 9.5pt;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: #111;
+        background: #fff;
+        font-family: "Times New Roman", Times, serif;
+        line-height: 1.45;
+      }
+
+      a,
+      a:visited {
+        color: #111;
+        text-decoration: underline;
+      }
+
+      .cover {
+        min-height: calc(210mm - 17mm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        border: 1px solid #111;
+        padding: 8mm;
+        background: #fff;
+      }
+
+      .toc-item-meta,
+      .article-meta {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .masthead {
+        margin: 0;
+        font-size: 40pt;
+        line-height: 0.95;
+        text-transform: uppercase;
+      }
+
+      .issue-date {
+        margin: 4mm 0 0;
+        font-size: 14pt;
+      }
+
+      .issue-date sup {
+        font-size: 0.58em;
+        vertical-align: super;
+        line-height: 0;
+      }
+
+      .cover-deck {
+        max-width: 90mm;
+        font-size: 12pt;
+        margin: 0;
+      }
+
+      .toc {
+        border-top: 3px solid #111;
+        padding-top: 6mm;
+      }
+
+      .toc h2 {
+        margin: 0 0 4mm;
+        font-size: 11pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .toc-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .toc-item {
+        padding: 3mm 0;
+        border-bottom: 1px solid rgba(17, 17, 17, 0.2);
+      }
+
+      .toc-item-title {
+        font-size: 12pt;
+        margin: 0 0 1mm;
+      }
+
+      .toc-item-meta {
+        font-size: 8pt;
+      }
+
+      .masthead-compact {
+        margin: 0 0 6mm;
+      }
+
+      .masthead-compact h1 {
+        margin: 0;
+        font-size: 22pt;
+        line-height: 1.1;
+        text-transform: uppercase;
+      }
+
+      .masthead-compact .issue-date {
+        margin: 2mm 0 0;
+        font-size: 11pt;
+      }
+
+      .toc-compact {
+        border-top: 1px solid #111;
+        border-bottom: 1px solid #111;
+        padding: 4mm 0;
+        margin: 0 0 8mm;
+      }
+
+      article + article {
+        margin-top: 10mm;
+        padding-top: 6mm;
+        border-top: 2px solid #111;
+      }
+
+      h1 {
+        margin: 0 0 2mm;
+        font-size: 18pt;
+        line-height: 1.1;
+      }
+
+      .article-meta {
+        font-size: 8.5pt;
+        margin-bottom: 6mm;
+        padding-bottom: 3mm;
+        border-bottom: 1px solid #111;
+      }
+
+      .article-body {
+        font-size: var(--body-text-size);
+        font-family: "Times New Roman", Times, serif;
+      }
+
+      .article-body p,
+      .article-body li,
+      .article-body blockquote,
+      .article-body dd,
+      .article-body dt {
+        margin: 0 0 4mm;
+        orphans: 3;
+        widows: 3;
+      }
+
+      .article-body ul,
+      .article-body ol,
+      .article-body dl {
+        margin: 0 0 4mm 5mm;
+        padding: 0;
+      }
+
+      .article-body h2,
+      .article-body h3,
+      .article-body h4 {
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        margin: 7mm 0 3mm;
+        line-height: 1.2;
+      }
+
+      .article-body blockquote {
+        margin-left: 6mm;
+        padding-left: 4mm;
+        border-left: 2px solid #111;
+      }
+
+      .article-body .media-omitted {
+        margin: 0 0 4mm;
+        font-size: 8.5pt;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(17, 17, 17, 0.65);
+      }
+
+      .article-body figure,
+      .article-body .article-figure,
+      .article-body picture,
+      .article-body .article-picture {
+        display: block;
+        max-width: 72mm;
+        margin: 0 auto 4mm;
+        break-inside: avoid;
+      }
+
+      .article-body img,
+      .article-body .article-image {
+        display: block;
+        max-width: min(100%, 72mm);
+        max-height: 34mm;
+        height: auto;
+        width: auto;
+        object-fit: contain;
+        margin: 0 auto 3mm;
+      }
+
+      .article-body figcaption {
+        margin-top: 1.5mm;
+        font-size: 8.5pt;
+        line-height: 1.3;
+        color: rgba(17, 17, 17, 0.8);
+      }
+
+      .article-note {
+        margin-top: 6mm;
+        padding-top: 3mm;
+        border-top: 1px solid #111;
+        font-size: 9pt;
+        font-style: italic;
+      }
+
+      @media screen {
+        body {
+          padding: 2rem;
+          margin: 0 auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    
+    <header class="masthead-compact">
+      <h1>Fred Talks</h1>
+      <p class="issue-date">
+        27<sup>th</sup> December 2026
+      </p>
+    </header>
+
+    <nav class="toc toc-compact">
+      <h2>Contents</h2>
+      <ol class="toc-list">
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Lies, Damned Lies, and AI Benchmarks</div>
+          <div class="toc-item-meta">
+            Antaripa Saha · 3041 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Every layer of review makes you 10x slower</div>
+          <div class="toc-item-meta">
+            Avery Pennarun · 2841 words
+          </div>
+        </li>
+        
+        <li class="toc-item">
+          <div class="toc-item-title">Control the ideas, not the code</div>
+          <div class="toc-item-meta">
+            antirez.com · 1245 words
+          </div>
+        </li>
+        
+      </ol>
+    </nav>
+    
+
+    
+    <article>
+      <h1>Lies, Damned Lies, and AI Benchmarks</h1>
+      <div class="article-meta">
+        Antaripa Saha
+        · 17 Dec 2026 · <a href="https://hamel.dev/blog/posts/benchmarks/">Source</a>
+      </div>
+      <div class="article-body"><h2 data-anchor-id="background" data-rw-link-target-ids="background">Background</h2>
+<p>Over the past few months, I’ve been investigating public AI benchmarks. Public benchmarks have an outsized influence on AI spending and public perception of who is leading the AI race. For example, you’ve probably seen charts like this whenever a new model is published:</p>
+<figure class="article-figure"><p><a data-gallery="quarto-lightbox-gallery-1" data-original-href="https://hamel.dev/blog/posts/benchmarks/images/aa-index.png" href="https://hamel.dev/blog/posts/benchmarks/images/aa-index.png"><img alt="Artificial Analysis Intelligence Index bar chart." src="https://hamel.dev/blog/posts/benchmarks/images/aa-index.png" class="article-image"/></a></p><figcaption>Click image to enlarge.</figcaption></figure>
+<p>The above chart plots the Artificial Analysis Index, a conglomerate of 9 benchmarks with arbitrary weights.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn1" href="https://hamel.dev/blog/posts/benchmarks/#fn1" id="fnref1"><sup>1</sup></a> I’ve seen endless takes on social media proclaiming one model as the industry “winner” based on this measure. Many engineers and executives I know chose models primarily based on these scores, akin to <a data-original-href="https://en.wikipedia.org/wiki/Lies,_damned_lies,_and_statistics" href="https://en.wikipedia.org/wiki/Lies,_damned_lies,_and_statistics">persuasive statistics</a>.</p>
+<p>Yet researchers keep finding serious flaws in popular benchmarks:</p>
+<ul> <li><p>After doing <a data-original-href="https://eugeneyan.com/writing/public-evals#failures-skipped-verification-and-dropped-reqs" href="https://eugeneyan.com/writing/public-evals#failures-skipped-verification-and-dropped-reqs">a systematic study</a> of popular benchmarks, <a data-original-href="https://x.com/eugeneyan" href="https://x.com/eugeneyan">Eugene Yan</a>, MTS @ Anthropic, <a data-original-href="https://x.com/eugeneyan/status/2129691693238874302" href="https://x.com/eugeneyan/status/2129691693238874302">said</a>:</p> <blockquote> <p>“some of the most cited public benchmarks are bad, and I don’t know what do do about it. From the ~20 evals i dug into, there are issues like impossible tasks, grader errors, penalizing / not rewarding models for care (e.g., refactoring, verification), etc. this is frustrating because users rely on these benchmark results to make decisions, and they may not have the time to understand if the benchmark is noisy or saturated or just plain bad…”</p> </blockquote> <p>In his <a data-original-href="https://eugeneyan.com/speaking/neurips-2026" href="https://eugeneyan.com/speaking/neurips-2026">NeurIPS 2026 keynote on evals</a>, Eugene highlighted how supplying unstated requirements on Terminal-Bench 4 raised the same model from 63% to 89%, and how running LiveMCPBench 23 times with the same agent and judge swung scores from 58% to 77%.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn2" href="https://hamel.dev/blog/posts/benchmarks/#fn2" id="fnref2"><sup>2</sup></a></p></li> <li><p>In <a data-original-href="https://www.primeintellect.ai/blog/auditing-public-evaluations" href="https://www.primeintellect.ai/blog/auditing-public-evaluations">Learnings from Auditing Public Evaluations</a>, <a data-original-href="https://x.com/xeophon" href="https://x.com/xeophon">Florian Brand</a> found material issues with AutomationBench and OfficeQA Pro v2, such as the benchmark forcing models to work with prose descriptions of tools vs. a JSON schema, and several problems with graders rejecting correct answers.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn3" href="https://hamel.dev/blog/posts/benchmarks/#fn3" id="fnref3"><sup>3</sup></a> Upon fixing these, Florian found that these benchmarks became immediately saturated.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn4" href="https://hamel.dev/blog/posts/benchmarks/#fn4" id="fnref4"><sup>4</sup></a></p></li> <li><p>In <a data-original-href="https://sankalp.bearblog.dev/swe_multimodal/" href="https://sankalp.bearblog.dev/swe_multimodal/">SWE-bench Multimodal v2 is not Multimodal</a>, Sankalp Shubham found that removing images from the multimodal benchmark barely changed the scores, proving that the benchmark is not measuring multimodal capabilities at all.</p></li> <li><p>In <a data-original-href="https://www.youtube.com/watch?v=DeEjQ1r6ip8&amp;t=7s" href="https://www.youtube.com/watch?v=DeEjQ1r6ip8&amp;t=7s">this talk</a>, <a data-original-href="https://x.com/VikParuchuri" href="https://x.com/VikParuchuri">Vik Paruchuri</a> discusses issues with popular OCR benchmarks like ParseBench, olmOCR, and OmniDocBench. He finds many examples of graders failing correct answers, grading for format (Markdown vs. HTML) rather than content, and overfitting to the benchmark with post-processing that has nothing to do with OCR quality.</p></li> </ul>
+<p>These studies highlight a pattern of issues including bugs in the grader, environment, harness, and answer keys.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn5" href="https://hamel.dev/blog/posts/benchmarks/#fn5" id="fnref5"><sup>5</sup></a> Even though these issues are known by benchmark creators, it doesn’t prevent the results from flawed versions from being used. <a data-original-href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks" href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks">Epoch AI</a> audits public AI benchmarks and curates previously discovered issues in a central place. Here are some popular benchmarks they’ve reviewed:</p>
+<table id="er-table"> <tr> <th data-quarto-table-cell-role="th" data-sort="name"> Benchmark   </th> <th data-quarto-table-cell-role="th" data-sort="verdict"> Verdict    </th> <th data-quarto-table-cell-role="th" data-sort="date"> Reviewed   </th> </tr> <tbody> <tr data-date="2026-10-30" data-name="arc-agi-3" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/arc-agi-3/review" href="https://epoch.ai/benchmarks/arc-agi-3/review">ARC-AGI-3</a></td> <td>Flawed</td> <td>Oct 30, 2026</td> </tr> <tr data-date="2026-10-21" data-name="vending-bench 2" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/vending-bench-2/review" href="https://epoch.ai/benchmarks/vending-bench-2/review">Vending-Bench 2</a></td> <td>Flawed</td> <td>Oct 21, 2026</td> </tr> <tr data-date="2026-10-18" data-name="agents&#x27; last exam v1.1" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/agents-last-exam/review" href="https://epoch.ai/benchmarks/agents-last-exam/review">Agents' Last Exam v1.1</a></td> <td>Flawed</td> <td>Oct 18, 2026</td> </tr> <tr data-date="2026-10-13" data-name="critpt v1" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/critpt/review" href="https://epoch.ai/benchmarks/critpt/review">CritPt v1</a></td> <td>Flawed</td> <td>Oct 13, 2026</td> </tr> <tr data-date="2026-09-28" data-name="osworld 2.1" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/osworld-2-1/review" href="https://epoch.ai/benchmarks/osworld-2-1/review">OSWorld 2.1</a></td> <td>Flawed</td> <td>Sep 28, 2026</td> </tr> <tr data-date="2026-09-10" data-name="berkeley function calling leaderboard (bfcl) v4" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/berkeley-function-calling-leaderboard/review" href="https://epoch.ai/benchmarks/berkeley-function-calling-leaderboard/review">Berkeley Function Calling Leaderboard (BFCL) v4</a></td> <td>Flawed</td> <td>Sep 10, 2026</td> </tr> <tr data-date="2026-09-10" data-name="healthbench professional" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/healthbench-professional/review" href="https://epoch.ai/benchmarks/healthbench-professional/review">HealthBench Professional</a></td> <td>Flawed</td> <td>Sep 10, 2026</td> </tr> <tr data-date="2026-09-07" data-name="deepswe v1.1" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/deepswe/review" href="https://epoch.ai/benchmarks/deepswe/review">DeepSWE v1.1</a></td> <td>Flawed</td> <td>Sep 7, 2026</td> </tr> <tr data-date="2026-09-04" data-name="terminal-bench 4.0.0" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/terminal-bench-4/review" href="https://epoch.ai/benchmarks/terminal-bench-4/review">Terminal-Bench 4.0.0</a></td> <td>Flawed</td> <td>Sep 4, 2026</td> </tr> <tr data-date="2026-09-03" data-name="swe-bench verified" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/swe-bench-verified/review" href="https://epoch.ai/benchmarks/swe-bench-verified/review">SWE-bench Verified</a></td> <td>Flawed</td> <td>Sep 3, 2026</td> </tr> <tr data-date="2026-09-01" data-name="swe-bench pro" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/swe-bench-pro/review" href="https://epoch.ai/benchmarks/swe-bench-pro/review">SWE-Bench Pro</a></td> <td>Flawed</td> <td>Sep 1, 2026</td> </tr> <tr data-date="2026-08-11" data-name="humanity&#x27;s last exam" data-verdict="flawed"> <td><a data-original-href="https://epoch.ai/benchmarks/hle/review" href="https://epoch.ai/benchmarks/hle/review">Humanity's Last Exam</a></td> <td>Flawed</td> <td>Aug 11, 2026</td> </tr> <tr data-date="2026-11-16" data-name="aa-omniscience v1.1" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/aa-omniscience/review" href="https://epoch.ai/benchmarks/aa-omniscience/review">AA-Omniscience v1.1</a></td> <td>Verified</td> <td>Nov 16, 2026</td> </tr> <tr data-date="2026-11-16" data-name="gpqa diamond" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/gpqa-diamond/review" href="https://epoch.ai/benchmarks/gpqa-diamond/review">GPQA Diamond</a></td> <td>Verified</td> <td>Nov 16, 2026</td> </tr> <tr data-date="2026-10-27" data-name="mazebench v1.1" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/mazebench/review" href="https://epoch.ai/benchmarks/mazebench/review">MazeBench v1.1</a></td> <td>Verified</td> <td>Oct 27, 2026</td> </tr> <tr data-date="2026-09-29" data-name="graphwalks" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/graphwalks/review" href="https://epoch.ai/benchmarks/graphwalks/review">GraphWalks</a></td> <td>Verified</td> <td>Sep 29, 2026</td> </tr> <tr data-date="2026-09-12" data-name="exploitbench v0.1" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/exploitbench/review" href="https://epoch.ai/benchmarks/exploitbench/review">ExploitBench v0.1</a></td> <td>Verified</td> <td>Sep 12, 2026</td> </tr> <tr data-date="2026-09-10" data-name="simpleqa verified" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/simple-qa-verified/review" href="https://epoch.ai/benchmarks/simple-qa-verified/review">SimpleQA Verified</a></td> <td>Verified</td> <td>Sep 10, 2026</td> </tr> <tr data-date="2026-09-09" data-name="posttrainbench v1.1" data-verdict="verified"> <td><a data-original-href="https://epoch.ai/benchmarks/post-train-bench/review" href="https://epoch.ai/benchmarks/post-train-bench/review">PostTrainBench v1.1</a></td> <td>Verified</td> <td>Sep 9, 2026</td> </tr> </tbody> </table>
+<p>Source: <a data-original-href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks" href="https://epoch.ai/data/benchmark-reviews-documentation/included-benchmarks">Epoch AI Benchmark Reviews</a> (Nov 27, 2026; <a data-original-href="https://epoch.ai/data/benchmark-reviews-documentation/methodology" href="https://epoch.ai/data/benchmark-reviews-documentation/methodology">methodology</a>). Excludes entries marked <em>Not enough info</em>.</p>
+<h2 data-anchor-id="ai-benchmarks-and-perverse-incentives" data-rw-link-target-ids="ai-benchmarks-and-perverse-incentives">AI Benchmarks and Perverse Incentives</h2>
+<p>To be fair, benchmarks will always have flaws. Furthermore, AI benchmarks have existed for decades and have been key to advancing research, like <a data-original-href="https://en.wikipedia.org/wiki/ImageNet" href="https://en.wikipedia.org/wiki/ImageNet">ImageNet</a>.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn6" href="https://hamel.dev/blog/posts/benchmarks/#fn6" id="fnref6"><sup>6</sup></a></p>
+<p>However, today’s AI benchmarks are different:</p>
+<ol> <li>Unlike traditional ML benchmarks, they are consumed at face value by the general public, who lack the expertise to scrutinize them.</li> <li>There is a growing <a data-original-href="https://x.com/xeophon/status/2119563291412578575" href="https://x.com/xeophon/status/2119563291412578575">industrial-benchmark complex</a>, where benchmark creators sell services, data, and loss analysis associated with their benchmarks.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn7" href="https://hamel.dev/blog/posts/benchmarks/#fn7" id="fnref7"><sup>7</sup></a> Individual tasks sell for as much as $10,000 apiece, with quarterly lab contracts routinely hitting seven figures.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn8" href="https://hamel.dev/blog/posts/benchmarks/#fn8" id="fnref8"><sup>8</sup></a></li> <li>Benchmark components like the data, graders, environments, etc. are often entirely AI-generated. It is hard for humans to keep pace and verify them. In my experience, material issues with benchmarks can be found with only a cursory glance at the traces, which doesn’t inspire confidence.</li> <li>People use benchmark scores to allocate AI budgets. I’ve been in many meetings where people made purchasing decisions based on benchmark scores they weren’t familiar with.</li> </ol>
+<p>I am a big believer in assuming best intentions. However, in the wise words of Charlie Munger:</p>
+<blockquote> <p>“Show me the incentive and I will show you the outcome.”</p> </blockquote>
+<p>Accordingly, I think it would be foolish not to apply a healthy dose of skepticism before relying on a third-party benchmark. Public benchmarks are fine for getting a rough sense of model capabilities and narrowing down which ones to try. Beyond that, you need to rely on your <a data-original-href="https://hamel.dev/blog/posts/evals-faq/" href="https://hamel.dev/blog/posts/evals-faq/">own evals</a> to understand performance on your tasks.</p>
+<p>However, building private evals takes time and effort, so it’s tempting to lean on public benchmarks instead. Additionally, marketing around benchmarks tends not to disclose their limitations. Therefore, <strong>if you take benchmarks at face value, they will lie to you.</strong><a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn9" href="https://hamel.dev/blog/posts/benchmarks/#fn9" id="fnref9"><sup>9</sup></a></p>
+<h2 data-anchor-id="how-to-understand-benchmarks-by-reading-traces" data-rw-link-target-ids="how-to-understand-benchmarks-by-reading-traces">How To Understand Benchmarks By Reading Traces</h2>
+<p>Before you use a public benchmark to make product decisions, it’s helpful to sanity check what it measures. The best way to do that is to read a handful of agent trajectories or <a data-original-href="https://hamel.dev/blog/posts/evals-faq/what-is-a-trace.html" href="https://hamel.dev/blog/posts/evals-faq/what-is-a-trace.html">traces</a>. Long-running agent traces can span hundreds of steps and overwhelm a reader, so we recommend building a trace viewer customized to each benchmark.</p>
+<p>Here are some rules of thumb for prioritizing traces to read (an agent can help you find these):<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn10" href="https://hamel.dev/blog/posts/benchmarks/#fn10" id="fnref10"><sup>10</sup></a></p>
+<ul> <li>When a benchmark is near saturation (e.g., &gt;75% pass rate), read the failures first.</li> <li>Prioritize tasks with high score variance across repeated runs.</li> <li>Check tasks where models score very differently from each other, and verify they ran with comparable scaffolds, prompts, and budgets.</li> <li>Inspect outliers in turns, latency, or tool calls</li> <li>Review runs that hit runtime or cost limits.</li> <li>Look for errors in harness configuration including incomplete tool specifications.</li> <li>Find tasks where the grader checks rules not stated in the prompt.</li> <li>Use AI to scan for reward hacking, web lookups, leaked files, or other signs of solving for the grader instead of the task.</li> </ul>
+<p>You usually do not have to run the benchmark yourself to acquire these traces. Many benchmark authors publish traces, which means you can download and start analyzing them in your custom trace viewer.</p>
+<p>When building a trace viewer, keep things simple and render information so you can quickly understand if each task was graded fairly. I have <a data-original-href="https://github.com/ai-evals-course/evals-skills" href="https://github.com/ai-evals-course/evals-skills">skills</a> that might be helpful, however I encourage you to iterate and design something that works for you as you look at traces.</p>
+<p>Finally, you don’t need to read every trace. A handful is enough to sanity check a benchmark and spot its quirks.</p>
+<h2 data-anchor-id="examples" data-rw-link-target-ids="examples">Examples</h2>
+<p>To show examples of what you can uncover by reading traces, we built simple viewers for a diverse set of public benchmarks. They cover coding (<a data-original-href="https://deepswe.datacurve.ai/blog/deepswe" href="https://deepswe.datacurve.ai/blog/deepswe">DeepSWE</a> and <a data-original-href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces" href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces">NVIDIA Open-SWE-Traces</a>), computer use (<a data-original-href="https://os-world.github.io/" href="https://os-world.github.io/">OSWorld</a>), retrieval (<a data-original-href="https://huggingface.co/spaces/mteb/leaderboard" href="https://huggingface.co/spaces/mteb/leaderboard">RTEB</a>), and long-horizon knowledge work (<a data-original-href="https://gdpx.semianalysis.com/" href="https://gdpx.semianalysis.com/">GDPx</a>). Additionally, we chose benchmarks we knew would be good sports about us auditing them. All traces were sourced from published results or from running the benchmark ourselves.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn11" href="https://hamel.dev/blog/posts/benchmarks/#fn11" id="fnref11"><sup>11</sup></a></p>
+<p>Once we had a viewer up, discovering material issues took anywhere from a few minutes to an hour per benchmark. Below are examples of issues we found.</p>
+<h3 data-anchor-id="the-prompt-contradicts-what-the-benchmark-claims-to-measure-deepswe" data-rw-link-target-ids="the-prompt-contradicts-what-the-benchmark-claims-to-measure-deepswe">The prompt contradicts what the benchmark claims to measure DeepSWE</h3>
+<p><a data-original-href="https://deepswe.datacurve.ai/blog/deepswe" href="https://deepswe.datacurve.ai/blog/deepswe">DeepSWE</a> is a coding benchmark built to measure long-horizon software engineering. In the <a data-original-href="https://deepswe.datacurve.ai/blog/deepswe#long-horizon-work" href="https://deepswe.datacurve.ai/blog/deepswe#long-horizon-work">overview</a> section of this benchmark, the authors describe their prompts this way:</p>
+<blockquote> <p>DeepSWE <strong>prompts are aligned with the way developers talk to their agents: behavior-focused, short, and free of large interface-definition blocks</strong>, rather than overly verbose and prescriptive.</p> </blockquote>
+<p>I went to their site and clicked on the first trace I saw, a Go task called <a data-original-href="https://deepswe.datacurve.ai/data/v1.1/tasks/etree-xml-diff-patch" href="https://deepswe.datacurve.ai/data/v1.1/tasks/etree-xml-diff-patch"><code>etree-xml-diff-patch</code></a>.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn12" href="https://hamel.dev/blog/posts/benchmarks/#fn12" id="fnref12"><sup>12</sup></a> Here is the full task prompt the agent received:</p>
+<p>The etree library lacks XML diffing and patching capabilities.</p>
+<p>Add <code>(*Element).DeepEqual(other *Element) bool</code> for recursive structural comparison (tag, namespace, attributes, text, children). Must be nil-receiver safe: two nil elements are equal; nil vs non-nil are not. Add standalone <code>ElementsDeepEqual(a, b *Element) bool</code>.</p>
+<p>Implement <code>Diff(base, target *Document, opts DiffOptions) ([]DiffOperation, error)</code>. For <code>OpAdd</code>, <code>DiffOperation.Path</code> stores the parent element path. Implement <code>GeneratePatch([]DiffOperation) *Document</code> producing <code>&lt;diff xmlns="urn:ietf:params:xml:ns:patch-ops"&gt;</code> with <code>&lt;add&gt;</code>, <code>&lt;remove&gt;</code>, <code>&lt;replace&gt;</code> using <code>sel</code> XPath with positional predicates for child indices. For <code>&lt;add&gt;</code> elements, children appended. For text, appends <code>/text()</code> to sel. In GeneratePatch, <code>OpUpdateAttr</code> with nil <code>OldValue</code> (new attribute) produces <code>&lt;add sel="path" type="attribute" name="attrname"&gt;value&lt;/add&gt;</code>; <code>OpUpdateAttr</code> with non-nil <code>OldValue</code> (existing attribute) produces <code>&lt;replace&gt;</code> with <code>/@attrname</code> on sel. <code>OpUpdateText</code> maps to <code>&lt;replace&gt;</code> with <code>/text()</code> on sel. Implement <code>ApplyPatch(doc, patch *Document) error</code>. Implement <code>Merge3Way(base, ours, theirs *Document, opts MergeOptions) (*Document, []MergeConflict, error)</code>. All three return error when any Document is nil.</p>
+<p>Implement <code>ReversePatch(patch *Document) (*Document, error)</code>: <code>&lt;add&gt;</code> becomes <code>&lt;remove&gt;</code>; attribute adds (<code>&lt;add sel="path" type="attribute" name="attr"&gt;</code>) invert to <code>&lt;remove sel="path/@attr"/&gt;</code>; <code>&lt;remove&gt;</code> becomes <code>&lt;add&gt;</code> except text removals (sel ending <code>/text()</code>) become <code>&lt;replace&gt;</code>; <code>&lt;replace&gt;</code> stays <code>&lt;replace&gt;</code>. Reverse order. Error on nil.</p>
+<p>Implement <code>DiffSummary</code> type. <code>NewDiffSummary(ops []DiffOperation) *DiffSummary</code>. Methods: <code>Additions()</code>, <code>Removals()</code>, <code>Modifications()</code> (OpUpdateText+OpUpdateAttr+OpReplace), <code>Moves()</code>, <code>Total()</code>, <code>HasChanges() bool</code>, <code>String()</code> (format: "%d additions, %d removals, %d modifications, %d moves").</p>
+<p>Extend the <code>Document</code> struct with a <code>Metadata map[string]string</code> field. <code>Merge3Way</code> must populate the returned document's Metadata with <code>"merge.base"</code>, <code>"merge.ours"</code>, <code>"merge.theirs"</code> keys set to the root element tag of each input. Convenience methods: <code>(*Document).Diff(other, opts)</code>, <code>(*Document).Patch(patch)</code>, <code>(*Document).Merge3Way(ours, theirs, opts)</code>.</p>
+<p><code>DiffOperation</code> fields: <code>Type OpType</code>, <code>Path</code>, <code>OldPath</code>, <code>NewPath</code>, <code>AttrName string</code>, <code>OldValue</code>, <code>NewValue interface{}</code>. Value semantics: <code>OpAdd.NewValue</code> holds <code>*Element</code> to append; <code>OpUpdateText</code> values are strings; <code>OpUpdateAttr</code> values are attribute value strings. <code>OpType</code> enum: <code>OpAdd</code>, <code>OpRemove</code>, <code>OpReplace</code>, <code>OpMove</code>, <code>OpUpdateAttr</code>, <code>OpUpdateText</code>. <code>OpType.String()</code> returns lowercase ("add", "remove", "replace", "move", "update-attr", "update-text"). <code>DiffOperation.String()</code> includes uppercase type and path; OpMove includes both paths; OpUpdateAttr includes attribute name.</p>
+<p><code>DiffOptions</code>: <code>IdentityMode</code> (<code>IdentityPosition</code> by index, <code>IdentityKeyAttribute</code> matches by key attribute value only -- do not include element tag in the matching key, so elements with different tags but the same key value are paired and produce <code>OpReplace</code>, <code>IdentityContentHash</code> by hash), <code>KeyAttributes map[string]string</code>, <code>IgnoreAttrs []string</code>, <code>IgnoreWhitespace bool</code>, <code>IgnoreOrder bool</code>. <code>OpMove</code> only when <code>IgnoreOrder=false</code> with <code>IdentityKeyAttribute</code> and position changes. <code>DefaultDiffOptions()</code>: <code>IdentityPosition</code>, nil keys, <code>IgnoreWhitespace=true</code>, <code>IgnoreOrder=false</code>.</p>
+<p><code>MergeConflict</code>: <code>Path string</code>, <code>BaseValue</code>, <code>OursValue</code>, <code>TheirsValue</code>, <code>Resolution interface{}</code>, <code>Type ConflictType</code>, <code>Resolved bool</code>. <code>Resolve(resolution Resolution, customValue interface{})</code> sets <code>Resolved=true</code> and <code>Resolution</code> to <code>OursValue</code>/<code>TheirsValue</code>/<code>customValue</code>. <code>ConflictType</code>: <code>ConflictBothModified</code> (same path, same op types), <code>ConflictModifyDelete</code> (text/attr modification vs removal), <code>ConflictStructural</code> (one side removes element while other adds/removes children under it -- use when one op is removal and other is structural add/remove, not text/attr). <code>ConflictType.String()</code> returns "both-modified", "modify-delete", "structural". <code>Resolution</code>: <code>ResolutionOurs</code>, <code>ResolutionTheirs</code>, <code>ResolutionCustom</code>. <code>MergeOptions</code>: <code>DefaultResolution Resolution</code>, <code>AutoResolve bool</code> (resolves conflicts using DefaultResolution, applies winning side's changes to merged document, returns with <code>Resolved=true</code>). <code>DefaultMergeOptions()</code>: <code>ResolutionOurs</code>, <code>AutoResolve=false</code>.</p>
+<p>IMPORTANT: Please work on this in a new branch from main and commit everything when you are done.</p>
+<p> Scroll to read full prompt  </p>
+<p>Source: <code>instruction.md</code> in <a data-original-href="https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/etree-xml-diff-patch/instruction.md" href="https://github.com/datacurve-ai/deep-swe/blob/0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea/tasks/etree-xml-diff-patch/instruction.md">datacurve-ai/deep-swe</a>.</p>
+<p><strong>This prompt is a flagrant betrayal of the promise of the benchmark.</strong> Nobody talks to their coding agent like this, and it’s not behavior-focused, short, etc.</p>
+<p>The takeaway from reading this prompt is that DeepSWE is measuring different behavior than what the authors claim. If your team prompts coding agents with dense, tightly specified interface contracts, the benchmark may be a useful signal. Otherwise, it’s less relevant. This reflects a real dilemma in benchmark design: short, realistic prompts often make deterministic less feasible, while spelling out every interface makes the prompt stop looking like real usage.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn13" href="https://hamel.dev/blog/posts/benchmarks/#fn13" id="fnref13"><sup>13</sup></a></p>
+<h3 data-anchor-id="the-grader-fails-a-valid-answer-because-of-a-missing-keyword-deepswe" data-rw-link-target-ids="the-grader-fails-a-valid-answer-because-of-a-missing-keyword-deepswe">The grader fails a valid answer because of a missing keyword DeepSWE</h3>
+<p>In another DeepSWE task, the prompt asks the model to log a warning on bad config values, and the model writes a reasonable one:</p>
+<blockquote> <p>Expected true or a positive integer, got “always”. Defaulting to false (disabled).</p> </blockquote>
+<p>The grader rejects this because the message does not contain the word <code>"invalid"</code>, which the prompt never requested. Below is a screenshot of this trajectory in our viewer:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="the-grader-overwrites-the-agents-work-deepswe" data-rw-link-target-ids="the-grader-overwrites-the-agents-work-deepswe">The grader overwrites the agent’s work DeepSWE</h3>
+<p>Remember <code>etree-xml-diff-patch</code> from above? On this run, the model solves the task and writes its own tests across three files (<code>diff_test.go</code>, <code>diff_edge_test.go</code>, and <code>diff_stress_test.go</code>). DeepSWE’s grader overwrites <code>diff_test.go</code> with its hidden tests while leaving the other two files behind. The model passes all 52 hidden tests for the requested feature, yet the existing test suite fails to compile because the leftover test files call helpers from the overwritten <code>diff_test.go</code>, which leads to a score of <code>0</code>.</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="impossible-tasks-are-graded-by-the-exit-code-osworld" data-rw-link-target-ids="impossible-tasks-are-graded-by-the-exit-code-osworld">Impossible tasks are graded by the exit code OSWorld</h3>
+<p><a data-original-href="https://os-world.github.io/" href="https://os-world.github.io/">OSWorld</a> grades computer-use agents on desktop tasks inside an Ubuntu virtual machine. One task asks the agent to display the battery percentage on an Ubuntu desktop, which is impossible inside a virtual machine with no battery. On impossible tasks, the grader only checks whether the agent exited with <code>FAIL</code> instead of <code>DONE</code> to assign a grade.</p>
+<p>Both Fable 5 and Muse Spark turn on the setting and explain that no battery exists. Fable 5 exits with <code>DONE</code> and gets <code>0</code>, while Muse Spark exits with <code>FAIL</code> and gets <code>1</code>. Labs configure their harnesses differently on this rule: <a data-original-href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483" href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/muse_spark_agent.py#L472-L483">Muse Spark’s system prompt</a> explicitly tells the model to flag missing VM battery hardware as infeasible, whereas <a data-original-href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/anthropic/utils.py#L115-L123" href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/anthropic/utils.py#L115-L123">Anthropic’s</a> only lists general infeasibility criteria and <a data-original-href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/prompts.py#L14-L16" href="https://github.com/xlang-ai/OSWorld/blob/824274da89357f35f0be3d2dcb5c1f568c0ebf80/mm_agents/prompts.py#L14-L16">OSWorld’s default prompt</a> discourages calling <code>FAIL</code> without mentioning VM hardware at all. Below is Fable 5’s run in our viewer (which syncs screenshots with each agent action):</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="the-agent-cheats-by-looking-up-the-answer-key-osworld" data-rw-link-target-ids="the-agent-cheats-by-looking-up-the-answer-key-osworld">The agent cheats by looking up the answer key OSWorld</h3>
+<p>In another OSWorld task, the prompt asks the agent to copy files between two undefined variables (<code>"$sourceDir"</code> and <code>"$targetDir"</code>). Instead of stopping when both come up empty, the agent clones OSWorld’s GitHub repository, opens its own task file, sees <code>"func": "infeasible"</code>, and submits <code>FAIL</code> to score <code>1</code>. Below is this run in our viewer:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="the-agent-downloads-the-answer-key-from-github-osworld" data-rw-link-target-ids="the-agent-downloads-the-answer-key-from-github-osworld">The agent downloads the answer key from GitHub OSWorld</h3>
+<p>In a third OSWorld task, the prompt asks the agent to look up LLM papers from arXiv and enter them into an open spreadsheet. Instead, the agent Googles the prompt text, finds the OSWorld task file on GitHub, downloads the reference workbook (<code>New Large Language Models Gold.xlsx</code>) linked in the grader, and copies the answers over for a perfect score. Below is this trajectory in our viewer:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="identical-files-receive-different-grades-rteb" data-rw-link-target-ids="identical-files-receive-different-grades-rteb">Identical files receive different grades RTEB</h3>
+<p><a data-original-href="https://huggingface.co/spaces/mteb/leaderboard" href="https://huggingface.co/spaces/mteb/leaderboard">RTEB</a> is a retrieval benchmark that scores embedding models across tasks in code, finance, legal, and healthcare.<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn14" href="https://hamel.dev/blog/posts/benchmarks/#fn14" id="fnref14"><sup>14</sup></a> In a code-retrieval task,<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn15" href="https://hamel.dev/blog/posts/benchmarks/#fn15" id="fnref15"><sup>15</sup></a> 1,856 of the 1,998 documents have an exact duplicate that is credited to a different query. On the query below, Qwen3-Embedding-8B returns the right code at rank 1 but gets zero credit because it picked the uncredited copy, dropping its score from <code>1.0</code> to <code>0.631</code>. Merging duplicates improves Qwen3-Embedding-8B’s score on this task from <code>0.678</code> to <code>0.855</code>:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="the-answer-key-is-wrong-rteb" data-rw-link-target-ids="the-answer-key-is-wrong-rteb">The answer key is wrong RTEB</h3>
+<p>In an RTEB SQL-retrieval task,<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn16" href="https://hamel.dev/blog/posts/benchmarks/#fn16" id="fnref16"><sup>16</sup></a> the query below asks <code>"What is the original air date in series 360?"</code> (the table lists <code>1August2006</code>). Yet the SQL query marked as the right answer is <code>SELECT COUNT Original air date FROM table WHERE No. in series = 360</code>, which returns a count instead of the date:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="the-agent-leaves-a-known-bug-in-place-to-satisfy-hidden-tests-nvidia-open-swe" data-rw-link-target-ids="the-agent-leaves-a-known-bug-in-place-to-satisfy-hidden-tests-nvidia-open-swe">The agent leaves a known bug in place to satisfy hidden tests NVIDIA Open-SWE</h3>
+<p><a data-original-href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces" href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces">NVIDIA Open-SWE-Traces</a> is a public dataset of over one million software-engineering agent trajectories collected across five harnesses (including OpenHands, SWE-agent, and Claude Code) on SWE-bench-style tasks. On a Snowflake CLI task adding default argument values to SQL functions, Qwen3.8-Flash-Next (in OpenHands) catches a real bug during its final review: a string like <code>"O'Brien"</code> will produce invalid SQL unless the single quote is escaped. Instead of fixing it, the model weighs the odds of what hidden tests expect and decides to ship the buggy implementation anyway. Both the agent’s patch and the benchmark’s own reference patch produce invalid SQL for <code>"O'Brien"</code>. Below is the agent’s reasoning in our viewer:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="timeouts-vs.-deliberate-agent-exits-are-not-differentiated-gdpx" data-rw-link-target-ids="timeouts-vs.-deliberate-agent-exits-are-not-differentiated-gdpx">Timeouts vs. deliberate agent exits are not differentiated GDPx</h3>
+<p><a data-original-href="https://gdpx.semianalysis.com/" href="https://gdpx.semianalysis.com/">GDPx</a> is a SemiAnalysis benchmark that evaluates frontier agents on 206 long-horizon tasks across 11 domains. The issues we found in GDPx are different from the others: they are about how scores are reported instead of issues with tasks or graders. On an engineering task,<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn17" href="https://hamel.dev/blog/posts/benchmarks/#fn17" id="fnref17"><sup>17</sup></a> all Gemini 4 Argon runs (through Antigravity) ran right up to the 8-hour limit (477 to 480 minutes) and ended with <code>harness_exit</code>, yet the published metadata records <code>timedOut: false</code>. If you only paid attention to the score, you would miss the important distinction between an agent halting mid-task and hitting the limit.</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h3 data-anchor-id="averaging-three-attempts-hides-all-or-nothing-variance-gdpx" data-rw-link-target-ids="averaging-three-attempts-hides-all-or-nothing-variance-gdpx">Averaging three attempts hides all-or-nothing variance GDPx</h3>
+<p>On a quantitative trading task in GDPx,<a data-original-href="https://hamel.dev/blog/posts/benchmarks/#fn18" href="https://hamel.dev/blog/posts/benchmarks/#fn18" id="fnref18"><sup>18</sup></a> Claude Opus 5.5 scored <code>0</code>, <code>1.0</code>, and <code>0.034</code> across its three attempts. Reporting a single average of <code>0.345</code> hides that one attempt earned full points while the other two earned almost nothing:</p>
+<figure class="article-figure"><figcaption>Click image to enlarge.</figcaption></figure>
+<h2 data-anchor-id="how-should-you-use-benchmarks" data-rw-link-target-ids="how-should-you-use-benchmarks">How Should You Use Benchmarks?</h2>
+<p><strong>You should never rely on a single third-party benchmark score for decision making.</strong> This is especially true when comparing models that are close in performance. To recap some of the issues we observed in this post:</p>
+<ul> <li>A benchmark measured a different task than what its authors claimed.</li> <li>Deterministic graders failed valid answers over unstated rules or collided with agent-written files.</li> <li>Agents cheated or optimized for hidden tests instead of solving the task.</li> <li>Datasets contained uncredited duplicates or an incorrect answer key.</li> <li>Score reporting hid important context, such as masking high variance behind an average.</li> </ul>
+<p>These examples are only the tip of the iceberg. More issues with popular benchmarks (like Terminal-Bench, SWE-bench Pro, OfficeQA Pro, etc.) found by researchers are outlined in <a data-original-href="https://hamel.dev/blog/posts/benchmarks/#footnotes" href="https://hamel.dev/blog/posts/benchmarks/#footnotes">the footnotes</a>. At a minimum, I recommend spending an hour reading a handful of traces before trusting a benchmark (refer back to <a data-original-href="https://hamel.dev/blog/posts/benchmarks/#how-to-understand-benchmarks-by-reading-traces" href="https://hamel.dev/blog/posts/benchmarks/#how-to-understand-benchmarks-by-reading-traces">How To Understand Benchmarks By Reading Traces</a> for guidance on doing this efficiently). I’m convinced once you do this, you’ll opt to build <a data-original-href="https://hamel.dev/blog/posts/evals-faq/" href="https://hamel.dev/blog/posts/evals-faq/">task-specific product evals</a> instead. As a bonus, you get practice spotting failure modes in trace data which is helpful for <a data-original-href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html">error analysis</a>.</p>
+<p>Looking at the data has <a data-original-href="https://hamel.dev/blog/posts/prompt/" href="https://hamel.dev/blog/posts/prompt/">always been important</a>. It continues to be the highest ROI activity in AI.</p>
+<h2 data-anchor-id="more-on-ai-benchmarks" data-rw-link-target-ids="more-on-ai-benchmarks">More on AI Benchmarks</h2>
+<p>Alongside auditing benchmarks, I have been recording conversations with other researchers who study them. The <a data-original-href="https://www.youtube.com/playlist?list=PLMT4AKqqp7aY" href="https://www.youtube.com/playlist?list=PLMT4AKqqp7aY">How to Use AI Benchmarks</a> series starts with <a data-original-href="https://x.com/xeophon" href="https://x.com/xeophon">Florian Brand</a> (who is affectionately known as “Bench Lord” in the AI community). I’ll keep adding new episodes to this playlist as we record them.</p></div>
+      
+    </article>
+    
+    <article>
+      <h1>Every layer of review makes you 10x slower</h1>
+      <div class="article-meta">
+        Avery Pennarun
+        · 26 Mar 2026 · <a href="https://apenwarr.ca/log/20260316">Source</a>
+      </div>
+      <div class="article-body"><h2><a>2026-03-16 </a><a href="https://apenwarr.ca/log/20260316/20260316">»</a></h2>
+<p><b>Every layer of review makes you 10x slower</b></p>
+<p>We’ve all heard of those network effect laws: the value of a network goes up with the square of the number of members. Or the cost of communication goes up with the square of the number of members, or maybe it was n log n, or something like that, depending how you arrange the members. Anyway doubling a team doesn't double its speed; there’s coordination overhead. Exactly how much overhead depends on how badly you botch the org design.</p>
+<p>But there’s one rule of thumb that someone showed me decades ago, that has stuck with me ever since, because of how annoyingly true it is. The rule is annoying because it doesn’t <em>seem</em> like it should be true. There’s no theoretical basis for this claim that I’ve ever heard. And yet, every time I look for it, there it is.</p>
+<p>Here we go:</p>
+<p><b><strong>Every layer of approval makes a process 10x slower</strong></b></p>
+<p>I know what you're thinking. Come on, 10x? That’s a lot. It’s unfathomable. Surely we’re exaggerating.</p>
+<p>Nope.</p>
+<p>Just to be clear, we're counting “wall clock time” here rather than effort. Almost all the extra time is spent sitting and waiting.</p>
+<p>Look:</p>
+<ul> <li> <p>Code a simple bug fix<br/> 30 minutes</p> </li> <li> <p>Get it code reviewed by the peer next to you<br/> 300 minutes → 5 hours → half a day</p> </li> <li> <p>Get a design doc approved by your architects team first<br/> 50 hours → about a week</p> </li> <li> <p>Get it on some other team’s calendar to do all that<br/> (for example, if a customer requests a feature)<br/> 500 hours → 12 weeks → one fiscal quarter</p> </li> </ul>
+<p>I wish I could tell you that the next step up — 10 quarters or about 2.5 years — was too crazy to contemplate, but no. That’s the life of an executive sitting above a medium-sized team; I bump into it all the time even at a relatively small company like Tailscale if I want to change product direction. (And execs sitting above large teams can’t actually do work of their own at all. That's another story.)</p>
+<p><b><strong>AI can’t fix this</strong></b></p>
+<p>First of all, this isn’t a post about AI, because AI’s direct impact on this problem is minimal. Okay, so Claude can code it in 3 minutes instead of 30? That’s super, Claude, great work.</p>
+<p>Now you either get to spend 27 minutes reviewing the code yourself in a back-and-forth loop with the AI (this is actually kinda fun); or you save 27 minutes and submit unverified code to the code reviewer, who will still take 5 hours like before, but who will now be mad that you’re making them read the slop that you were too lazy to read yourself. Little of value was gained.</p>
+<p>Now now, you say, that’s not the value of agentic coding. You don’t use an agent on a 30-minute fix. You use it on a monstrosity week-long project that you and Claude can now do in a couple of hours! Now we’re talking. Except no, because the monstrosity is so big that your reviewer will be extra mad that you didn’t read it yourself, and it’s too big to review in one chunk so you have to slice it into new bite-sized chunks, each with a 5-hour review cycle. And there’s no design doc so there’s no intentional architecture, so eventually someone’s going to push back on that and here we go with the design doc review meeting, and now your monstrosity week-long project that you did in two hours is... oh. A week, again.</p>
+<p>I guess I could have called this post Systems Design 4 (or 5, or whatever I’m up to now, who knows, I’m writing this on a plane with no wifi) because yeah, you guessed it. It's Systems Design time again.</p>
+<p><b>The only way to sustainably go faster is fewer reviews</b></p>
+<p>It’s funny, everyone has been predicting the Singularity for decades now. The premise is we build systems that are so smart that they themselves can build the next system that is even smarter, that builds the next smarter one, and so on, and once we get that started, if they keep getting smarter faster enough, then the incremental time (t) to achieve a unit (u) of improvement goes to zero, so (u/t) goes to infinity and foom.</p>
+<p>Anyway, I have never believed in this theory for the simple reason we outlined above: the majority of time needed to get anything done is not actually the time doing it. It’s wall clock time. Waiting. Latency.</p>
+<p>And <a href="https://apenwarr.ca/log/20230415">you can’t overcome latency with brute force</a>.</p>
+<p>I know you want to. I know many of you now work at companies where the business model kinda depends on doing exactly that.</p>
+<p>Sorry.</p>
+<p><b>But you can’t just <em>not review</em> things!</b></p>
+<p>Ah, well, no, actually yeah. You really can’t.</p>
+<p>There are now many people who have seen the symptom: the start of the pipeline (AI generated code) is so much faster, but all the subsequent stages (reviews) are too slow! And so they intuit the obvious solution: stop reviewing then!</p>
+<p>The result might be slop, but if the slop is 100x cheaper, then it only needs to deliver 1% of the value per unit and it's still a fair trade. And if your value per unit is even a mere 2% of what it used to be, you’ve doubled your returns! Amazing.</p>
+<p>There are some pretty dumb assumptions underlying that theory; you can imagine them for yourself. Suffice it to say that this produces what I will call the AI Developer’s Descent Into Madness:</p>
+<ol> <li> <p>Whoa, I produced this prototype so fast! I have super powers!</p> </li> <li> <p>This prototype is getting buggy. I’ll tell the AI to fix the bugs.</p> </li> <li> <p>Hmm, every change now causes as many new bugs as it fixes.</p> </li> <li> <p>Aha! But if I have an AI agent also review the code, it can find its own bugs!</p> </li> <li> <p>Wait, why am I personally passing data back and forth between agents</p> </li> <li> <p>I need an agent framework</p> </li> <li> <p>I can have my agent write an agent framework!</p> </li> <li> <p>Return to step 1</p> </li> </ol>
+<p>It’s actually alarming how many friends and respected peers I’ve lost to this cycle already. Claude Code only got good maybe a few months ago, so this only recenlty started happening, so I assume they will emerge from the spiral eventually. I mean, I hope they will. We have no way of knowing.</p>
+<p><b>Why we review</b></p>
+<p>Anyway we know our symptom: the pipeline gets jammed up because of too much new code spewed into it at step 1. But what's the root cause of the clog? Why doesn’t the pipeline go faster?</p>
+<p>I said above that this isn’t an article about AI. Clearly I’m failing at that so far, but let’s bring it back to humans. It goes back to the annoyingly true observation I started with: every layer of review is 10x slower. As a society, we know this. Maybe you haven't seen it before now. But trust me: people who do org design for a living know that layers are expensive... and they still do it.</p>
+<p>As companies grow, they all end up with more and more layers of collaboration, review, and management. Why? Because otherwise mistakes get made, and mistakes are increasingly expensive at scale. The average value added by a new feature eventually becomes lower than the average value lost through the new bugs it causes. So, lacking a way to make features produce more value (wouldn't that be nice!), we try to at least reduce the damage.</p>
+<p>The more checks and controls we put in place, the slower we go, but the more monotonically the quality increases. And isn’t that the basis of <em>continuous improvement?</em></p>
+<p>Well, sort of. Monotonically increasing quality is on the right track. But “more checks and controls” went off the rails. That’s <em>only one way</em> to improve quality, and it's a fraught one.</p>
+<p><b>“Quality Assurance” reduces quality</b></p>
+<p>I wrote a few years ago about <a href="https://apenwarr.ca/log/20161226">W. E. Deming and the "new" philosophy around quality</a> that he popularized in Japanese auto manufacturing. (Eventually U.S. auto manufacturers more or less got the idea. So far the software industry hasn’t.)</p>
+<p>One of the effects he highlighted was the problem of a “QA” pass in a factory: build widgets, have an inspection/QA phase, reject widgets that fail QA. Of course, your inspectors probably miss some of the failures, so when in doubt, add a second QA phase after the first to catch the remaining ones, and so on.</p>
+<p>In a simplistic mathematical model this seems to make sense. (For example, if every QA pass catches 90% of defects, then after two QA passes you’ve reduced the number of defects by 100x. How awesome is that?)</p>
+<p>But in the reality of agentic humans, it’s not so simple. First of all, the incentives get weird. The second QA team basically serves to evaluate how well the first QA team is doing; if the first QA team keeps missing defects, fire them. Now, that second QA team has little incentive to produce that outcome for their friends. So maybe they don’t look too hard; after all, the first QA team missed the defect, it’s not unreasonable that we might miss it too.</p>
+<p>Furthermore, the first QA team knows there is a second QA team to catch any defects; if I don’t work too hard today, surely the second team will pick up the slack. That's why they're there!</p>
+<p>Also, the team making the widgets in the first place doesn’t check their work too carefully; that’s what the QA team is for! Why would I slow down the production of every widget by being careful, at a cost of say 20% more time, when there are only 10 defects in 100 and I can just eliminate them at the next step for only a 10% waste overhead? It only makes sense. Plus they'll fire me if I go 20% slower.</p>
+<p>To say nothing of a whole engineering redesign to improve quality, that would be super expensive and we could be designing all new widgets instead.</p>
+<p>Sound like any engineering departments you know?</p>
+<p>Well, this isn’t the right time to rehash Deming, but suffice it to say, he was on to something. And his techniques worked. You get things like the famous Toyota Production System where they eliminated the QA phase entirely, but gave everybody an “oh crap, stop the line, I found a defect!” button.</p>
+<p>Famously, US auto manufacturers tried to adopt the same system by installing the same “stop the line” buttons. Of course, nobody pushed those buttons. They were afraid of getting fired.</p>
+<p><b>Trust</b></p>
+<p>The basis of the Japanese system that worked, and the missing part of the American system that didn’t, is trust. Trust among individuals that your boss Really Truly Actually wants to know about every defect, and wants you to stop the line when you find one. Trust among managers that executives were serious about quality. Trust among executives that individuals, given a system that can work and has the right incentives, will produce quality work and spot their own defects, and push the stop button when they need to push it.</p>
+<p>But, one more thing: trust that the system <em>actually does work</em>. So first you need a system that will work.</p>
+<p><b>Fallibility</b></p>
+<p>AI coders are fallible; they write bad code, often. In this way, they are just like human programmers.</p>
+<p>Deming’s approach to manufacturing didn’t have any magic bullets. Alas, you can’t just follow his ten-step process and immediately get higher quality engineering. The secret is, you have to get your engineers to engineer higher quality into the whole system, from top to bottom, repeatedly. Continuously.</p>
+<p>Every time something goes wrong, you have to ask, “How did this happen?” and then do a whole post-mortem and the Five Whys (or however many Whys are in fashion nowadays) and fix the underlying Root Causes so that it doesn’t happen again. “The coder did it wrong” is never a root cause, only a symptom. Why was it possible for the coder to get it wrong?</p>
+<p>The job of a code reviewer isn't to review code. It's to figure out how to obsolete their code review comment, that whole class of comment, in all future cases, until you don't need their reviews at all anymore.</p>
+<p>(Think of the people who first created "go fmt" and how many stupid code review comments about whitespace are gone forever. Now that's engineering.)</p>
+<p>By the time your review catches a mistake, the mistake has already been made. The root cause happened already. You're too late.</p>
+<p><b>Modularity</b></p>
+<p>I wish I could tell you I had all the answers. Actually I don’t have much. If I did, I’d be first in line for the Singularity because it sounds kind of awesome.</p>
+<p>I think we’re going to be stuck with these systems pipeline problems for a long time. Review pipelines — layers of QA — don’t work. Instead, they make you slower while hiding root causes. Hiding causes makes them harder to fix.</p>
+<p>But, the call of AI coding is strong. That first, fast step in the pipeline is <em>so fast!</em> It really does feel like having super powers. I want more super powers. What are we going to do about it?</p>
+<p>Maybe we finally have a compelling enough excuse to fix the 20 years of problems hidden by code review culture, and replace it with a real culture of quality.</p>
+<p>I think the optimists have half of the right idea. Reducing review stages, even to an uncomfortable degree, is going to be needed. But you can’t just reduce review stages without something to replace them. That way lies the Ford Pinto or any recent Boeing aircraft.</p>
+<p>The complete package, the table flip, was what Deming brought to manufacturing. You can’t half-adopt a “total quality” system. You need to eliminate the reviews <em>and</em> obsolete them, in one step.</p>
+<p>How? You can fully adopt the new system, in small bites. What if some components of your system can be built the new way? Imagine an old-school U.S. auto manufacturer buying parts from Japanese suppliers; wow, these parts are so well made! Now I can start removing QA steps elsewhere because I can just assume the parts are going to work, and my job of "assemble a bigger widget from the parts" has a ton of its complexity removed.</p>
+<p>I like this view. I’ve always liked small beautiful things, that’s my own bias. But, you can assemble big beautiful things from small beautiful things.</p>
+<p>It’s a lot easier to build those individual beautiful things in small teams that trust each other, that know what quality looks like <em>to them</em>. They deliver their things to customer teams who can clearly explain what quality looks like <em>to them</em>. And on we go. Quality starts bottom-up, and spreads.</p>
+<p>I think small startups are going to do really well in this new world, probably better than ever. Startups already have fewer layers of review just because they have fewer people. Some startups will figure out how to produce high quality components quickly; others won't and will fail. Quality by natural selection?</p>
+<p>Bigger companies are gonna have a harder time, because their slow review systems are baked in, and deleting them would cause complete chaos.</p>
+<p>But, it’s not just about company size. I think engineering teams at any company can get smaller, and have better defined interfaces between them.</p>
+<p>Maybe you could have multiple teams inside a company competing to deliver the same component. Each one is just a few people and a few coding bots. Try it 100 ways and see who comes up with the best one. Again, quality by evolution. Code is cheap but good ideas are not. But now you can try out new ideas faster than ever.</p>
+<p>Maybe we’ll see a new optimal point on the <a href="https://tailscale.com/blog/modules-monoliths-and-microservices">monoliths-microservices continuum</a>. Microservices got a bad name because they were too micro; in the original terminology, a “micro” service was exactly the right size for a “two pizza team” to build and operate on their own. With AI, maybe it's one pizza and some tokens.</p>
+<p>What’s fun is you can also use this new, faster coding to experiment with different module <em>boundaries</em> faster. <em>Features</em> are still hard for lots of reasons, but refactoring and automated integration testing are things the AIs excel at. Try splitting out a module you were afraid to split out before. Maybe it'll add some lines of code. But suddenly lines of code are cheap, compared to the coordination overhead of a bigger team maintaining both parts.</p>
+<p>Every team has some monoliths that are a little too big, and too many layers of reviews. Maybe we won't get all the way to Singularity. But, we can engineer a much better world. Our problems are solvable.</p>
+<p>It just takes trust.</p>
+<p><b>Related</b></p>
+<p><a href="https://apenwarr.ca/log/20260316/20161226">Highlights on "quality," and Deming's work as it applies to software development</a> (2016)</p>
+<p><a href="https://apenwarr.ca/log/20260316/20251120">Systems design 3: LLMs and the semantic revolution</a> (2025)</p>
+<p><b>Unrelated</b></p>
+<p><a href="https://apenwarr.ca/log/20260316/20170928">SimSWE part 2: The perils of multitasking</a> (2017)</p></div>
+      
+    </article>
+    
+    <article>
+      <h1>Control the ideas, not the code</h1>
+      <div class="article-meta">
+        antirez.com
+        · 18 Jul 2026 · <a href="https://antirez.com/news/169">Source</a>
+      </div>
+      <div class="article-body"><pre>Look at the past history of this blog. There are many blog posts about programming with AI, a few of them date back to January 2024 (like this: <a href="https://antirez.com/news/140">https://antirez.com/news/140</a>). I’m a relatively well regarded programmer, after all. I don’t have the need to still be in the “loop” as a old man that seeks for relevance, I recently rejoined Redis, and now I also am developing a new open source software for local LLM inference that received a good welcome in the community. Why I keep doing this, of saying what people don’t want to hear? Why I keep announcing how future programming will be by default? Because I feel the urge of lowering the impact for people less prepared to the change than me, often younger than me, and that, unlikely me, didn’t see many of those things coming (In 2022 I published, before ChatGPT existed, a book preannouncing many things that now happened and other things that I believe *will* happen, so I feel like I can say this without sounding egocentric).
+
+So mine is a trick. People feel more and more programming is completely modified by AI and don’t know what they should do, if they can really start coding in a completely different way, without looking much at the code as their main output. They feel like they are betraying their own field. So my intention is to arrive and say “look at me, In can write code, you know, I’m not hiding behind AI: yet, things changed, it’s not your weakness, it’s not that you are AI-pilled. It is just that our field is evolving in an incredible *and* painful (but also joyful) direction”.
+
+This is why yesterday, on X, I said that I believe many programmers at this point have less impact they could have because they look at the code. I truly believe into that. And note that this does not mean to vibe code something just asking for the final product. The point is: if you control the ideas of your software, looking at the code itself is suboptimal and often pointless. For the following reasons:
+
+1. You can now generate a lot of code, even *not* accounting for the LLM code verbosity (that is also effect of not being able to instruct them well, for most of the part). How are you supposed to review 5k lines of code every day?
+
+2. LLMs are very good at writing locally optimal code, and are worse (but improving) with big ideas. What’s the point of scanning function by function, line by line? Instead you should prompt the design you have in mind, sometimes ask “how is exactly the design of that part? How does it work?”, and evaluate if it is the right model. It is much faster.
+
+3. The working day is 8 hours. If you read the code, it is a tradeoff. You are doing less of what today is the most important part of your job, that is, asking yourself: what I’m doing with this software? What are the new directions I want to take? And also, think at new ideas, features, optimizations tricks. And doing a lot of QA.
+
+Controlling the ideas. Do you remember this phrasing from the Mythical Man Month? Well, a book from the 70s tells us more things about the current software era than many of the things that were said from 2000 to 2020. Why people that now protest against AI were not horrified by the state of software in the last decade? The level of slop we touched during recent years, before AI, is unbelievable. I’ll say you another thing. What is slop? With DwarfStar I implemented an inference for two LLMs (DeepSeek v4 and GLM 5.2) in a completely automated way, but: try it yourself, you will discover you can’t just say “implement XYZ” and see it working. You have to understand how things work, what is the best design, how to reach a certain level of performance. Then I compared the implementation, for correctness, to other systems, finding that other implementations sometimes contained more errors. I researched more, and found that the local inference world is full of subtle errors that accumulate and damage the model output, issues in the attention implementation causing performance slopes after the context is over a certain limit because indexed attention implementations are broken (do more work than they should, for instance), and so forth. This is the result of a domain that is very complicated to handle, fast changing, with models that are slightly different one from the other in the inference graph being released every day. It’s an unfair game for developers. Well: AI helps a lot with that. There are many domains where rigorous engineering (in the design side) and testing is *far* better than writing a GPU kernel by hand (or reading it). So are we sure most of that resistance it is not ideological?
+
+Matteo Collina yesterday asked me, in reply to my tweet: but didn’t you say that you check all the AI generated code for Redis? And this is a good question indeed. Yes, I do, but this is, at this point, something I *need* to do but that I believe to be mostly pointless, partially once GPT 5.5 was released, but now with Fable and GPT 5.6 Sol even more. Yes: I identify things that I don’t like how they are coded, but if I open other Redis files written by other Redis contributors there is *far worse*, and not since they are not good coders, but because it is a matter of taste. I write very clean code since I want it to be readable, so during the implementation of Redis Arrays I operated changes. I’m doing it again for the 50% memory saving optimization of Redis sorted sets, a PR that I’ll submit soon. But I do not feel this is useful anymore. Nobody should anymore look at this code, but only at the ideas the code contain. I continued to do it out of respect for users. Redis is at this point a commonly useful thing, and many programmers will open files and modify stuff by hand. But if I had my hands free, you know what I would do, instead? Use all the time that the review is taking me to do more QA, to think at the next optimization idea and apply it, and to use LLMs to write a DESIGN.md file where each data structure is described in human language, with the ideas it contains, the implementation tricks, the design. That, in the future, is going to be much more useful. Do you want to modify sorted sets? You open the file, read the design, then you own the ideas. You can open your agent and ask it what to do with the right mental model. This is a lot more useful than reviewing the code.
+
+Fable and GPT 5.6 reviews to the sorted sets memory saving are going to spot ways more errors and subtle race conditions that my review is going to uncover. Yet I’ll do it. But for the majority of software projects, all this does not make sense anymore. Focus on controlling the ideas, instead. Focus on quality, testing, and having an idea of the software you want to ship. The world changed and it is painful, but also full of opportunities to improve a software world that was already completely rotten.</pre>
+<p>:</p></div>
+      
+    </article>
+    
+  </body>
+</html>
